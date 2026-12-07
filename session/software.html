@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>برمجيات الرياضيات | ما وراء الأرقام</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Crect width=%27100%27 height=%27100%27 rx=%2722%27 fill=%27%23070B14%27/%3E%3Ctext x=%2750%27 y=%2772%27 font-size=%2780%27 text-anchor=%27middle%27 fill=%27%2300F0FF%27%3E%E2%88%91%3C/text%3E%3C/svg%3E">
+<style>
+:root{--bg:#070B14;--cy:#00F0FF;--vi:#8B5CF6;--em:#10B981;--ro:#F43F5E;--am:#F59E0B;--tx:#F8FAFC;--mu:#CBD5E1;--bd:rgba(130,150,255,.2)}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;background:#000;overflow:hidden}
+body{font-family:Cairo,Tajawal,system-ui,sans-serif;color:var(--tx)}
+html[lang=ar] en,html[lang=en] ar{display:none}
+code,pre,input,select,.mono{font-family:'JetBrains Mono','Fira Code',Consolas,monospace;direction:ltr;unicode-bidi:isolate}
+button{font:inherit;color:inherit;cursor:pointer}
+#stage{position:absolute;left:50%;top:50%;width:1600px;height:900px;overflow:hidden;background:var(--bg)}
+#bg{position:absolute;inset:0}
+#top,#bot{position:absolute;inset-inline:0;display:flex;align-items:center;justify-content:space-between;padding:0 28px;z-index:5;background:rgba(7,11,20,.75);backdrop-filter:blur(8px)}
+#top{top:0;height:56px;border-bottom:1px solid var(--bd)}#bot{bottom:0;height:52px;border-top:1px solid var(--bd);gap:16px}
+.brand{font-weight:800;font-size:20px;color:var(--cy)}
+#tm,.rt{display:flex;gap:8px;align-items:center}
+#clk{font:700 26px 'JetBrains Mono',monospace;direction:ltr;min-width:96px;text-align:center;padding:0 12px;border:1px solid var(--bd);border-radius:10px}
+#clk.am{color:var(--am);border-color:var(--am)}#clk.ro{color:var(--ro);border-color:var(--ro);animation:bl 1s infinite}
+@keyframes bl{50%{opacity:.45}}
+.b{background:rgba(130,150,255,.1);border:1px solid var(--bd);border-radius:10px;padding:3px 12px;font-size:16px;transition:.2s}
+.b:hover{background:rgba(0,240,255,.18);border-color:var(--cy)}
+#bd{font-size:15px;color:var(--am);border:1px dashed var(--am);border-radius:99px;padding:2px 12px}
+#pg{flex:1;display:flex;gap:6px}#pg i{flex:1;height:9px;border-radius:5px;background:rgba(130,150,255,.2);cursor:pointer}
+#pg i.d{background:var(--vi)}#pg i.on{background:var(--cy);box-shadow:0 0 12px var(--cy)}
+html[dir=rtl] .fl{display:inline-block;transform:scaleX(-1)}
+#deck{position:absolute;top:56px;bottom:52px;inset-inline:32px}
+.sl{position:absolute;inset:0;padding:12px 0;opacity:0;visibility:hidden;transform:translateX(50px) scale(.98);transition:.55s cubic-bezier(.2,.8,.2,1);display:flex;flex-direction:column;gap:12px}
+html[dir=rtl] .sl{transform:translateX(-50px) scale(.98)}
+.sl.on,html[dir=rtl] .sl.on{opacity:1;visibility:visible;transform:none}
+.st{opacity:0}.on .st{animation:in .6s calc(var(--i)*70ms) both}
+@keyframes in{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:none}}
+.h{display:flex;align-items:center;gap:14px;font-size:30px;font-weight:800;flex:none}
+.h u{text-decoration:none;display:grid;place-items:center;width:40px;height:40px;border-radius:12px;background:linear-gradient(135deg,var(--cy),var(--vi));color:#06101c;font-size:22px}
+.c{background:rgba(18,24,48,.62);border:1px solid var(--bd);border-radius:18px;padding:14px 20px;backdrop-filter:blur(10px);transition:.25s}
+.c:hover{border-color:rgba(0,240,255,.45);box-shadow:0 0 24px rgba(0,240,255,.1)}
+.g2{display:grid;gap:14px;flex:1;min-height:0}
+.col{display:flex;flex-direction:column;gap:10px;min-height:0}
+.tag{font-size:19px;font-weight:700;color:var(--cy)}
+.mi{font:400 54px Georgia,serif;direction:ltr;display:flex;align-items:center;gap:12px;justify-content:center;padding:4px 0}
+.fr{display:inline-flex;flex-direction:column;align-items:center;font-size:40px}.fr i{font-style:normal;padding:0 10px}.fr i:first-child{border-bottom:3px solid var(--tx)}
+.q{font-size:22px;color:var(--am);text-align:center}
+.run{background:linear-gradient(120deg,var(--cy),var(--vi));border:0;border-radius:14px;padding:10px 26px;font-size:21px;font-weight:800;color:#06101c;box-shadow:0 0 24px rgba(0,240,255,.4);transition:.2s}
+.run:hover{transform:scale(1.05)}
+.big{font-size:34px;font-weight:700;color:var(--em);text-shadow:0 0 14px var(--em)}
+.hid{display:none!important}.show{display:block;animation:in .6s both}
+.ans{font-size:17px;line-height:1.7;color:var(--em);padding:8px 12px;border:1px solid rgba(16,185,129,.4);border-radius:12px;background:rgba(16,185,129,.07)}
+canvas.pl{width:100%;border-radius:12px;background:rgba(0,0,0,.25);border:1px solid var(--bd);display:block}
+.fear{display:block;width:100%;text-align:start;background:rgba(130,150,255,.07);border:1px solid var(--bd);border-radius:14px;padding:14px 16px;font-size:20px;line-height:1.5;transition:.25s}
+.fear:hover,.fear.on{border-color:var(--ro);background:rgba(244,63,94,.1);box-shadow:0 0 18px rgba(244,63,94,.2)}
+.tz{display:none;margin-top:8px;font-size:17px;color:var(--cy);font-weight:700}.fear.on .tz{display:block;animation:in .5s both}
+.tlw{position:relative;padding:22px 30px 14px;flex:none}
+.tlw .ln{position:absolute;top:44px;inset-inline:60px;height:3px;background:var(--bd)}
+.tlw .fi2{position:absolute;top:44px;inset-inline-start:60px;height:3px;background:linear-gradient(90deg,var(--cy),var(--vi));transition:width .5s;box-shadow:0 0 10px var(--cy)}
+.nodes{display:flex;justify-content:space-between;position:relative}
+.nd{background:none;border:0;display:flex;flex-direction:column;align-items:center;gap:6px;width:25%;font-size:18px;color:var(--mu);transition:.3s}
+.nd s{width:24px;height:24px;border-radius:50%;background:var(--bg);border:3px solid var(--mu);transition:.3s}
+.nd.on{color:var(--tx)}.nd.on s{border-color:var(--cy);background:var(--cy);box-shadow:0 0 18px var(--cy);transform:scale(1.3)}
+#tc{flex:1;display:flex;flex-direction:column;justify-content:center;gap:12px;min-height:0}
+#tc .yr{font:800 54px 'JetBrains Mono',monospace;color:var(--vi);direction:ltr}#tc h3{font-size:34px}#tc p{font-size:25px;line-height:1.7;color:#cdd4f5}
+.ban{flex:none;text-align:center;font-size:23px;font-weight:700;padding:14px 20px;border-radius:16px;border:1px solid var(--cy);background:linear-gradient(120deg,rgba(0,240,255,.12),rgba(139,92,246,.12))}
+.tabs{display:flex;gap:10px;flex:none}.tabs button{flex:1;padding:12px;border-radius:14px;border:1px solid var(--bd);background:rgba(130,150,255,.07);font-size:22px;font-weight:700;transition:.25s}
+.tabs button.on{border-color:var(--tc);color:var(--tc);box-shadow:0 0 22px var(--tc);background:rgba(255,255,255,.05)}
+pre{font-size:25px;line-height:1.7;white-space:pre-wrap;padding:16px 20px;background:#04070e;border-radius:14px;border:1px solid var(--bd)}
+.k1{color:#00F0FF;font-style:normal}.k2{color:#c4a8ff;font-style:normal}.k3{color:#F59E0B;font-style:normal}.k4{color:#6b7599;font-style:normal}
+.out{font:700 23px/1.5 'JetBrains Mono',monospace;color:var(--em);direction:ltr;text-align:left;overflow-wrap:anywhere;text-shadow:0 0 12px rgba(16,185,129,.5)}
+.pill{display:inline-block;padding:5px 16px;border-radius:99px;font-size:19px;font-weight:700;border:1px solid currentColor}
+.fade{animation:in .5s both}
+.pills{display:flex;align-items:center;gap:10px;justify-content:center;font:400 40px 'JetBrains Mono',monospace;direction:ltr}
+.p{display:flex;flex-direction:column;align-items:center;gap:2px;border-radius:14px;padding:6px 20px;border:2px solid currentColor;background:rgba(255,255,255,.04);font:700 32px 'JetBrains Mono',monospace;transition:.25s}
+.p small{font:600 14px Cairo,sans-serif;direction:rtl}.p:hover,.p.on{transform:translateY(-4px);box-shadow:0 0 22px currentColor;background:rgba(255,255,255,.1)}
+.p1{color:var(--cy)}.p2{color:var(--vi)}.p3{color:var(--em)}
+#anx{font-size:21px;color:var(--am);font-weight:700;min-height:32px}
+.chips{display:flex;gap:8px;flex-wrap:wrap}.chip{padding:4px 16px;border-radius:99px;border:1px solid var(--vi);background:rgba(139,92,246,.12);font:600 16px 'JetBrains Mono',monospace;transition:.2s}
+.chip:hover,.chip.on{background:var(--vi);color:#fff}
+.row{display:flex;gap:10px;align-items:center}
+input,select{background:#04070e;color:var(--tx);border:1px solid var(--bd);border-radius:10px;padding:8px 12px;font-size:17px}
+input[type=text]{flex:1;color:var(--cy)}input[type=range]{padding:0;accent-color:var(--cy);width:160px}
+.ex{background:linear-gradient(120deg,var(--em),#0b8a62);border:0;border-radius:10px;padding:8px 18px;font-weight:800;color:#03110b}
+.er{background:rgba(244,63,94,.12);border:1px solid var(--ro);border-radius:10px;padding:8px 14px;color:#ff9db0;font-weight:700}
+#log{flex:1;min-height:0;overflow:auto;background:#04070e;border:1px solid var(--bd);border-radius:12px;padding:10px 14px;font:16px/1.65 'JetBrains Mono',monospace;direction:ltr;text-align:left}
+#log .e{color:#ff8da1}#log .hn{color:#6ee7b7}#log .ok{color:var(--em)}#log .pm{color:var(--cy)}
+#pout{font:700 21px/1.6 'JetBrains Mono',monospace;direction:ltr;text-align:center;color:var(--em);min-height:66px;display:flex;align-items:center;justify-content:center}
+.tr{display:flex;flex-direction:column;gap:8px;min-height:0}
+.cm{font:600 25px 'JetBrains Mono',monospace;direction:ltr;text-align:center;padding:8px;border-radius:10px;background:#04070e;border:1px solid var(--bd)}
+.mo{font-size:19px;color:var(--mu)}.mo b{color:var(--tx);font:700 24px 'JetBrains Mono',monospace;direction:ltr;unicode-bidi:isolate;display:inline-block}
+.rv{display:none;font-size:18px;line-height:1.6;padding:10px 14px;border-radius:12px;background:rgba(244,63,94,.1);border:1px solid var(--ro)}.rv.show{display:block}
+.rd{color:var(--ro);font-weight:800;background:rgba(244,63,94,.2);padding:0 5px;border-radius:5px}.gr{color:var(--em);font-weight:800}
+.rvb{align-self:flex-start;background:rgba(244,63,94,.15);border:1px solid var(--ro);border-radius:10px;padding:5px 16px;font-weight:700}
+.auto{flex:none;font-size:19px;text-align:center;padding:9px 16px;border-radius:14px;border:1px solid var(--am);background:rgba(245,158,11,.09);color:#ffd88a}
+.fc{perspective:1000px;cursor:pointer;height:100%}.fi{position:relative;width:100%;height:100%;transition:transform .7s;transform-style:preserve-3d}.fc.f .fi{transform:rotateY(180deg)}
+.ff,.fb{position:absolute;inset:0;border-radius:18px;padding:16px 18px;backface-visibility:hidden;-webkit-backface-visibility:hidden;display:flex;flex-direction:column;justify-content:center;gap:8px;border:1px solid var(--bd);font-size:19px;line-height:1.55}
+.ff{background:rgba(18,24,48,.75)}.ff small{color:var(--am);font-size:15px}.fb{transform:rotateY(180deg)}.fb b{font-size:24px}
+.fb.ok{background:rgba(16,185,129,.17);border-color:var(--em)}.fb.no{background:rgba(244,63,94,.17);border-color:var(--ro)}
+.phil{font-size:40px;font-weight:800;line-height:1.55;text-align:center;padding:22px 30px;border-radius:22px;border:1px solid var(--vi);background:linear-gradient(120deg,rgba(0,240,255,.1),rgba(139,92,246,.18));flex:none}
+.sp{display:flex;gap:14px;align-items:center;text-align:start;font-size:23px;line-height:1.5;border:1px solid var(--bd);border-radius:18px;padding:16px 20px;background:rgba(18,24,48,.62);transition:.3s;width:100%}
+.sp s{flex:none;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;border:2px solid var(--mu);text-decoration:none;font-size:22px;color:transparent;transition:.3s}
+.sp.on{border-color:var(--em);background:rgba(16,185,129,.12)}.sp.on s{background:var(--em);border-color:var(--em);color:#04120c;box-shadow:0 0 16px var(--em)}
+.sp small{display:block;color:var(--mu);font-size:16px}
+.qr{width:150px;height:150px;border:2px dashed var(--vi);border-radius:16px;display:grid;place-items:center;color:var(--vi);font:800 30px 'JetBrains Mono',monospace;text-align:center;flex:none}
+.rs{border:1px solid var(--cy);background:rgba(0,240,255,.1);border-radius:12px;padding:10px 22px;font-weight:800;font-size:19px}
+
+.hero1{flex:none;text-align:center;font-size:58px;font-weight:900;line-height:1.2;color:#F8FAFC;text-shadow:0 0 18px rgba(0,240,255,.75),0 0 46px rgba(139,92,246,.6)}
+.num{flex:none;display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;background:linear-gradient(135deg,var(--cy),var(--vi));color:#06101c;font-weight:800;font-size:19px;margin-inline-end:10px}
+.fear{display:flex;align-items:center}
+.imp{font-size:18px;line-height:1.55;color:var(--mu)}.imp b{display:block;color:var(--tx);font-size:21px;margin-bottom:4px}
+#term{font-size:21px;padding:12px 16px;background:#04070e;border:1px solid var(--bd);border-radius:12px;min-height:54px}
+.ps{display:flex;justify-content:space-between;align-items:center;gap:12px;text-align:start;padding:8px 14px;border-radius:12px;border:1px solid var(--bd);background:rgba(130,150,255,.07);transition:.2s}
+.ps code{font-size:17px;color:var(--cy)}.ps small{font-size:15px;color:var(--mu);white-space:nowrap}
+.ps:hover,.ps.on{border-color:var(--cy);background:rgba(0,240,255,.12);box-shadow:0 0 16px rgba(0,240,255,.2)}
+.erb{background:rgba(244,63,94,.12);border:1px solid var(--ro);border-radius:14px;padding:14px 18px;font-size:19px;line-height:1.6;font-family:Cairo,sans-serif;direction:inherit;text-align:start}.erb b{color:#ff9db0;font-size:22px}.erb code{color:#ff9db0;font-size:18px}
+.fixb{margin-top:8px;background:var(--em);color:#03110b;border:0;border-radius:10px;padding:7px 18px;font-weight:800;font-size:17px}
+#pout{font:700 25px/1.5 'JetBrains Mono',monospace;direction:ltr;text-align:center;color:var(--em);min-height:84px;display:flex;align-items:center;justify-content:center;flex-direction:column}
+.qb{flex:none;padding:12px 18px;border-radius:16px;border:2px solid var(--cy);background:linear-gradient(120deg,rgba(0,240,255,.16),rgba(139,92,246,.18));font-size:24px;font-weight:800;box-shadow:0 0 24px rgba(0,240,255,.3);transition:.25s}.qb:hover,.qb.on{transform:scale(1.01);box-shadow:0 0 36px rgba(0,240,255,.5)}
+.qa{display:none;flex:none;font-size:19px;line-height:1.55;padding:10px 20px}.qa.show{display:block;animation:in .5s both}.qa>div{margin:4px 0}
+.qa b{color:var(--cy)}
+.pill{max-width:62%;white-space:normal;line-height:1.35;text-align:center}
+</style>
+</head>
+<body>
+<div id="stage">
+<canvas id="bg" width="1600" height="900"></canvas>
+<header id="top">
+<div class="brand">∞ <ar>ما وراء الأرقام</ar><en>Beyond Numbers</en> <span style="color:var(--mu);font-weight:500;font-size:16px">· <ar>بهاء الدين غنيمات</ar><en>Bahaa Al-Deen Ghnaimat</en></span></div>
+<div id="tm"><button class="b" id="ts" title="Start">▶</button><button class="b" id="tp" title="Pause">⏸</button><button class="b" id="tr" title="Reset">↺</button><span id="clk">10:00</span><span id="bd"></span></div>
+<div class="rt"><a class="b" href="../index.html" style="text-decoration:none;color:inherit">🏠 <ar>الرئيسية</ar><en>Home</en></a><button class="b" id="lg">AR | EN</button><button class="b" id="fs">⛶</button></div>
+</header>
+<main id="deck">
+
+<section class="sl on" id="s0">
+<div class="hero1 st"><ar>الإنسان ضد الآلة</ar><en>Human vs. Machine</en></div>
+<div class="g2" style="grid-template-columns:1.25fr 1fr">
+<div class="c st col">
+<div class="tag"><ar>تحدّي التكامل</ar><en>The Integral Challenge</en></div>
+<div class="mi">∫ <span class="fr"><i>1</i><i>x⁴ + 1</i></span> dx</div>
+<div class="q"><ar>كم دقيقة بدنا نحل هاد بإيدنا؟</ar><en>How many minutes to solve this by hand?</en></div>
+<div class="row" style="justify-content:center;gap:24px"><button class="run" id="run">▶ <ar>شغّل الآلة</ar><en>Run Engine</en></button><div id="t1" class="mono big">0.000 sec</div></div>
+<div id="res" class="hid col"><div class="mono ans">= (1/(4√2))·ln((x²+√2·x+1)/(x²−√2·x+1)) + (1/(2√2))·[arctan(√2·x+1) + arctan(√2·x−1)] + C</div><canvas class="pl" id="cv1" width="1260" height="330"></canvas></div>
+</div>
+<div class="c st col"><div class="tag" style="font-size:23px"><ar>الأسئلة الرئيسية التي سنجيب عليها خلال هذه الفقرة</ar><en>Key Questions We Will Answer in This Session</en></div>
+<button class="fear"><span class="num">1</span><span><ar>هل الاعتماد على البرمجية رح يخليني ضعيف بالرياضيات؟</ar><en>Will relying on software make me weak at math?</en></span></button>
+<button class="fear"><span class="num">2</span><span><ar>هل هي برمجة معقدة بس لطلاب الـ IT؟</ar><en>Is this complex coding only for IT students?</en></span></button>
+<button class="fear"><span class="num">3</span><span><ar>هل هي مجرد آلة حاسبة متطورة؟</ar><en>Is it just a fancy calculator?</en></span></button>
+</div></div></section>
+
+<section class="sl" id="s1">
+<div class="h st"><u>2</u><ar>الخط الزمني: الأصل والانتشار والأثر الحقيقي</ar><en>Timeline: origins, spread &amp; real impact</en></div>
+<div class="c st tlw"><div class="ln"></div><div class="fi2" id="tf"></div><div class="nodes" id="nodes"></div></div>
+<div class="c st" id="tc"></div>
+<div class="tag st" style="font-size:22px;flex:none"><ar>مساهمات وإنجازات حقيقية غيّرت الرياضيات</ar><en>Real contributions that changed mathematics</en></div>
+<div class="g2 st" style="grid-template-columns:repeat(3,1fr);flex:none">
+<div class="c imp"><b>🎨 <ar>مبرهنة الألوان الأربعة · 1976</ar><en>Four Color Theorem · 1976</en></b><ar>أول مبرهنة رياضية كبرى تُثبت بمساعدة الحاسوب عبر فحص آلاف الحالات المستحيلة يدوياً.</ar><en>The first major theorem proved with computer help, by checking thousands of cases impossible by hand.</en></div>
+<div class="c imp"><b>🔮 <ar>حدسية كبلر · 1998 / 2014</ar><en>Kepler Conjecture · 1998 / 2014</en></b><ar>إثبات والتحقق الرسمي من مسألة تعبئة الكرات التي حيّرت الرياضيين 400 عام، باستخدام البرمجيات الرياضية.</ar><en>Proof and formal verification of the sphere-packing problem that puzzled mathematicians for 400 years.</en></div>
+<div class="c imp"><b>🚀 <ar>اكتشافات ونمذجة واقعية</ar><en>Discoveries &amp; real-world modeling</en></b><ar>حساب تريليونات الخانات من π، تصميم أنظمة التشفير الحديثة، وحل المعادلات التفاضلية غير الخطية في الطيران والفضاء.</ar><en>Trillions of digits of π, modern cryptography, and nonlinear differential equations in aerospace.</en></div>
+</div></section>
+
+<section class="sl" id="s2">
+<div class="h st"><u>3</u><ar>قابل العمالقة: نقاط القوة والاستخدام الأمثل</ar><en>Meet the Giants: strengths &amp; optimal use</en></div>
+<div class="row st" style="flex:none;justify-content:space-between"><div class="mi" style="font-size:36px;padding:0">∫ x² · sin(x) dx</div><span class="pill" style="color:var(--am);font-size:17px"><ar>ويوجد أدوات كثيرة غيرها: WolframAlpha، GeoGebra...</ar><en>Many more tools exist: WolframAlpha, GeoGebra...</en></span></div>
+<div class="tabs st" id="tabs"></div>
+<div class="g2 st" style="grid-template-columns:1.1fr 1fr"><div class="col"><div class="tag"><ar>الكود الحقيقي</ar><en>Real syntax</en></div><pre id="code" class="fade"></pre></div>
+<div class="col" id="tinfo" style="gap:14px"></div></div>
+<button class="qb st" id="qb">❓ <ar>أنا حيران، أي لغة أبلش أتعلم؟</ar><en>I'm confused, which language should I start learning?</en></button>
+<div class="c qa" id="qa"><div><span class="num">1</span><ar><b>ابدأ بالبرمجية التي يدرسها القسم في مادة Math 291:</b> حالياً القسم يعتمد <b>Maple</b> (وسابقاً كان يعتمد <b>Mathematica</b>)، فالمادة هي بوابتك الأولى الصحيحة.</ar><en><b>Start with the package your department teaches in Math 291:</b> currently <b>Maple</b> (previously <b>Mathematica</b>) — the course is your right first gateway.</en></div>
+<div><span class="num">2</span><ar><b>شو المطلوب منك بالبداية؟</b> تتعلم <b>الأساسيات</b> فقط — كيف تكتب الكود، وكيف تتعرف على بنية الأوامر.</ar><en><b>What is expected at first?</b> Learn only the <b>basics</b> — how to write code and recognize the structure of commands.</en></div>
+<div><span class="num">3</span><ar><b>المرحلة التالية (الانطلاق):</b> مجرد ما تتقن الأساسيات، بتفتحلك البرمجية بالكامل؛ بتتعرف على أوامر أكثر، وتربطها ببعضها، والانتقال لأي برمجية ثانية (حسب استخدامها الأمثل) بصير سهل جداً لأن المنطق واحد.</ar><en><b>The next stage (take-off):</b> once you master the basics the whole package opens up — more commands, chaining them, and moving to any other package (by its best use) becomes easy because the logic is the same.</en></div></div>
+</section>
+
+<section class="sl" id="s3">
+<div class="h st"><u>4</u><ar>شو يعني "أمر"؟ + المحاكي المباشر</ar><en>What is a "command"? + Live simulator</en></div>
+<div class="c st" style="flex:none;padding:10px 20px;display:grid;grid-template-columns:1.3fr 1fr;gap:20px;align-items:center">
+<div style="font-size:19px;line-height:1.6"><div class="tag"><ar>تشبيه «الشخص العبقري»</ar><en>The "Genius Person" Analogy</en></div>
+<ar>🧠 تخيّل البرمجية كأنها <b>شخص عبقري</b> جالس أمامك؛ بدك إياه يشتق أو يكامل لك دالة.<br>🗣️ كيف توصل له شو بدك؟ لازم يكون بينكم <b>لغة مشتركة</b> — هاي اللغة هي <b>الأوامر (Commands)</b>.<br>⭐ <b>القاعدة الذهبية:</b> كل أمر له <b>Form (شكل ونمط)</b> لازم تحافظ عليه عشان ما تطلع لك أخطاء. كل اعتمادك على هذه البرمجيات هو إنك تعرف هذا النمط وتتعوّد عليه.</ar>
+<en>🧠 Imagine the software as a <b>genius person</b> sitting in front of you; you want them to differentiate or integrate a function.<br>🗣️ How do you tell them what you want? You need a <b>shared language</b> — that language is <b>Commands</b>.<br>⭐ <b>Golden rule:</b> every command has a <b>Form (pattern)</b> you must keep, or you get errors. Your whole reliance on these tools is knowing this pattern and getting used to it.</en></div>
+<div><div class="pills"><button class="p p1" data-k="0">diff<small><ar>الأمر</ar><en>Command</en></small></button><span>(</span><button class="p p2" data-k="1">x³·sin(x)<small><ar>الدالة</ar><en>Function</en></small></button><span>,</span><button class="p p3" data-k="2">x<small><ar>المتغير</ar><en>Variable</en></small></button><span>)</span></div><div id="anx"></div></div></div>
+<div class="g2 st" style="grid-template-columns:1.05fr 1fr">
+<div class="c col"><div class="tag"><ar>المحاكي المباشر</ar><en>Live Simulator</en></div><div id="pre" class="col" style="gap:7px"></div>
+<div id="term" class="mono"></div>
+<div class="row"><button class="ex" id="go">▶ <ar>نفّذ الأمر</ar><en>Run</en></button><button class="er" id="er">⚠️ <ar>جرّب خطأ بالشكل (Syntax Error)</ar><en>Try a Syntax Error</en></button><span id="aw" class="row hid mono" style="gap:8px;font-size:17px;margin-inline-start:auto">a = <b id="av" style="color:var(--am)">3</b><input type="range" id="sl" min="1" max="5" value="3" style="width:110px"></span></div></div>
+<div class="c col"><div id="pout"></div><canvas class="pl" id="cv2" width="1368" height="620"></canvas></div>
+</div></section>
+
+<section class="sl" id="s4">
+<div class="h st"><u>5</u><ar>الفخوخ والأثر المستقبلي ورادار العادات</ar><en>Traps, long-term impact &amp; habits radar</en></div>
+<div class="ban st" style="padding:9px 18px;font-size:20px"><ar>أغلب المشاكل والفخوخ اللي بقع فيها الطالب هي مشاكل كتابة (Syntax) أو اعتماد أعمى بدون فهم رياضي — كيف تتعامل معها؟</ar><en>Most traps students fall into are syntax issues or blind reliance without mathematical understanding — how do you deal with them?</en></div>
+<div class="tabs st" id="ttabs" style="--tc:var(--ro)"></div>
+<div class="c st tr" id="trap" style="flex:1"></div>
+<div class="g2 st" id="cards" style="grid-template-columns:repeat(4,1fr);flex:none;height:250px"></div>
+</section>
+
+<section class="sl" id="s5">
+<div class="h st"><u>6</u><ar>خارطة التطوير الذاتي والختام</ar><en>Self-Development Roadmap &amp; Closing</en></div>
+<div class="phil st"><ar>الهدف مش إنك تحفظ 200 أمر.. الهدف إنك تتعلم كيف تفكّر رياضياً وتخلي الآلة تشتغل عندك.</ar><en>The goal isn't memorizing 200 commands — it's learning to think mathematically and letting the machine work for you.</en></div>
+<div class="g2 st" id="steps" style="grid-template-columns:1fr 1fr;flex:none"></div>
+<div class="c st row" style="gap:24px;flex:1"><div class="qr"><span>QR<br><small style="font:600 14px Cairo"><ar>ضع الصورة هنا</ar><en>drop image here</en></small></span></div>
+<div style="flex:1;font-size:26px;line-height:1.6;font-weight:700"><ar>«الرياضيات هي اللي بتفكّر.. والبرمجية هي اللي بتنفّذ.»</ar><en>"Mathematics does the thinking — software does the doing."</en><div style="font-size:18px;color:var(--mu);font-weight:500;margin-top:6px"><ar>امسح الرمز للوصول إلى مصادر الندوة</ar><en>Scan the code for the seminar resources</en></div></div>
+<div style="text-align:center"><div id="prg" class="mono big" style="font-size:30px">0/4</div><button class="rs" id="rst" style="margin-top:8px">↺ <ar>إعادة العرض</ar><en>Restart</en></button><a class="rs" href="../index.html" style="display:block;margin-top:8px;text-decoration:none;color:inherit">← <ar>العودة للموقع</ar><en>Back to site</en></a></div></div>
+</section>
+</main>
+<footer id="bot"><button class="b fl" id="pv">▶</button><div id="pg"></div><button class="b fl" id="nx" style="transform:none">◀</button><span id="cn" class="mono" style="color:var(--mu)"></span></footer>
+</div>
+<script>
+var $=function(s,p){return(p||document).querySelector(s)},$$=function(s,p){return[].slice.call((p||document).querySelectorAll(s))},R=document.documentElement;
+var L=function(a,e){return'<ar>'+a+'</ar><en>'+e+'</en>'};
+try{var sv=localStorage.getItem('lang');if(sv=='en'||sv=='ar'){R.lang=sv;R.dir=sv=='ar'?'rtl':'ltr'}}catch(e){}
+/* ---------- stage fit + background ---------- */
+var stage=$('#stage');function fit(){stage.style.transform='translate(-50%,-50%) scale('+Math.min(innerWidth/1600,innerHeight/900)+')'}fit();addEventListener('resize',fit);
+var bc=$('#bg').getContext('2d'),P=[];for(var i=0;i<60;i++)P.push({x:Math.random()*1600,y:Math.random()*900,vx:(Math.random()-.5)*.35,vy:(Math.random()-.5)*.35,s:'∑π∫∞√θΔ'.charAt(i%7),b:i%3==0});
+(function bgl(){bc.clearRect(0,0,1600,900);bc.strokeStyle='rgba(120,140,255,.055)';bc.lineWidth=1;for(var x=0;x<1600;x+=64){bc.beginPath();bc.moveTo(x+.5,0);bc.lineTo(x+.5,900);bc.stroke()}for(var y=0;y<900;y+=64){bc.beginPath();bc.moveTo(0,y+.5);bc.lineTo(1600,y+.5);bc.stroke()}
+P.forEach(function(p){p.x=(p.x+p.vx+1600)%1600;p.y=(p.y+p.vy+900)%900;if(p.b){bc.fillStyle='rgba(0,240,255,.22)';bc.font='26px Georgia';bc.fillText(p.s,p.x,p.y)}else{bc.fillStyle='rgba(139,92,246,.45)';bc.beginPath();bc.arc(p.x,p.y,1.6,0,6.3);bc.fill()}});requestAnimationFrame(bgl)})();
+/* ---------- plotting ---------- */
+function nice(r){var e=Math.pow(10,Math.floor(Math.log(r/5)/Math.LN10)),m=r/5/e;return(m<1.5?1:m<3.5?2:m<7.5?5:10)*e}
+function plot(cv,fs,Rg,p,dot){var c=cv.getContext('2d'),W=cv.width,H=cv.height,lo=1e9,hi=-1e9,V=[],a0=Rg[0],a1=Rg[1];p=p==null?1:p;c.clearRect(0,0,W,H);
+fs.forEach(function(o){var a=[];for(var i=0;i<=W;i++){var y=o.f(a0+(a1-a0)*i/W);if(!isFinite(y))y=NaN;a.push(y);if(y==y&&Math.abs(y)<1e3){lo=Math.min(lo,y);hi=Math.max(hi,y)}}V.push(a)});
+lo=Math.max(lo,-60);hi=Math.min(hi,60);if(hi-lo<1e-3){hi+=1;lo-=1}var pd=(hi-lo)*.14;lo-=pd;hi+=pd;
+var X=function(x){return(x-a0)/(a1-a0)*W},Y=function(y){return H-(y-lo)/(hi-lo)*H},sx=nice(a1-a0),sy=nice(hi-lo);
+c.lineWidth=1.5;c.font='20px JetBrains Mono,monospace';c.fillStyle='rgba(203,213,225,.85)';c.strokeStyle='rgba(130,150,255,.16)';
+for(var x=Math.ceil(a0/sx)*sx;x<=a1;x+=sx){c.beginPath();c.moveTo(X(x),0);c.lineTo(X(x),H);c.stroke();if(Math.abs(x)>1e-9)c.fillText(+x.toFixed(2),X(x)+4,Math.min(H-6,Math.max(20,Y(0)+22)))}
+for(var y=Math.ceil(lo/sy)*sy;y<=hi;y+=sy){c.beginPath();c.moveTo(0,Y(y));c.lineTo(W,Y(y));c.stroke();if(Math.abs(y)>1e-9)c.fillText(+y.toFixed(2),Math.min(W-60,Math.max(6,X(0)+6)),Y(y)-5)}
+c.strokeStyle='rgba(248,250,252,.92)';c.lineWidth=3;c.beginPath();if(lo<0&&hi>0){c.moveTo(0,Y(0));c.lineTo(W,Y(0))}if(a0<0&&a1>0){c.moveTo(X(0),0);c.lineTo(X(0),H)}c.stroke();
+c.lineJoin='round';c.lineCap='round';
+fs.forEach(function(o,k){var a=V[k],pr=null;c.beginPath();for(var i=0;i<=W*p;i++){var y=a[i];if(y!=y){pr=null;continue}var py=Y(y);if(pr===null||Math.abs(py-pr)>H*.7)c.moveTo(i,py);else c.lineTo(i,py);pr=py}
+c.shadowColor=o.c;c.shadowBlur=20;c.strokeStyle=o.c;c.lineWidth=4.5;c.stroke();c.shadowBlur=0});
+if(dot&&p>=1){c.beginPath();c.arc(X(dot[0]),Y(dot[1]),10,0,6.3);c.fillStyle='#070B14';c.fill();c.strokeStyle='#F8FAFC';c.lineWidth=3.5;c.stroke()}}
+/* ---------- slide 1 ---------- */
+var busy=0;$('#run').onclick=function(){if(busy)return;busy=1;var t=$('#t1'),s=performance.now();
+(function f(){var e=performance.now()-s;if(e<1100){t.textContent=(Math.random()*9).toFixed(3)+' sec';requestAnimationFrame(f)}else{t.textContent='0.004 sec';$('#res').className='col show';var s2=performance.now();(function g(){var q=Math.min((performance.now()-s2)/1400,1);plot($('#cv1'),[{f:function(x){return 1/(x*x*x*x+1)},c:'#00F0FF'}],[-4,4],q);if(q<1)requestAnimationFrame(g);else busy=0})()}})()};
+$$('.fear').forEach(function(b){b.onclick=function(){var on=b.classList.contains('on');$$('.fear').forEach(function(x){x.classList.remove('on')});if(!on)b.classList.add('on')}});
+/* ---------- slide 2 ---------- */
+var TL=[['< 1960s',['لماذا اخترعها الإنسان؟ — الحاجة الأصلية','Why did humans invent it? — The original need'],['الحسابات اليدوية الضخمة في الفيزياء والفلك والهندسة كانت تستغرق أشهراً ومليئة بالأخطاء البشرية؛ فبدأ البشر بالبحث عن آلة لا تحسب الأرقام فقط، بل تتعامل مع الرموز والمعادلات.','Huge hand calculations in physics, astronomy and engineering took months and were full of human error; people began looking for a machine that handles not only numbers but symbols and equations.']],
+['1968',['البداية الحقيقية — Macsyma في MIT','The real beginning — Macsyma at MIT'],['أول نظام جبر حاسوبي رمزي متكامل (CAS) أثبت أن الحاسوب يستطيع الاشتقاق والتكامل وحل المعادلات رمزياً.','The first full symbolic computer algebra system (CAS) proved that a computer can differentiate, integrate and solve equations symbolically.']],
+['1980s',['ثورة الحزم الحديثة — العصر الذهبي','The modern packages revolution — the golden age'],['ولادة العمالقة: Maple (1980، جامعة ووترلو)، MATLAB (1984، للمصفوفات والهندسة)، وMathematica (1988، ستيفن ولفرام).','The giants are born: Maple (1980, Univ. of Waterloo), MATLAB (1984, matrices & engineering) and Mathematica (1988, Stephen Wolfram).']],
+['2000s–2010s',['التطبيق والانتشار العالمي','Application & global spread'],['انتشار البرمجيات مفتوحة المصدر مثل Python (SymPy/NumPy) ومحركات الويب مثل WolframAlpha (2009)، مما جعل الرياضيات الحاسوبية بمتناول كل طالب وباحث.','Open-source tools like Python (SymPy/NumPy) and web engines like WolframAlpha (2009) put computational math within reach of every student and researcher.']],
+[L('اليوم','Today'),['العصر الحديث','The modern era'],['أصبحت العمود الفقري للتطبيقات العلمية الحديثة، من الذكاء الاصطناعي والتشفير إلى المحاكاة الفيزيائية والبحث الرياضي المتقدم.','The backbone of modern scientific applications, from AI and cryptography to physics simulation and advanced mathematical research.']]];
+var nd=$('#nodes');TL.forEach(function(t,i){var b=document.createElement('button');b.className='nd';b.innerHTML='<s></s><span class="mono">'+t[0]+'</span>';b.onclick=function(){tl(i)};nd.appendChild(b)});
+function tl(i){$$('.nd').forEach(function(n,j){n.classList.toggle('on',j==i)});$('#tf').style.width=(i/4*1180)+'px';var t=TL[i];$('#tc').innerHTML='<div class="fade"><div class="yr">'+t[0]+'</div><h3>'+L(t[1][0],t[1][1])+'</h3><p>'+L(t[2][0],t[2][1])+'</p></div>'}tl(0);
+/* ---------- slide 3 ---------- */
+var TB=[['Maple','int(x^2 * sin(x), x);','#00F0FF',['الرياضيات الرمزية، الجبر، والتدريس الجامعي (بسيط ومباشر)','Symbolic math, algebra and university teaching (simple and direct)']],
+['Mathematica','Integrate[x^2 * Sin[x], x]','#8B5CF6',['التحليل الرياضي العميق، الفيزياء النظرية، والرسوم المعقدة','Deep mathematical analysis, theoretical physics and complex graphics']],
+['MATLAB','syms x;\nint(x^2 * sin(x), x)','#F59E0B',['المصفوفات، التحليل العددي، والنمذجة الهندسية','Matrices, numerical analysis and engineering modeling']],
+['Python (SymPy)','import sympy as sp\nx = sp.symbols(\'x\')\nsp.integrate(x**2 * sp.sin(x), x)','#10B981',['مجاني ومفتوح المصدر، مثالي لسوق العمل وعلم البيانات والذكاء الاصطناعي','Free and open-source, ideal for the job market, data science and AI']]];
+function hl(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/\b(int|Integrate|integrate|syms|symbols|import|as)\b|\b(sin|Sin)\b|(\d+)/g,function(m,a,b,c){return a?'<i class="k1">'+m+'</i>':b?'<i class="k2">'+m+'</i>':c?'<i class="k3">'+m+'</i>':m})}
+var tb=$('#tabs');TB.forEach(function(t,i){var b=document.createElement('button');b.textContent=t[0];b.style.setProperty('--tc',t[2]);b.onclick=function(){tab(i)};tb.appendChild(b)});
+function tab(i){var t=TB[i];$$('button',tb).forEach(function(b,j){b.classList.toggle('on',j==i)});var c=$('#code');c.className='';void c.offsetWidth;c.className='fade';c.innerHTML=hl(t[1]);
+$('#tinfo').innerHTML='<div class="fade"><div class="tag"><ar>الناتج (نفسه بكل البرمجيات)</ar><en>Output (same everywhere)</en></div><div class="out">−x² cos(x) + 2x sin(x) + 2 cos(x) <span style="font-size:17px;color:var(--mu)">(+ C)</span></div></div><div class="fade"><span class="pill" style="color:'+t[2]+'">★ '+L('نقطة القوة والاستخدام الأمثل','Strength & optimal use')+'</span><div style="font-size:23px;margin-top:8px;line-height:1.5">'+L(t[3][0],t[3][1])+'</div></div>'}tab(0);
+$('#qb').onclick=function(){this.classList.toggle('on');$('#qa').classList.toggle('show')};
+/* ---------- slide 4 ---------- */
+var E=[['الأمر: شو بدك من العبقري؟','Command: what do you want from the genius?'],['الدالة: الهدف — على أي دالة؟','Function: the target — on which function?'],['المتغير: بالنسبة لمين؟','Variable: with respect to what?']],ED=L('لكل أمر Form ثابت — تعوّد عليه وخلص!','Every command has a fixed Form — get used to it!');
+function an(k){$$('.p').forEach(function(p,j){p.classList.toggle('on',j==k)});$('#anx').innerHTML=k==null?ED:L(E[k][0],E[k][1])}an();
+$$('.p').forEach(function(p){p.onmouseenter=p.onclick=function(){an(+p.dataset.k)};p.onmouseleave=function(){an()}});
+var A=3,cur4=0,brk=0,PS=[
+{c:'diff(x^3 * sin(x), x)',l:['اشتقاق — Calc 1','Differentiation — Calc 1'],r:function(){return'd/dx [ x³·sin(x) ] = 3x²·sin(x) + x³·cos(x)'},fs:function(){return[{f:function(x){return x*x*x*Math.sin(x)},c:'#00F0FF'},{f:function(x){return 3*x*x*Math.sin(x)+x*x*x*Math.cos(x)},c:'#8B5CF6'}]},R:[-3.5,3.5]},
+{c:'int(x^2 * exp(x), x)',l:['تكامل — Calc 2','Integration — Calc 2'],r:function(){return'∫ x²·eˣ dx = eˣ·(x² − 2x + 2) + C'},fs:function(){return[{f:function(x){return x*x*Math.exp(x)},c:'#00F0FF'},{f:function(x){return Math.exp(x)*(x*x-2*x+2)},c:'#10B981'}]},R:[-6,2]},
+{c:'limit(sin(x)/x, x = 0)',l:['نهاية — Calc 1','Limit — Calc 1'],r:function(){return'lim x→0  sin(x)/x = 1'},fs:function(){return[{f:function(x){return Math.sin(x)/x},c:'#00F0FF'}]},R:[-12,12],dot:[0,1]},
+{c:'plot(sin(a*x), x = -6..6)',l:['رسم بياني تفاعلي — غيّر a','Interactive plot — change a'],r:function(){return'plot:  sin('+(A==1?'':A)+'x),  −6 ≤ x ≤ 6'},fs:function(){return[{f:function(x){return Math.sin(A*x)},c:'#00F0FF'}]},R:[-6,6],sl:1}];
+PS.forEach(function(p,i){var b=document.createElement('button');b.className='ps';b.innerHTML='<code>'+p.c+'</code><small>'+L(p.l[0],p.l[1])+'</small>';b.onclick=function(){sel(i)};$('#pre').appendChild(b)});
+function cmdOf(){var c=PS[cur4].c;if(brk==1)return c.replace(/^./,function(x){return x.toUpperCase()});if(brk==2)return c.replace(/\)$/,'');return c}
+function sel(i){cur4=i;brk=0;$$('.ps').forEach(function(b,j){b.classList.toggle('on',j==i)});$('#aw').className=PS[i].sl?'row mono':'row hid mono';draw(false)}
+function draw(go){var P=PS[cur4];$('#term').innerHTML='<span style="color:var(--mu)">&gt;</span> <span style="color:'+(brk?'#ff8da1':'var(--cy)')+'">'+cmdOf()+'</span>';
+if(brk){var n=PS[cur4].c.match(/^[a-z]+/)[0];$('#pout').innerHTML='<div class="erb"><b>⚠️ Error</b><div>'+(brk==1?L('العبقري ما فهمك! الأوامر حسّاسة لحالة الأحرف: <code>'+n.replace(/^./,function(x){return x.toUpperCase()})+'</code> غير <code>'+n+'</code>.','The genius did not understand you! Commands are case-sensitive: <code>'+n.replace(/^./,function(x){return x.toUpperCase()})+'</code> is not <code>'+n+'</code>.'):L('العبقري ما فهمك! ناقص قوس إغلاق <code>)</code> بآخر الأمر، فالجملة ما اكتملت.','The genius did not understand you! A closing <code>)</code> is missing, so the sentence is incomplete.'))+'</div><button class="fixb" id="fx">✓ '+L('صحّح بضغطة','Fix in 1 click')+'</button></div>';
+$('#fx').onclick=function(){brk=0;draw(true)};var c=$('#cv2').getContext('2d');c.clearRect(0,0,1368,620);return}
+if(!go){$('#pout').innerHTML='<span style="color:var(--mu);font-size:21px;font-family:Cairo,sans-serif">'+L('اضغط ▶ نفّذ الأمر لعرض النتيجة','Press ▶ Run to see the result')+'</span>';$('#cv2').getContext('2d').clearRect(0,0,1368,620);return}
+$('#pout').textContent=P.r();var s=performance.now();(function g(){var q=Math.min((performance.now()-s)/900,1);plot($('#cv2'),P.fs(),P.R,q,P.dot);if(q<1)requestAnimationFrame(g)})()}
+$('#go').onclick=function(){brk=0;draw(true)};
+$('#er').onclick=function(){brk=brk==1?2:1;draw(false)};
+$('#sl').oninput=function(){A=+this.value;$('#av').textContent=A;if(cur4==3&&!brk)draw(true)};
+sel(0);
+/* ---------- slide 5 ---------- */
+var TR=[['فخ الأقواس','Parentheses Trap','1/2*x',L('بدك 1/(2x) وكتبت هيك','You wanted 1/(2x) and typed this'),'(1/2)·x = x/2',L('الآلة بتقرأ: <span class="rd">(1/2)·x</span> بدل <span class="gr">1/(2x)</span>. القسمة والضرب من نفس المرتبة وبينحسبوا من اليسار لليمين.','The machine reads <span class="rd">(1/2)·x</span> instead of <span class="gr">1/(2x)</span>. Division and multiplication share precedence and run left to right.'),L('دائماً استخدم الأقواس لتجميع المقامات والأسس، وتأكد من قراءة الشكل الرياضي الناتج قبل اعتماد الحل.','Always use parentheses to group denominators and exponents, and read the resulting math form before trusting the answer.')],
+['فخ الكتابة وحالة الأحرف','Typing & Case Trap','2x   ·   Sin(x)   ·   Int(x, x)',L('نسيت * أو غلّطت بحالة الأحرف','Missing * or wrong capitalization'),'Error  /  Int(x, x)  (unevaluated)',L('<span class="rd">2x</span> بدون <b>*</b> بتعطي خطأ، و<span class="rd">Sin</span> غير معروفة، و<span class="rd">Int</span> بتبقى رمزاً غير محسوب بدل ما تكامل.','<span class="rd">2x</span> without <b>*</b> throws an error, <span class="rd">Sin</span> is unknown, and <span class="rd">Int</span> stays an unevaluated symbol instead of integrating.'),L('احترم الـ Form الخاص بالبرمجية (حالة الأحرف، علامة *، الفاصلة المنقوطة) واقرأ رسالة الخطأ بدل ما تخاف منها.','Respect the software’s Form (case, the * sign, the semicolon) and read the error message instead of fearing it.')],
+['فخ الاعتماد الأعمى','Blind Reliance Trap','int(1/x, x)',L('الإدخال','Input'),'ln(x)',L('الجواب ناقص: <span class="rd">|x|</span> للمجال الحقيقي (x&lt;0) و<span class="rd">+ C</span>. الصح: <b class="mono gr">ln|x| + C</b>. وبالتكاملات غير المتصلة مثل ∫₋₁¹ 1/x² dx الـ FTC الأعمى بيعطي <b class="mono rd">−2</b> لدالة موجبة! والاعتماد الأعمى بيكسر حدسك الرياضي مع الوقت.','The answer is incomplete: <span class="rd">|x|</span> for the real domain (x&lt;0) and <span class="rd">+ C</span>. Correct: <b class="mono gr">ln|x| + C</b>. On discontinuous integrals like ∫₋₁¹ 1/x² dx blind FTC gives <b class="mono rd">−2</b> for a positive function! Blind trust erodes your mathematical intuition over time.'),L('الآلة أداة مساعدة مش بديل عن عقلك؛ افهم الشرط الرياضي والمجال أولاً، ولا تعتمد عليها بالأساسيات البسيطة عشان ما يضعف مستواك لقدام.','The machine is a helper, not a replacement for your mind: understand the condition and domain first, and don’t rely on it for simple basics, or your level will weaken.')]];
+var tt=$('#ttabs');TR.forEach(function(t,i){var b=document.createElement('button');b.innerHTML=(i+1)+'. '+L(t[0],t[1]);b.onclick=function(){trap(i)};tt.appendChild(b)});
+function trap(i){var t=TR[i];$$('button',tt).forEach(function(b,j){b.classList.toggle('on',j==i)});
+$('#trap').innerHTML='<div class="g2 fade" style="grid-template-columns:1fr 1fr;flex:none"><div><div class="mo">'+t[3]+'</div><div class="cm">'+t[2]+'</div></div><div><div class="mo">'+L('مخرجات الآلة','Machine output')+'</div><div class="cm" style="color:var(--ro)">'+t[4]+'</div></div></div><button class="rvb" id="rvb">🔍 '+L('كشف الفخ وكيف تتعامل معه','Reveal the trap & how to deal with it')+'</button><div class="rv" id="rvx"><div>'+t[5]+'</div><div style="margin-top:8px;color:#a7f3d0"><b>'+L('كيف تتعامل معه بالمستقبل؟','How to deal with it in the future?')+'</b> '+t[6]+'</div></div>';
+$('#rvb').onclick=function(){$('#rvx').classList.toggle('show')}}trap(0);
+var HB=[['أحل المسألة بإيدي بعدين أتحقق من خطواتي عالبرنامج','I solve it by hand, then verify my steps with the software',1,['سلوك صح وفائدة حقيقية','Right habit, real benefit'],['يقوي فهمك ويكشف أخطاء الجبر فوراً.','Strengthens understanding and catches algebra mistakes instantly.']],
+['أحفظ الأوامر بصم من التلخيص عشان أنجح بالامتحان','I memorize commands from a summary to pass the exam',0,['سلوك غلط بضعّفك','Wrong habit, it weakens you'],['بتنساها خلال يومين؛ افهم نمط الأمر وطبّق بإيدك.','You forget them within two days; understand the command pattern and practice by hand.']],
+['أرسم الدالة بالبرنامج عشان أتخيل النهاية أو التقارب قبل البرهان','I plot the function to visualize the limit or convergence before the proof',1,['سلوك صح وفائدة حقيقية','Right habit, real benefit'],['يحوّل المفاهيم المجردة لصورة بصرية واضحة.','Turns abstract concepts into a clear visual picture.']],
+['أعتمد عالبرنامج بحسابات بسيطة زي مشتقة x² + 3x','I rely on software for simple calculations like the derivative of x² + 3x',0,['سلوك غلط بضعّفك','Wrong habit, it weakens you'],['يضعف مهارتك الذهنية؛ وفّر الآلة للشغل الثقيل.','Weakens your mental skills; save the machine for heavy lifting.']]];
+HB.forEach(function(h){var d=document.createElement('div');d.className='fc';d.innerHTML='<div class="fi"><div class="ff"><small>'+L('صح ولا غلط؟ اضغط للكشف','Right or wrong? Tap to reveal')+'</small>'+L(h[0],h[1])+'</div><div class="fb '+(h[2]?'ok':'no')+'"><b>'+(h[2]?'✅ ':'❌ ')+L(h[3][0],h[3][1])+'</b>'+L(h[4][0],h[4][1])+'</div></div>';d.onclick=function(){d.classList.toggle('f')};$('#cards').appendChild(d)});
+/* ---------- slide 6 ---------- */
+var SPS=[['ابدأ بأداة واحدة وأتقن منطقها','Master one tool deeply','من مادة القسم Math 291 — والباقي بصير سهل','From the department’s Math 291 — the rest becomes easy'],['اربطها بموادك الحالية','Connect it to your current courses','استخدمها مع الكالك واللينير كمساعد دراسي مش كمادة منفصلة','Use it with Calculus and Linear Algebra as a study aid, not a separate subject'],['اكسر حاجز الخوف من الأخطاء','Break the fear of errors','كل رسالة خطأ حمراء هي معلم مجاني بصلحلك الـ Form','Every red error is a free teacher fixing your Form'],['قاعدة 70/30','The 70/30 rule','70% تفكير وحل يدوي لبناء الأساس، 30% برمجية للتحقق والاستكشاف','70% hand thinking to build the foundation, 30% software to verify and explore']];
+SPS.forEach(function(s,i){var b=document.createElement('button');b.className='sp';b.innerHTML='<s>✓</s><div><b>'+(i+1)+'. '+L(s[0],s[1])+'</b><small>'+L(s[2],s[3])+'</small></div>';b.onclick=function(){b.classList.toggle('on');$('#prg').textContent=$$('.sp.on').length+'/4'};$('#steps').appendChild(b)});
+/* ---------- navigation, timer, language ---------- */
+var S=$$('.sl'),cur=0,DUR=['1:30','1:30','1:30','2:15','2:00','1:15'];
+S.forEach(function(s){$$('.st',s).forEach(function(e,i){e.style.setProperty('--i',i)})});
+S.forEach(function(s,i){var d=document.createElement('i');d.onclick=function(){go(i)};$('#pg').appendChild(d)});
+function go(n){n=Math.max(0,Math.min(5,n));if(n!=cur){S[cur].classList.remove('on');cur=n;S[n].classList.add('on')}$$('#pg i').forEach(function(d,j){d.className=j==cur?'on':j<cur?'d':''});$('#bd').innerHTML='⏱ '+DUR[cur]+' · '+L('هذه الشريحة','this slide');$('#cn').textContent=(cur+1)+' / 6'}go(0);
+$('#nx').onclick=function(){go(cur+1)};$('#pv').onclick=function(){go(cur-1)};$('#rst').onclick=function(){go(0)};
+document.addEventListener('keydown',function(e){if(/INPUT|SELECT|TEXTAREA/.test(e.target.tagName))return;var r=R.dir=='rtl',nx=r?'ArrowLeft':'ArrowRight',pv=r?'ArrowRight':'ArrowLeft';if(e.key==' '||e.key==nx){go(cur+1);e.preventDefault()}else if(e.key==pv)go(cur-1)});
+var T=600,ti=null;function ck(){var m=Math.floor(T/60),s=T%60,c=$('#clk');c.textContent=m+':'+(s<10?'0':'')+s;c.className=T<=30?'ro':T<=120?'am':''}ck();
+$('#ts').onclick=function(){if(ti)return;ti=setInterval(function(){if(T>0){T--;ck()}},1000)};$('#tp').onclick=function(){clearInterval(ti);ti=null};$('#tr').onclick=function(){clearInterval(ti);ti=null;T=600;ck()};
+$('#lg').onclick=function(){var a=R.lang=='ar';R.lang=a?'en':'ar';R.dir=a?'ltr':'rtl';try{localStorage.setItem('lang',R.lang)}catch(e){}};
+$('#fs').onclick=function(){document.fullscreenElement?document.exitFullscreen():R.requestFullscreen&&R.requestFullscreen()};
+</script>
+</body>
+</html>
