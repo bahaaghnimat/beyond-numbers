@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ندوة ما وراء الأرقام | Beyond Numbers Seminar</title>
+<meta name="description" content="ندوة ما وراء الأرقام — قسم الرياضيات، جامعة اليرموك · Beyond Numbers seminar, Yarmouk University">
+<meta property="og:title" content="ندوة ما وراء الأرقام | Beyond Numbers">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Crect width=%27100%27 height=%27100%27 rx=%2722%27 fill=%27%23070B14%27/%3E%3Ctext x=%2750%27 y=%2772%27 font-size=%2780%27 text-anchor=%27middle%27 fill=%27%23e9d6a6%27%3E%E2%88%9E%3C/text%3E%3C/svg%3E">
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&family=Unbounded:wght@400;500;600&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#06070f;--card:rgba(20,23,44,.55);--tx:#eceefa;--mu:#9aa0c2;--ice:#a5c0ff;--lav:#c4b0ff;--gold:#e9d6a6;--bd:rgba(165,192,255,.16);
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:env(safe-area-inset-top,0px);background:var(--bg)}
+body{margin:0;color:var(--tx);font-family:Tajawal,"Space Grotesk",Tahoma,sans-serif;line-height:1.7;overflow-x:hidden}
+html[lang=en] body{font-family:"Space Grotesk",Tajawal,sans-serif}
+#sp{position:fixed;inset:0;width:100%;height:100%;z-index:-2;background:radial-gradient(ellipse at 50% -10%,#16183a,#06070f 70%)}
+.fog{position:fixed;inset:0;z-index:-1;background:radial-gradient(45vmax 35vmax at 85% 15%,rgba(196,176,255,.1),transparent),radial-gradient(40vmax 40vmax at 0 80%,rgba(165,192,255,.08),transparent)}
+#bar{position:fixed;top:0;inset-inline:0;height:2px;z-index:50;background:linear-gradient(90deg,var(--ice),var(--lav),var(--gold));transform:scaleX(0);transform-origin:right}
+html[dir=ltr] #bar{transform-origin:left}
+#lg{position:fixed;top:calc(12px + env(safe-area-inset-top,0px));inset-inline-end:12px;z-index:40;border:1px solid var(--bd);color:var(--tx);background:rgba(10,12,26,.55);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-radius:99px;padding:6px 16px;font:500 14px Tajawal,sans-serif;cursor:pointer}
+html[dir=ltr] .ar,html[dir=rtl] .en{display:none}
+.hero{text-align:center;padding:70px 18px 50px;position:relative;min-height:92vh;display:flex;flex-direction:column;align-items:center;justify-content:center;perspective:1000px}
+.hc{will-change:transform,opacity}
+.scene{width:200px;height:200px;margin:0 auto 18px;perspective:700px;transform:rotateX(var(--tx2,0deg)) rotateY(var(--ty2,0deg));transition:transform .2s}
+.gy{position:relative;width:100%;height:100%;transform-style:preserve-3d;animation:spin 22s linear infinite}
+@keyframes spin{from{transform:rotateX(-20deg) rotateY(0)}to{transform:rotateX(340deg) rotateY(360deg)}}
+.rg{position:absolute;inset:0;border-radius:50%;border:1px solid rgba(165,192,255,.55);box-shadow:0 0 18px rgba(165,192,255,.15),inset 0 0 18px rgba(196,176,255,.12)}
+.cube{position:absolute;top:50%;left:50%;width:70px;height:70px;margin:-35px;transform-style:preserve-3d;animation:spin2 14s linear infinite reverse}
+@keyframes spin2{to{transform:rotateX(360deg) rotateY(360deg)}}
+.cube span{position:absolute;inset:0;display:grid;place-items:center;font:italic 500 30px serif;color:var(--gold);border:1px solid rgba(233,214,166,.55);background:rgba(233,214,166,.06);-webkit-backdrop-filter:blur(2px)}
+.uni{display:inline-block;border:1px solid var(--bd);border-radius:99px;padding:4px 18px;font-size:14px;color:var(--mu);background:var(--card);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+h1{margin:18px 0 8px;font:800 clamp(38px,11vw,72px)/1.15 Tajawal,sans-serif;background:linear-gradient(100deg,#fff,var(--ice),var(--lav),var(--gold),#fff);background-size:300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:sh 9s linear infinite}
+html[lang=en] h1{font-family:Unbounded,sans-serif;font-weight:500;font-size:clamp(30px,8.5vw,58px);letter-spacing:1px}
+@keyframes sh{to{background-position:300% 0}}
+.sub{color:var(--mu);font-size:18px;max-width:520px;margin:0 auto}
+.cta{display:inline-flex;gap:10px;align-items:center;margin-top:26px;padding:12px 28px;border-radius:99px;color:#0a0c1c;font-weight:700;text-decoration:none;background:linear-gradient(120deg,var(--ice),var(--lav));box-shadow:0 10px 30px rgba(165,192,255,.25);transition:transform .3s}
+.cta:active{transform:scale(.95)}
+.rv{opacity:0;transform:translateY(24px);animation:up 1s forwards}
+@keyframes up{to{opacity:1;transform:none}}
+.tagl{display:inline-flex;align-items:center;gap:14px;margin-top:20px;color:var(--gold);font-weight:800;font-size:19px}
+.tagl::before,.tagl::after{content:"";width:34px;height:1px;background:var(--gold)}
+html[lang=en] .tagl{font-family:Unbounded,sans-serif;font-weight:500;font-size:14px;letter-spacing:.3em}
+.cd{margin-top:14px;color:var(--gold);font-weight:700;font-size:18px;min-height:28px}
+.soon-t{display:inline-block;margin-top:12px;font-size:14px;color:var(--mu);border:1px dashed var(--bd);border-radius:99px;padding:3px 16px}
+.tag2{display:inline-block;font-size:12px;font-weight:700;color:var(--gold);border:1px solid var(--gold);border-radius:99px;padding:0 10px;margin-inline-start:6px}
+.it.live{border-color:#ff5a7a;box-shadow:0 0 34px rgba(255,90,122,.35)}.lt{font-size:13px;font-weight:800;color:#ff8da1;animation:bl2 1.2s infinite}
+@keyframes bl2{50%{opacity:.35}}
+a.sc:hover{border-color:var(--gold)}
+main{max-width:780px;margin:0 auto;padding:0 16px 40px}
+.glass{position:relative;border-radius:22px;background:var(--card);border:1px solid var(--bd);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);box-shadow:0 20px 50px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.07);overflow:hidden}
+.glass::after{content:"";position:absolute;inset:0;background:radial-gradient(220px circle at var(--mx,50%) var(--my,-60%),rgba(196,176,255,.16),transparent);pointer-events:none}
+.info{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;perspective:900px}
+.ic{padding:16px}.ic em{font-style:normal;font-size:24px;display:block}.ic small{color:var(--mu);display:block;font-size:13px}.ic b{font-size:16px;font-weight:500}
+.stats{display:flex;justify-content:space-around;text-align:center;padding:20px 8px;margin-top:12px}
+.stats b{display:block;font:500 32px Unbounded,sans-serif;color:var(--gold)}
+.stats span{color:var(--mu);font-size:14px}
+h2{font-size:26px;margin:50px 0 18px;font-weight:800;display:flex;align-items:center;gap:12px}
+h2::before{content:"";width:34px;height:1px;background:var(--gold)}
+html[lang=en] h2{font-family:Unbounded,sans-serif;font-weight:500;font-size:22px}
+.tl{position:relative;padding-inline-start:38px;perspective:1000px}
+.tl::before{content:"";position:absolute;inset-inline-start:13px;top:6px;bottom:6px;width:1px;background:linear-gradient(var(--ice),var(--lav),var(--gold));opacity:.6}
+.it{padding:16px 18px;margin-bottom:16px;opacity:0;--rx:-24deg;--ty:40px;--ry:0deg;transform:translateY(var(--ty)) rotateX(var(--rx)) rotateY(var(--ry));transform-origin:50% 0;transition:opacity .9s,transform .6s cubic-bezier(.2,.8,.2,1)}
+.it.on{opacity:1;--rx:0deg;--ty:0px}
+.it::before{content:attr(data-n);position:absolute;inset-inline-start:-38px;top:16px;width:28px;height:28px;border-radius:50%;background:var(--bg);border:1px solid var(--gold);color:var(--gold);font:500 12px/26px "Space Grotesk",sans-serif;text-align:center}
+.row{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.tm{font:500 14px "Space Grotesk",sans-serif;letter-spacing:1px;color:var(--ice);direction:ltr}
+.du{font-size:12px;color:var(--mu);border:1px solid var(--bd);border-radius:99px;padding:0 10px}
+.tt{font-size:19px;font-weight:700;margin:8px 0 2px;line-height:1.4}
+.pr{color:var(--mu);font-size:15px}
+.bt{margin-top:12px;border:1px solid rgba(233,214,166,.5);color:var(--gold);background:rgba(233,214,166,.06);border-radius:12px;padding:7px 18px;font:500 14px Tajawal,sans-serif;cursor:pointer;position:relative;z-index:2;transition:.2s}
+a.bt{display:inline-block;text-decoration:none}
+.bt:active{background:var(--gold);color:#0a0c1c;transform:scale(.95)}
+.chips{display:flex;flex-wrap:wrap;gap:10px}
+.chips>span{padding:7px 16px;border-radius:99px;border:1px solid var(--bd);background:var(--card);font-size:15px;animation:pop .6s both}
+@keyframes pop{from{opacity:0;transform:translateY(14px) scale(.8)}}
+.soon{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));perspective:900px}
+.sc{padding:20px}.sc em{font-style:normal;font-size:28px}.sc b{display:block;font-size:17px}.sc span{color:var(--mu);font-size:14px}
+footer{text-align:center;color:var(--mu);font-size:14px;padding:26px 16px}
+#toast{position:fixed;inset-inline:16px;bottom:calc(20px + env(safe-area-inset-bottom,0px));max-width:420px;margin:auto;background:#14172c;border:1px solid var(--bd);color:#fff;border-radius:14px;padding:12px;text-align:center;opacity:0;transform:translateY(20px);pointer-events:none;transition:.3s;z-index:60}
+#toast.s{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.it,.rv{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<canvas id="sp"></canvas><div class="fog"></div><div id="bar"></div>
+<button id="lg">English</button>
+
+<header class="hero"><div class="hc" id="hc">
+<div class="scene" id="scene"><div class="gy">
+<div class="rg"></div><div class="rg" style="transform:rotateY(60deg)"></div><div class="rg" style="transform:rotateY(120deg)"></div><div class="rg" style="transform:rotateX(90deg);inset:14px"></div>
+<div class="cube">
+<span style="transform:translateZ(35px)">π</span><span style="transform:rotateY(180deg) translateZ(35px)">∑</span><span style="transform:rotateY(90deg) translateZ(35px)">∫</span><span style="transform:rotateY(-90deg) translateZ(35px)">i</span><span style="transform:rotateX(90deg) translateZ(35px)">∞</span><span style="transform:rotateX(-90deg) translateZ(35px)">φ</span>
+</div></div></div>
+<div class="uni rv" style="animation-delay:.1s"><span class="ar">قسم الرياضيات · جامعة اليرموك · الأردن</span><span class="en">Dept. of Mathematics · Yarmouk University · Jordan</span></div>
+<div class="tagl rv" style="animation-delay:.2s"><span class="ar">ندوة علمية</span><span class="en">SCIENTIFIC SEMINAR</span></div>
+<div class="cd rv" id="cd" style="animation-delay:.15s"></div>
+<h1 class="rv" style="animation-delay:.25s"><span class="ar">ما وراء الأرقام</span><span class="en">BEYOND NUMBERS</span></h1>
+<div class="sub rv" style="animation-delay:.4s"><span class="ar">رحلة في عوالم الرياضيات، من ألفا إلى أوميغا</span><span class="en">A journey through mathematics, from alpha to omega</span></div>
+<a class="cta rv" style="animation-delay:.55s" href="#schedule"><span class="ar">استعرض الجدول ↓</span><span class="en">Explore the schedule ↓</span></a>
+</div></header>
+
+<main>
+<section class="info">
+<div class="glass ic tl3"><em>📍</em><small><span class="ar">المكان</span><span class="en">Venue</span></small><b><span class="ar">مدرج الكندي – كلية العلوم</span><span class="en">Al-Kindi Hall – Faculty of Science</span></b></div>
+<div class="glass ic tl3"><em>🕙</em><small><span class="ar">الوقت</span><span class="en">Time</span></small><b>10:30 – 12:30</b></div>
+<div class="glass ic tl3"><em>📅</em><small><span class="ar">التاريخ</span><span class="en">Date</span></small><b><span class="ar">الأحد 20 كانون الأول 2026</span><span class="en">Sunday, 20 December 2026</span></b></div>
+</section>
+<section class="glass stats">
+<div><b data-c="9">0</b><span class="ar">فقرات</span><span class="en">Sessions</span></div>
+<div><b data-c="10">0</b><span class="ar">مقدّمون</span><span class="en">Presenters</span></div>
+<div><b data-c="120">0</b><span class="ar">دقيقة</span><span class="en">Minutes</span></div>
+</section>
+
+<h2 id="schedule"><span class="ar">جدول الندوة</span><span class="en">Seminar Schedule</span></h2>
+<div class="tl" id="tl"></div>
+
+<h2><span class="ar">المشاركون</span><span class="en">Participants</span></h2>
+<div class="chips" id="ppl"></div>
+
+<h2><span class="ar">استكشف المزيد</span><span class="en">Explore more</span></h2>
+<div class="soon">
+<a class="glass sc tl3" href="sessions/software.html" style="color:inherit;text-decoration:none;display:block"><em>🧮</em><b><span class="ar">محاكي الحزم الرياضية</span><span class="en">Math Software Simulator</span></b><span class="ar">اشتقاق وتكامل ونهايات ورسم بالأوامر مباشرة، بأسلوب Maple وMathematica.</span><span class="en">Differentiation, integration, limits and plots by commands, Maple/Mathematica style.</span><br><b style="color:var(--gold);margin-top:6px"><span class="ar">جرّب الآن ←</span><span class="en">Try it now →</span></b></a>
+<div class="glass sc tl3"><em>🏆</em><b><span class="ar">مسابقة الكويزات</span><span class="en">Quiz Contest</span></b><span class="ar">أسئلة مباشرة ولوحة متصدّرين للمراكز الثلاثة الأولى. <span class="tag2">قريباً</span></span><span class="en">Live questions and a leaderboard for the top three.</span></div>
+</div>
+</main>
+<footer><span class="ar">قسم الرياضيات – جامعة اليرموك، إربد</span><span class="en">Department of Mathematics – Yarmouk University, Irbid</span></footer>
+
+
+<script>
+var S=[
+["10:30","10:40","السلام الملكي + قرآن + مقدمة","Royal Anthem, Quran Recitation & Introduction",["آية شطناوي"],["Aya Shatnawi"]],
+["10:40","10:50","ماذا لو أصبح ذكاؤنا اصطناعياً؟","What If Our Intelligence Became Artificial?",["سارّة كساسبة"],["Sara Kasasbeh"]],
+["10:50","11:25","التكاملات الإهليجية","Elliptic Integrals",["عبدالرحمن الجرّاح"],["Abdulrahman Al-Jarrah"]],
+["11:25","11:40","مسابقات وجوائز","Contests & Prizes",["سحر البزور","رؤى ارشيدات"],["Sahar Al-Bzour","Ruwa Arshidat"]],
+["11:40","11:50","Monty Hall Paradox","Monty Hall Paradox",["لين العمري"],["Leen Al-Omari"]],
+["11:50","12:00","From Alpha to Omega","From Alpha to Omega",["جنا أبو الهيجاء"],["Jana Abu Al-Haija"]],
+["12:00","12:15","Imaginary Numbers","Imaginary Numbers",["رؤى مقدادي","تقوى درادكة"],["Ruwa Miqdadi","Taqwa Daradkeh"]],
+["12:15","12:25","Mathematical Software Packages","Mathematical Software Packages",["بهاء الدين غنيمات"],["Bahaa Al-Deen Ghnaimat"]],
+["12:25","12:30","خاتمة","Closing",[],[]]];
+function mins(a,b){var x=a.split(":"),y=b.split(":");return (y[0]-x[0])*60+(y[1]-x[1])}
+var tl=document.getElementById("tl"),ppl=document.getElementById("ppl"),seen={},k=0;
+var io=new IntersectionObserver(function(e){e.forEach(function(x){if(x.isIntersecting){x.target.classList.add("on");io.unobserve(x.target)}})},{threshold:.1});
+S.forEach(function(s,i){
+var d=document.createElement("div");d.className="glass it tl3";d.dataset.n=i+1;
+d.innerHTML='<div class="row"><span class="tm">'+s[0]+' – '+s[1]+'</span><span class="du">'+mins(s[0],s[1])+' <span class="ar">د</span><span class="en">min</span></span></div><div class="tt"><span class="ar">'+s[2]+'</span><span class="en">'+s[3]+'</span></div>'+
+(s[4].length?'<div class="pr">🎤 <span class="ar">'+s[4].join(" + ")+'</span><span class="en">'+s[5].join(" + ")+'</span></div>'+(i==7?'<a class="bt" href="sessions/software.html"><span class="ar">عرض الفقرة ←</span><span class="en">View session →</span></a>':'<span class="soon-t"><span class="ar">قريباً</span><span class="en">Soon</span></span>')+'':'');
+tl.appendChild(d);io.observe(d);
+s[4].forEach(function(n,j){if(!seen[n]){seen[n]=1;var c=document.createElement("span");c.style.animationDelay=(k++*70)+"ms";c.innerHTML='<span class="ar">'+n+'</span><span class="en">'+s[5][j]+'</span>';ppl.appendChild(c)}});
+});
+/* 3D tilt + glow */
+document.addEventListener("pointermove",function(e){
+var g=e.target.closest&&e.target.closest(".tl3");
+if(g){var r=g.getBoundingClientRect(),px=(e.clientX-r.left)/r.width,py=(e.clientY-r.top)/r.height;g.style.setProperty("--mx",px*100+"%");g.style.setProperty("--my",py*100+"%");
+if(!g.classList.contains("it")||g.classList.contains("on")){g.style.setProperty("--ry",((px-.5)*10)+"deg");g.style.setProperty("--rx",((.5-py)*8)+"deg");g.style.transform="perspective(900px) rotateX("+((.5-py)*8)+"deg) rotateY("+((px-.5)*10)+"deg)"}}
+var sc=document.getElementById("scene");sc.style.setProperty("--ty2",((e.clientX/innerWidth-.5)*30)+"deg");sc.style.setProperty("--tx2",((.5-e.clientY/innerHeight)*24)+"deg")});
+document.addEventListener("pointerout",function(e){var g=e.target.closest&&e.target.closest(".tl3");if(g){g.style.transform="";g.style.removeProperty("--ry");if(g.classList.contains("on"))g.style.setProperty("--rx","0deg");}});
+/* scroll: bar + hero parallax + warp velocity */
+var bar=document.getElementById("bar"),hc=document.getElementById("hc"),vel=0,ly=0;
+addEventListener("scroll",function(){var h=document.documentElement,y=h.scrollTop;bar.style.transform="scaleX("+(y/(h.scrollHeight-h.clientHeight||1))+")";
+vel+=Math.abs(y-ly);ly=y;var p=Math.min(y/500,1);hc.style.transform="translateY("+(y*.35)+"px) scale("+(1-p*.15)+") rotateX("+(p*18)+"deg)";hc.style.opacity=1-p*.9},{passive:true});
+new IntersectionObserver(function(e,o){if(!e[0].isIntersecting)return;o.disconnect();document.querySelectorAll("[data-c]").forEach(function(el){var t=+el.dataset.c,s=performance.now();(function g(n){var p=Math.min((n-s)/1300,1);el.textContent=Math.round(t*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(g)})(s)})},{threshold:.4}).observe(document.querySelector(".stats"));
+var R=document.documentElement,tt=document.getElementById("toast");
+function setLang(l){R.lang=l;R.dir=l=="ar"?"rtl":"ltr";document.getElementById("lg").textContent=l=="ar"?"English":"عربي";try{localStorage.setItem("lang",l)}catch(e){}}
+try{var sv=localStorage.getItem("lang");if(sv)setLang(sv)}catch(e){}
+document.getElementById("lg").onclick=function(){setLang(R.lang=="ar"?"en":"ar")};
+
+/* warp starfield */
+var cv=document.getElementById("sp"),cx=cv.getContext("2d"),st=[],W,H;
+function rs(){W=cv.width=innerWidth;H=cv.height=innerHeight;st=[];var NS=innerWidth<700?80:140;for(var i=0;i<NS;i++)st.push({x:Math.random()*2-1,y:Math.random()*2-1,z:Math.random()})}
+rs();addEventListener("resize",rs);
+(function dr(){cx.clearRect(0,0,W,H);vel*=.9;var sp=.0012+Math.min(vel*.00018,.03),m=Math.max(W,H)/2;
+st.forEach(function(s,i){var pz=s.z+sp*3;s.z-=sp;if(s.z<=.02){s.z=1;s.x=Math.random()*2-1;s.y=Math.random()*2-1;pz=1}
+var x=s.x/s.z*m*.5+W/2,y=s.y/s.z*m*.5+H/2,x0=s.x/pz*m*.5+W/2,y0=s.y/pz*m*.5+H/2,a=(1-s.z);
+cx.strokeStyle=i%7==0?"rgba(233,214,166,"+a+")":"rgba(190,205,255,"+a*.9+")";cx.lineWidth=a*1.8+.3;cx.beginPath();cx.moveTo(x0,y0);cx.lineTo(x,y);cx.stroke()});
+requestAnimationFrame(dr)})();
+
+function amman(){var p={};new Intl.DateTimeFormat("en-GB",{timeZone:"Asia/Amman",year:"numeric",month:"2-digit",day:"2-digit",hour:"2-digit",minute:"2-digit",hour12:false}).formatToParts(new Date()).forEach(function(x){p[x.type]=x.value});return{d:p.year+"-"+p.month+"-"+p.day,m:(+p.hour%24)*60+ +p.minute,t:Date.UTC(+p.year,+p.month-1,+p.day)}}
+function tick(){var a=amman(),ev=Date.UTC(2026,11,20),df=Math.round((ev-a.t)/864e5),cd=document.getElementById("cd"),ar=R.lang=="ar";
+if(df>1)cd.innerHTML=ar?"⏳ بعد "+df+" يوماً":"⏳ in "+df+" days";else if(df==1)cd.innerHTML=ar?"⏳ غداً!":"⏳ Tomorrow!";else if(df==0)cd.innerHTML=ar?"🔴 اليوم هو الموعد!":"🔴 Today is the day!";else cd.innerHTML="";
+$$(".it").forEach(function(e,i){var s=S[i],on=df==0&&a.m>=mm(s[0])&&a.m<mm(s[1]);e.classList.toggle("live",on);var t=e.querySelector(".lt");if(on&&!t){t=document.createElement("span");t.className="lt";t.innerHTML=`🔴 <span class="ar">الآن</span><span class="en">LIVE</span>`;e.querySelector(".row").appendChild(t)}if(!on&&t)t.remove()})}
+function mm(t){var x=t.split(":");return +x[0]*60+ +x[1]}
+function $$(q){return[].slice.call(document.querySelectorAll(q))}
+tick();setInterval(tick,30000);new MutationObserver(tick).observe(document.documentElement,{attributes:true,attributeFilter:["lang"]});
+</script>
+</body>
+</html>
