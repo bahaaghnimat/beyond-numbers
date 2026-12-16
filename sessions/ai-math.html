@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>ماذا لو أصبح ذكاؤنا اصطناعياً؟ | إضاءات في علم الرياضيات</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Crect width=%27100%27 height=%27100%27 rx=%2722%27 fill=%27%23070B14%27/%3E%3Ctext x=%2750%27 y=%2772%27 font-size=%2780%27 text-anchor=%27middle%27 fill=%27%23e9d6a6%27%3E%E2%88%9E%3C/text%3E%3C/svg%3E">
+  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #06070f;
+      --bg-grad: radial-gradient(ellipse at 50% -10%, #191d42 0%, #06070f 70%);
+      --card: rgba(17, 22, 44, 0.82);
+      --surface: #171e3a;
+      --surface-2: #0c1024;
+      --border: rgba(165, 192, 255, 0.2);
+      --text: #f8fafc;
+      --muted: #9aa0c2;
+      --ice: #a5c0ff;
+      --lav: #c4b0ff;
+      --gold: #e9d6a6;
+      --primary: #3b82f6;
+      --em: #10b981;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Tajawal', 'Segoe UI', Tahoma, sans-serif;
+      background: var(--bg);
+      background-image: var(--bg-grad);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      padding: calc(1rem + env(safe-area-inset-top, 0px)) 1.25rem calc(1rem + env(safe-area-inset-bottom, 0px));
+      overflow-x: hidden;
+      transition: background 0.4s ease;
+    }
+
+    body.cinema-dim {
+      background: #020308;
+      background-image: none;
+    }
+
+    body.cinema-dim .topbar,
+    body.cinema-dim .video-bar,
+    body.cinema-dim footer {
+      opacity: 0.16;
+      transition: opacity 0.35s ease;
+    }
+
+    body.cinema-dim .topbar:hover,
+    body.cinema-dim .video-bar:hover,
+    body.cinema-dim footer:hover {
+      opacity: 1;
+    }
+
+    button, input { font-family: inherit; }
+
+    /* ================= TOPBAR ================= */
+    .topbar {
+      width: 100%;
+      max-width: 1180px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.85rem;
+      flex-wrap: wrap;
+      transition: opacity 0.35s ease;
+    }
+
+    .brand { display: flex; align-items: center; gap: 0.75rem; }
+    .brand-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 13px;
+      background: linear-gradient(135deg, var(--primary), #8b5cf6);
+      display: grid;
+      place-items: center;
+      font-size: 1.45rem;
+      box-shadow: 0 6px 22px rgba(99, 102, 241, 0.35);
+      flex: none;
+    }
+    .brand h1 { font-size: 1.38rem; font-weight: 900; line-height: 1.25; }
+    .brand p { font-size: 0.86rem; color: var(--muted); margin-top: 2px; }
+
+    .toolbar { display: flex; align-items: center; gap: 0.45rem; flex-wrap: wrap; }
+    .tool-btn {
+      background: var(--card);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 0.48rem 0.9rem;
+      border-radius: 10px;
+      font-size: 0.86rem;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.38rem;
+      transition: 0.2s;
+      backdrop-filter: blur(10px);
+    }
+    .tool-btn:hover { border-color: var(--gold); transform: translateY(-1px); }
+    .tool-btn.active {
+      background: rgba(233, 214, 166, 0.14);
+      border-color: var(--gold);
+      color: var(--gold);
+    }
+
+    /* ================= MAIN CINEMA STAGE ================= */
+    .cinema-wrap {
+      width: 100%;
+      max-width: 1180px;
+      margin: 1rem 0;
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
+      flex: 1;
+      justify-content: center;
+    }
+
+    .cinema-frame {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      max-height: 75vh;
+      background: #000;
+      border-radius: 20px;
+      border: 1px solid rgba(165, 192, 255, 0.28);
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 28px 70px rgba(0, 0, 0, 0.65), 0 0 45px rgba(99, 102, 241, 0.14);
+    }
+
+    .cinema-frame iframe,
+    .cinema-frame video {
+      width: 100%;
+      height: 100%;
+      border: 0;
+      display: block;
+      background: #000;
+    }
+
+    /* Setup Box (only visible before video URL/file is set) */
+    .setup-box {
+      width: 100%;
+      max-width: 560px;
+      padding: 1.75rem;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.95rem;
+    }
+    .setup-ico { font-size: 3.1rem; }
+    .setup-box h2 { font-size: 1.3rem; font-weight: 800; color: var(--gold); }
+    .setup-box p { font-size: 0.94rem; color: var(--muted); line-height: 1.65; }
+
+    .url-row {
+      width: 100%;
+      display: flex;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+    .url-row input {
+      flex: 1;
+      min-width: 220px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 0.7rem 0.95rem;
+      border-radius: 12px;
+      font-size: 0.94rem;
+      direction: ltr;
+    }
+    .url-row input:focus { outline: none; border-color: var(--primary); }
+
+    .or-line {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+    .or-line::before, .or-line::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: var(--border);
+    }
+
+    .btn {
+      border: none;
+      border-radius: 11px;
+      padding: 0.65rem 1.15rem;
+      font-size: 0.9rem;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.42rem;
+      transition: 0.2s;
+    }
+    .btn:hover { transform: translateY(-1px); }
+    .btn-primary { background: linear-gradient(135deg, #3b82f6, #6366f1); color: #fff; }
+    .btn-em { background: linear-gradient(135deg, #10b981, #059669); color: #fff; }
+    .btn-ghost { background: var(--surface); color: var(--text); border: 1px solid var(--border); }
+
+    /* Slim Video Info & Backup Bar */
+    .video-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 0.7rem 1rem;
+      backdrop-filter: blur(10px);
+      transition: opacity 0.35s ease;
+    }
+
+    .video-meta {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      flex-wrap: wrap;
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+    .meta-pill {
+      color: var(--gold);
+      background: rgba(233, 214, 166, 0.1);
+      border: 1px solid rgba(233, 214, 166, 0.35);
+      padding: 0.2rem 0.7rem;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 800;
+    }
+
+    .video-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    footer {
+      width: 100%;
+      max-width: 1180px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.84rem;
+      padding-top: 0.35rem;
+      transition: opacity 0.35s ease;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 1.25rem;
+      left: 50%;
+      transform: translateX(-50%) translateY(18px);
+      background: #0f172a;
+      color: #f8fafc;
+      border: 1px solid var(--border);
+      padding: 0.55rem 1.2rem;
+      border-radius: 12px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      opacity: 0;
+      pointer-events: none;
+      transition: 0.3s;
+      z-index: 99;
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+  </style>
+</head>
+<body>
+
+  <!-- ================= TOPBAR ================= -->
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-icon">🎬</div>
+      <div>
+        <h1>ماذا لو أصبح ذكاؤنا اصطناعياً؟</h1>
+        <p>ندوة إضاءات في علم الرياضيات • سارّة كساسبة • 11:40 – 11:50</p>
+      </div>
+    </div>
+
+    <div class="toolbar">
+      <a class="tool-btn" href="../index.html">🏠 الرئيسية</a>
+      <button class="tool-btn" id="btnCinema" onclick="Player.toggleCinemaMode()">💡 وضع السينما</button>
+      <button class="tool-btn" onclick="Player.fullscreen()">⛶ ملء الشاشة</button>
+    </div>
+  </header>
+
+  <!-- ================= VIDEO STAGE ================= -->
+  <main class="cinema-wrap">
+    <div class="cinema-frame" id="cinemaFrame">
+      <div class="setup-box">
+        <div class="setup-ico">🎥</div>
+        <h2>عرض الفيديو داخل الموقع مباشرة</h2>
+        <p>
+          الصق رابط فيديو اليوتيوب (بعد رفعه كـ <strong>غير مدرج / Unlisted</strong> أو عام) لتشغيله هنا مباشرة بدون الانتقال ليوتيوب،
+          أو شغّل ملف الفيديو من جهازك كخيار احتياطي بدون إنترنت.
+        </p>
+
+        <div class="url-row">
+          <input type="text" id="ytInput" placeholder="https://youtu.be/... الصق رابط اليوتيوب هنا" />
+          <button class="btn btn-primary" onclick="Player.applyInput()">▶ تشغيل</button>
+        </div>
+
+        <div class="or-line">أو للتشغيل من الجهاز بدون إنترنت</div>
+
+        <button class="btn btn-em" onclick="document.getElementById('localFile').click()">
+          📂 اختيار ملف الفيديو (.mp4)
+        </button>
+      </div>
+    </div>
+
+    <div class="video-bar">
+      <div class="video-meta">
+        <span class="meta-pill">⏱ 5:20 دقيقة</span>
+        <span id="sourceLabel">بانتظار رابط اليوتيوب أو ملف الفيديو</span>
+      </div>
+
+      <div class="video-actions">
+        <input type="file" id="localFile" accept="video/*" style="display:none" onchange="Player.loadLocal(this)" />
+        <button class="btn btn-em" style="padding: 0.45rem 0.9rem; font-size: 0.84rem;" onclick="document.getElementById('localFile').click()">
+          📂 تشغيل أوفلاين (.mp4)
+        </button>
+        <button class="btn btn-ghost" id="btnResetVid" style="display:none; padding: 0.45rem 0.9rem; font-size: 0.84rem;" onclick="Player.resetVideo()">
+          🔄 تغيير الفيديو
+        </button>
+      </div>
+    </div>
+  </main>
+
+  <footer>ندوة إضاءات في علم الرياضيات • قسم الرياضيات – جامعة اليرموك</footer>
+  <div class="toast" id="toast"></div>
+
+  <script>
+    /* =========================================================================
+       بعد ما ترفع الفيديو على قناتك باليوتيوب، الصق الرابط هون بين علامتي التنصيص:
+       مثال: const DEFAULT_YOUTUBE_URL = "https://youtu.be/XXXXXXXXXXX";
+    ========================================================================= */
+    const DEFAULT_YOUTUBE_URL = "https://youtu.be/cKUFfwJMKRo";
+
+    const STORE_KEY = "seminar_sara_video_v2";
+
+    const Player = {
+      extractYouTubeId(raw) {
+        if (!raw) return null;
+        const txt = raw.trim();
+        if (/^[a-zA-Z0-9_-]{11}$/.test(txt)) return txt;
+        const patterns = [
+          /(?:youtube\.com\/watch\?v=|youtu\.be\/|youtube\.com\/embed\/|youtube\.com\/shorts\/)([a-zA-Z0-9_-]{11})/,
+          /[?&]v=([a-zA-Z0-9_-]{11})/
+        ];
+        for (const p of patterns) {
+          const m = txt.match(p);
+          if (m && m[1]) return m[1];
+        }
+        return null;
+      },
+
+      mountYouTube(id) {
+        const frame = document.getElementById("cinemaFrame");
+        frame.innerHTML = `
+          <iframe
+            src="https://www.youtube.com/embed/${id}?rel=0&playsinline=1"
+            title="ماذا لو أصبح ذكاؤنا اصطناعياً؟ - سارة كساسبة"
+            referrerpolicy="strict-origin-when-cross-origin"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            allowfullscreen>
+          </iframe>
+        `;
+        document.getElementById("sourceLabel").textContent = "المصدر: YouTube (مضمّن داخل الموقع)";
+        document.getElementById("btnResetVid").style.display = "inline-flex";
+      },
+
+      applyInput() {
+        const val = document.getElementById("ytInput").value;
+        const id = this.extractYouTubeId(val);
+        if (!id) {
+          toast("⚠️ تأكد من نسخ رابط يوتيوب صحيح");
+          return;
+        }
+        try { localStorage.setItem(STORE_KEY, id); } catch (_) {}
+        this.mountYouTube(id);
+        toast("✓ تم تشغيل الفيديو داخل الموقع");
+      },
+
+      loadLocal(inputEl) {
+        const file = inputEl.files && inputEl.files[0];
+        if (!file) return;
+        const url = URL.createObjectURL(file);
+        const frame = document.getElementById("cinemaFrame");
+        frame.innerHTML = `<video src="${url}" controls autoplay playsinline></video>`;
+        document.getElementById("sourceLabel").textContent = `ملف محلي: ${file.name}`;
+        document.getElementById("btnResetVid").style.display = "inline-flex";
+        toast("✓ تم تحميل الفيديو من الجهاز");
+      },
+
+      resetVideo() {
+        try { localStorage.removeItem(STORE_KEY); } catch (_) {}
+        const frame = document.getElementById("cinemaFrame");
+        frame.innerHTML = `
+          <div class="setup-box">
+            <div class="setup-ico">🎥</div>
+            <h2>تغيير مصدر الفيديو</h2>
+            <p>الصق رابط يوتيوب جديد أو اختر ملف فيديو من جهازك للتشغيل بدون إنترنت.</p>
+            <div class="url-row">
+              <input type="text" id="ytInput" placeholder="https://youtu.be/..." value="${DEFAULT_YOUTUBE_URL}" />
+              <button class="btn btn-primary" onclick="Player.applyInput()">▶ تشغيل</button>
+            </div>
+            <div class="or-line">أو للتشغيل من الجهاز بدون إنترنت</div>
+            <button class="btn btn-em" onclick="document.getElementById('localFile').click()">📂 اختيار ملف الفيديو (.mp4)</button>
+          </div>
+        `;
+        document.getElementById("sourceLabel").textContent = "اختر رابطاً جديداً أو ملفاً محلياً";
+      },
+
+      toggleCinemaMode() {
+        const on = document.body.classList.toggle("cinema-dim");
+        const btn = document.getElementById("btnCinema");
+        btn.classList.toggle("active", on);
+        btn.textContent = on ? "💡 إضاءة عادية" : "💡 وضع السينما";
+      },
+
+      fullscreen() {
+        const el = document.getElementById("cinemaFrame");
+        if (document.fullscreenElement) document.exitFullscreen();
+        else if (el.requestFullscreen) el.requestFullscreen();
+      },
+
+      init() {
+        const hardcoded = this.extractYouTubeId(DEFAULT_YOUTUBE_URL);
+        if (hardcoded) {
+          this.mountYouTube(hardcoded);
+          return;
+        }
+        try {
+          const saved = localStorage.getItem(STORE_KEY);
+          if (saved) this.mountYouTube(saved);
+        } catch (_) {}
+      }
+    };
+
+    let tId = null;
+    function toast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.add("show");
+      clearTimeout(tId);
+      tId = setTimeout(() => el.classList.remove("show"), 2200);
+    }
+
+    document.addEventListener("keydown", (e) => {
+      if (e.target.tagName === "INPUT") return;
+      if (e.key.toLowerCase() === "f") Player.fullscreen();
+      if (e.key.toLowerCase() === "c") Player.toggleCinemaMode();
+    });
+
+    Player.init();
+  </script>
+</body>
+</html>
