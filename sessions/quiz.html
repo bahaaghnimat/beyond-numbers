@@ -10,7 +10,7 @@
     :root {
       --bg: #060813;
       --bg-grad: radial-gradient(ellipse at 50% -10%, #1a2148 0%, #060813 72%);
-      --card: rgba(17, 23, 46, 0.9);
+      --card: rgba(17, 23, 46, 0.92);
       --card-solid: #11172e;
       --surface: #1b2447;
       --surface-2: #0d1226;
@@ -23,11 +23,6 @@
       --lav: #a78bfa;
       --win: #10b981;
       --lose: #ef4444;
-      /* Kahoot-style vibrant accessible colors */
-      --c0: #dc2626; --c0-b: #f87171;
-      --c1: #2563eb; --c1-b: #60a5fa;
-      --c2: #d97706; --c2-b: #fbbf24;
-      --c3: #059669; --c3-b: #34d399;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -37,10 +32,11 @@
       background-image: var(--bg-grad);
       color: var(--text);
       min-height: 100vh;
+      min-height: 100dvh;
       display: flex;
       flex-direction: column;
       align-items: center;
-      padding: calc(0.9rem + env(safe-area-inset-top, 0px)) 1rem calc(1.2rem + env(safe-area-inset-bottom, 0px));
+      padding: calc(0.8rem + env(safe-area-inset-top, 0px)) 0.9rem calc(1rem + env(safe-area-inset-bottom, 0px));
       overflow-x: hidden;
     }
     button, input { font-family: inherit; }
@@ -53,52 +49,52 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 0.75rem;
+      gap: 0.65rem;
       flex-wrap: wrap;
-      margin-bottom: 1rem;
+      margin-bottom: 0.85rem;
     }
-    .brand { display: flex; align-items: center; gap: 0.7rem; }
+    .brand { display: flex; align-items: center; gap: 0.65rem; }
     .brand-ico {
-      width: 42px; height: 42px; border-radius: 12px;
+      width: 40px; height: 40px; border-radius: 12px;
       background: linear-gradient(135deg, #f59e0b, #ea580c);
-      display: grid; place-items: center; font-size: 1.4rem;
+      display: grid; place-items: center; font-size: 1.35rem;
       box-shadow: 0 6px 20px rgba(245, 158, 11, 0.35);
       flex: none;
     }
-    .brand h1 { font-size: 1.28rem; font-weight: 900; line-height: 1.2; }
-    .brand p { font-size: 0.82rem; color: var(--muted); }
+    .brand h1 { font-size: 1.24rem; font-weight: 900; line-height: 1.2; }
+    .brand p { font-size: 0.8rem; color: var(--muted); }
 
-    .toolbar { display: flex; align-items: center; gap: 0.45rem; flex-wrap: wrap; }
+    .toolbar { display: flex; align-items: center; gap: 0.4rem; flex-wrap: wrap; }
     .tool-btn {
       background: var(--card); color: var(--text); border: 1px solid var(--border);
-      padding: 0.46rem 0.85rem; border-radius: 10px; font-size: 0.84rem; font-weight: 700;
-      cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; gap: 0.35rem;
+      padding: 0.42rem 0.78rem; border-radius: 10px; font-size: 0.82rem; font-weight: 700;
+      cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; gap: 0.32rem;
       transition: 0.2s;
     }
     .tool-btn:hover { border-color: var(--gold); transform: translateY(-1px); }
     .tool-btn.gold { background: rgba(245, 158, 11, 0.16); border-color: var(--gold); color: var(--gold-light); }
     .tool-btn.danger { background: rgba(239, 68, 68, 0.16); border-color: rgba(239, 68, 68, 0.45); color: #fca5a5; }
 
-    /* ================= SHARED CARDS & BUTTONS ================= */
-    .view { width: 100%; max-width: 1220px; display: none; animation: fadeIn 0.3s ease; }
+    /* ================= VIEWS & CARDS ================= */
+    .view { width: 100%; max-width: 1220px; display: none; animation: fadeIn 0.28s ease; }
     .view.active { display: block; }
     .view-sm { max-width: 560px; }
-    @keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
 
     .card {
       background: var(--card);
       border: 1px solid var(--border);
-      border-radius: 22px;
-      padding: 1.5rem;
+      border-radius: 20px;
+      padding: 1.35rem;
       box-shadow: 0 22px 55px rgba(0, 0, 0, 0.5);
       backdrop-filter: blur(12px);
     }
 
     .btn {
-      border: none; border-radius: 13px; padding: 0.8rem 1.45rem;
-      font-size: 1.02rem; font-weight: 800; cursor: pointer;
-      display: inline-flex; align-items: center; justify-content: center; gap: 0.45rem;
-      transition: transform 0.18s, box-shadow 0.18s, opacity 0.18s;
+      border: none; border-radius: 13px; padding: 0.78rem 1.4rem;
+      font-size: 1rem; font-weight: 800; cursor: pointer;
+      display: inline-flex; align-items: center; justify-content: center; gap: 0.42rem;
+      transition: transform 0.16s, box-shadow 0.16s, opacity 0.16s;
     }
     .btn:hover:not(:disabled) { transform: translateY(-2px); }
     .btn:active:not(:disabled) { transform: scale(0.97); }
@@ -107,26 +103,25 @@
     .btn-gold { background: linear-gradient(135deg, #f59e0b, #d97706); color: #050814; box-shadow: 0 8px 24px rgba(245, 158, 11, 0.35); }
     .btn-win { background: linear-gradient(135deg, #10b981, #059669); color: #fff; box-shadow: 0 8px 24px rgba(16, 185, 129, 0.35); }
     .btn-ghost { background: var(--surface); color: var(--text); border: 1px solid var(--border); }
-    .btn-danger { background: rgba(239, 68, 68, 0.18); color: #fca5a5; border: 1px solid rgba(239, 68, 68, 0.4); }
 
     .pill {
-      display: inline-flex; align-items: center; gap: 0.35rem;
+      display: inline-flex; align-items: center; gap: 0.3rem;
       background: var(--surface); border: 1px solid var(--border);
-      padding: 0.3rem 0.85rem; border-radius: 999px; font-size: 0.86rem; font-weight: 800;
+      padding: 0.28rem 0.78rem; border-radius: 999px; font-size: 0.84rem; font-weight: 800;
     }
     .pill.gold { background: rgba(245, 158, 11, 0.16); border-color: rgba(245, 158, 11, 0.45); color: var(--gold-light); }
     .pill.green { background: rgba(16, 185, 129, 0.16); border-color: rgba(16, 185, 129, 0.45); color: #6ee7b7; }
 
     /* ================= STUDENT JOIN & LOBBY ================= */
-    .join-hero { text-align: center; margin-bottom: 1.25rem; }
-    .join-hero .ico { font-size: 3.4rem; margin-bottom: 0.3rem; }
-    .join-hero h2 { font-size: 1.7rem; font-weight: 900; margin-bottom: 0.35rem; }
-    .join-hero p { color: var(--muted); font-size: 0.96rem; line-height: 1.6; }
+    .join-hero { text-align: center; margin-bottom: 1.15rem; }
+    .join-hero .ico { font-size: 3rem; margin-bottom: 0.25rem; }
+    .join-hero h2 { font-size: 1.55rem; font-weight: 900; margin-bottom: 0.35rem; }
+    .join-hero p { color: var(--muted); font-size: 0.94rem; line-height: 1.6; }
 
     .name-input {
       width: 100%; background: var(--surface-2); border: 2px solid var(--border);
-      color: var(--text); padding: 0.95rem 1.1rem; border-radius: 14px;
-      font-size: 1.15rem; font-weight: 700; text-align: center; margin-bottom: 1rem;
+      color: var(--text); padding: 0.9rem 1rem; border-radius: 14px;
+      font-size: 1.1rem; font-weight: 700; text-align: center; margin-bottom: 0.95rem;
       transition: border-color 0.2s;
     }
     .name-input:focus { outline: none; border-color: var(--gold); }
@@ -136,12 +131,12 @@
       background: rgba(245, 158, 11, 0.18);
       border: 2px dashed var(--gold);
       color: var(--gold-light);
-      padding: 0.4rem 1.2rem;
+      padding: 0.38rem 1.15rem;
       border-radius: 14px;
-      font-size: 1.6rem;
+      font-size: 1.55rem;
       font-weight: 900;
       letter-spacing: 3px;
-      margin: 0.6rem 0;
+      margin: 0.55rem 0;
     }
 
     .pulse-dot {
@@ -151,14 +146,14 @@
     }
     @keyframes pulse { 50% { opacity: 0.3; transform: scale(0.8); } }
 
-    /* ================= QUESTION & MATH DISPLAY ================= */
+    /* ================= QUESTION & TEXTBOOK MATH RENDERING ================= */
     .q-header {
       display: flex; justify-content: space-between; align-items: center;
-      gap: 0.75rem; flex-wrap: wrap; margin-bottom: 0.9rem;
+      gap: 0.5rem; flex-wrap: wrap; margin-bottom: 0.75rem;
     }
     .timer-bar-bg {
-      width: 100%; height: 10px; background: rgba(148, 163, 184, 0.2);
-      border-radius: 999px; overflow: hidden; margin-bottom: 1.1rem;
+      width: 100%; height: 9px; background: rgba(148, 163, 184, 0.2);
+      border-radius: 999px; overflow: hidden; margin-bottom: 0.95rem;
     }
     .timer-bar-fill {
       height: 100%; width: 100%; border-radius: 999px;
@@ -171,59 +166,113 @@
     .q-box {
       background: var(--surface-2);
       border: 1px solid var(--border);
-      border-radius: 18px;
-      padding: 1.25rem 1.35rem;
+      border-radius: 16px;
+      padding: 1.1rem 1.15rem;
       text-align: center;
-      margin-bottom: 1.15rem;
+      margin-bottom: 1rem;
     }
-    .q-text { font-size: 1.35rem; font-weight: 800; line-height: 1.5; margin-bottom: 0.65rem; }
+    .q-text { font-size: 1.2rem; font-weight: 800; line-height: 1.48; margin-bottom: 0.65rem; }
+
     .q-math {
-      display: inline-block;
-      direction: ltr; unicode-bidi: isolate;
+      display: inline-flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 0.28em;
+      direction: ltr;
+      unicode-bidi: isolate;
       font-family: 'JetBrains Mono', 'Segoe UI', serif;
-      font-size: 1.55rem; font-weight: 800; color: var(--gold-light);
-      background: rgba(245, 158, 11, 0.1);
-      border: 1px solid rgba(245, 158, 11, 0.28);
-      padding: 0.55rem 1.2rem; border-radius: 12px;
-      max-width: 100%; overflow-x: auto;
+      font-size: 1.32rem;
+      font-weight: 800;
+      color: var(--gold-light);
+      background: rgba(245, 158, 11, 0.09);
+      border: 1px solid rgba(245, 158, 11, 0.26);
+      padding: 0.55rem 1rem;
+      border-radius: 12px;
+      max-width: 100%;
+      line-height: 1.35;
+    }
+    .q-math .nw { white-space: nowrap; display: inline-flex; align-items: center; gap: 0.12em; }
+    .q-math .arrow { margin: 0 0.25em; color: #93c5fd; }
+    .q-math sup { font-size: 0.66em; vertical-align: super; line-height: 0; }
+    .q-math .frac {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      vertical-align: middle;
+      margin: 0 0.14em;
+      line-height: 1.15;
+    }
+    .q-math .frac .num {
+      padding: 0 0.24em 0.12em;
+      border-bottom: 2px solid currentColor;
+      font-size: 0.88em;
+    }
+    .q-math .frac .den {
+      padding: 0.12em 0.24em 0;
+      font-size: 0.88em;
+    }
+    .q-math .lim-op {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      line-height: 1.05;
+      margin-right: 0.18em;
+    }
+    .q-math .lim-op small { font-size: 0.58em; color: #93c5fd; margin-top: 2px; }
+    .q-math .int-op {
+      display: inline-flex;
+      align-items: center;
+      margin-right: 0.12em;
+    }
+    .q-math .int-op .sym { font-size: 1.5em; line-height: 0.9; font-weight: 400; font-family: Georgia, serif; }
+    .q-math .int-op .bds {
+      display: inline-flex;
+      flex-direction: column;
+      justify-content: space-between;
+      font-size: 0.56em;
+      line-height: 1.1;
+      height: 2.35em;
+      margin-left: 2px;
+      text-align: left;
+      color: #93c5fd;
     }
 
-    /* Host giant sizing */
-    .host-mode .q-text { font-size: 1.75rem; }
-    .host-mode .q-math { font-size: 2.15rem; padding: 0.7rem 1.6rem; }
+    /* Host giant sizing ONLY on big projector screens */
+    @media (min-width: 760px) {
+      .host-mode .q-text { font-size: 1.72rem; }
+      .host-mode .q-math { font-size: 2.05rem; padding: 0.72rem 1.55rem; }
+      .host-mode .opt-btn { min-height: 92px; font-size: 1.45rem; cursor: default; }
+    }
 
-    /* ================= KAHOOT 4-OPTION GRID ================= */
+    /* ================= KAHOOT 4-OPTION GRID (2x2 EVEN ON MOBILE!) ================= */
     .options-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 0.85rem;
-    }
-    @media (max-width: 600px) {
-      .options-grid { grid-template-columns: 1fr; gap: 0.7rem; }
-      .q-text { font-size: 1.12rem; }
-      .q-math { font-size: 1.2rem; }
+      gap: 0.75rem;
     }
 
     .opt-btn {
       position: relative;
       border: 2px solid transparent;
-      border-radius: 16px;
-      padding: 1rem 1.15rem;
+      border-radius: 15px;
+      padding: 0.9rem 1rem;
       color: #fff;
-      font-size: 1.22rem;
+      font-size: 1.18rem;
       font-weight: 800;
       cursor: pointer;
       display: flex;
       align-items: center;
-      gap: 0.85rem;
-      text-align: right;
-      min-height: 76px;
-      transition: transform 0.16s, opacity 0.25s, box-shadow 0.25s;
+      gap: 0.7rem;
+      text-align: center;
+      min-height: 74px;
+      transition: transform 0.15s, opacity 0.22s, box-shadow 0.22s;
       box-shadow: 0 8px 20px rgba(0, 0, 0, 0.28);
+      -webkit-tap-highlight-color: transparent;
     }
-    .host-mode .opt-btn { min-height: 92px; font-size: 1.45rem; cursor: default; }
+    .host-mode .opt-btn { cursor: default; }
     .opt-btn:hover:not(:disabled) { transform: translateY(-2px); filter: brightness(1.08); }
-    .opt-btn:active:not(:disabled) { transform: scale(0.98); }
+    .opt-btn:active:not(:disabled) { transform: scale(0.97); }
     .opt-btn:disabled { cursor: default; }
 
     .opt-0 { background: linear-gradient(135deg, #dc2626, #b91c1c); border-color: rgba(248, 113, 113, 0.45); }
@@ -232,27 +281,68 @@
     .opt-3 { background: linear-gradient(135deg, #059669, #047857); border-color: rgba(52, 211, 153, 0.45); }
 
     .opt-shape {
-      width: 38px; height: 38px; border-radius: 10px;
+      width: 34px; height: 34px; border-radius: 9px;
       background: rgba(0, 0, 0, 0.22);
-      display: grid; place-items: center; font-size: 1.2rem; flex: none;
+      display: grid; place-items: center; font-size: 1.05rem; flex: none;
     }
     .opt-val {
-      flex: 1; direction: ltr; unicode-bidi: isolate; text-align: center;
+      flex: 1; text-align: center;
       font-family: 'JetBrains Mono', 'Tajawal', sans-serif;
+      line-height: 1.25;
+      word-break: break-word;
     }
-    .opt-btn.picked { box-shadow: 0 0 0 4px #ffffff, 0 12px 30px rgba(255, 255, 255, 0.25); transform: scale(1.02); }
-    .opt-btn.dimmed { opacity: 0.28; filter: grayscale(0.4); }
+    .opt-btn.picked { box-shadow: 0 0 0 3px #ffffff, 0 10px 26px rgba(255, 255, 255, 0.24); transform: scale(1.02); }
+    .opt-btn.dimmed { opacity: 0.26; filter: grayscale(0.45); }
     .opt-btn.correct-reveal {
       opacity: 1 !important; filter: none !important;
-      box-shadow: 0 0 0 4px #4ade80, 0 0 32px rgba(34, 197, 94, 0.65);
+      box-shadow: 0 0 0 4px #4ade80, 0 0 30px rgba(34, 197, 94, 0.65);
       transform: scale(1.02);
+    }
+
+    /* ================= ULTRA-CLEAN MOBILE FIT (<= 640px) ================= */
+    @media (max-width: 640px) {
+      body { padding: calc(0.45rem + env(safe-area-inset-top, 0px)) 0.6rem calc(0.75rem + env(safe-area-inset-bottom, 0px)); }
+      .topbar { margin-bottom: 0.55rem; gap: 0.45rem; }
+      .brand-ico { width: 34px; height: 34px; font-size: 1.15rem; border-radius: 10px; }
+      .brand h1 { font-size: 0.98rem; }
+      .brand p { display: none; }
+      .tool-btn { padding: 0.35rem 0.6rem; font-size: 0.76rem; }
+
+      .card { padding: 0.85rem; border-radius: 16px; }
+      .q-header { margin-bottom: 0.55rem; gap: 0.35rem; }
+      .pill { font-size: 0.74rem; padding: 0.22rem 0.58rem; }
+      .timer-bar-bg { height: 7px; margin-bottom: 0.65rem; }
+
+      .q-box { padding: 0.72rem 0.65rem; margin-bottom: 0.75rem; border-radius: 14px; }
+      .q-text, .host-mode .q-text { font-size: 0.98rem; line-height: 1.4; margin-bottom: 0.5rem; }
+      .q-math, .host-mode .q-math {
+        font-size: clamp(0.84rem, 3.65vw, 1.06rem);
+        padding: 0.45rem 0.65rem;
+        border-radius: 10px;
+      }
+
+      .options-grid { grid-template-columns: 1fr 1fr; gap: 0.52rem; }
+      .opt-btn, .host-mode .opt-btn {
+        min-height: 60px;
+        padding: 0.55rem 0.55rem;
+        font-size: 0.96rem;
+        gap: 0.4rem;
+        border-radius: 12px;
+      }
+      .opt-shape { width: 25px; height: 25px; font-size: 0.82rem; border-radius: 7px; }
+
+      .big-clock { font-size: 1.6rem; min-width: 66px; padding: 0.15rem 0.5rem; border-radius: 12px; }
+      .ans-counter { font-size: 0.88rem; padding: 0.32rem 0.7rem; }
+      .exp-box { font-size: 0.88rem; padding: 0.75rem 0.85rem; }
+      .fb-card { padding: 1.05rem 0.85rem; }
+      .fb-ico { font-size: 2.3rem; }
     }
 
     /* ================= HOST LOBBY & QR ================= */
     .lobby-grid {
       display: grid;
-      grid-template-columns: 340px 1fr;
-      gap: 1.4rem;
+      grid-template-columns: 330px 1fr;
+      gap: 1.3rem;
       align-items: start;
     }
     @media (max-width: 860px) { .lobby-grid { grid-template-columns: 1fr; } }
@@ -261,116 +351,115 @@
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 18px;
-      padding: 1.25rem;
+      padding: 1.15rem;
       text-align: center;
     }
     .qr-img-box {
       background: #fff;
-      padding: 12px;
-      border-radius: 16px;
+      padding: 10px;
+      border-radius: 15px;
       display: inline-block;
-      margin: 0.75rem 0;
+      margin: 0.65rem 0;
       box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
     }
-    .qr-img-box img { width: 230px; height: 230px; display: block; }
+    .qr-img-box img { width: 220px; height: 220px; display: block; }
     .join-url-box {
       background: var(--surface-2);
       border: 1px solid var(--border);
       border-radius: 10px;
-      padding: 0.5rem 0.7rem;
-      font-size: 0.78rem;
+      padding: 0.45rem 0.65rem;
+      font-size: 0.76rem;
       color: var(--gold-light);
       word-break: break-all;
       direction: ltr;
-      margin-bottom: 0.7rem;
+      margin-bottom: 0.65rem;
     }
 
     .players-grid {
-      display: flex; flex-wrap: wrap; gap: 0.55rem;
+      display: flex; flex-wrap: wrap; gap: 0.5rem;
       max-height: 310px; overflow-y: auto;
-      padding: 0.35rem 0;
+      padding: 0.3rem 0;
     }
     .p-chip {
       background: var(--surface);
       border: 1px solid var(--border);
-      padding: 0.45rem 0.85rem;
+      padding: 0.42rem 0.8rem;
       border-radius: 999px;
-      font-size: 0.94rem;
+      font-size: 0.92rem;
       font-weight: 700;
-      display: inline-flex; align-items: center; gap: 0.45rem;
+      display: inline-flex; align-items: center; gap: 0.4rem;
       animation: popIn 0.25s ease;
     }
-    .p-chip span.c { font-size: 0.75rem; color: var(--gold-light); font-family: 'JetBrains Mono', monospace; }
+    .p-chip span.c { font-size: 0.74rem; color: var(--gold-light); font-family: 'JetBrains Mono', monospace; }
     @keyframes popIn { from { transform: scale(0.8); opacity: 0; } to { transform: scale(1); opacity: 1; } }
 
-    /* ================= HOST TIMER RING & STATS ================= */
+    /* ================= HOST CLOCK & REVEAL ================= */
     .host-status-strip {
       display: flex; justify-content: space-between; align-items: center;
-      gap: 1rem; flex-wrap: wrap; margin-bottom: 1rem;
+      gap: 0.75rem; flex-wrap: wrap; margin-bottom: 0.85rem;
     }
     .big-clock {
       font-family: 'JetBrains Mono', monospace;
-      font-size: 2.4rem; font-weight: 900;
-      min-width: 96px; text-align: center;
+      font-size: 2.3rem; font-weight: 900;
+      min-width: 92px; text-align: center;
       background: var(--surface); border: 2px solid var(--primary);
-      border-radius: 16px; padding: 0.25rem 0.85rem;
+      border-radius: 15px; padding: 0.2rem 0.8rem;
       color: #fff;
     }
     .big-clock.warn { border-color: var(--gold); color: var(--gold-light); }
     .big-clock.danger { border-color: var(--lose); color: #fca5a5; animation: pulse 0.7s infinite; }
 
     .ans-counter {
-      font-size: 1.25rem; font-weight: 900;
+      font-size: 1.15rem; font-weight: 900;
       background: rgba(16, 185, 129, 0.14);
       border: 1px solid rgba(16, 185, 129, 0.4);
       color: #6ee7b7;
-      padding: 0.5rem 1.1rem; border-radius: 14px;
+      padding: 0.45rem 1rem; border-radius: 13px;
     }
 
-    /* Reveal Distribution Bars + Explanation + Top 3 */
     .reveal-grid {
       display: grid;
       grid-template-columns: 1.15fr 1fr;
-      gap: 1.15rem;
-      margin-top: 1.1rem;
+      gap: 1rem;
+      margin-top: 1rem;
     }
     @media (max-width: 860px) { .reveal-grid { grid-template-columns: 1fr; } }
 
     .dist-box, .top3-box {
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 1.05rem 1.15rem;
+      border-radius: 15px;
+      padding: 0.95rem 1.05rem;
     }
     .dist-bars {
-      display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.7rem;
-      align-items: end; height: 130px; margin-top: 0.75rem;
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.6rem;
+      align-items: end; height: 120px; margin-top: 0.65rem;
     }
-    .d-col { display: flex; flex-direction: column; align-items: center; height: 100%; justify-content: flex-end; gap: 0.35rem; }
+    .d-col { display: flex; flex-direction: column; align-items: center; height: 100%; justify-content: flex-end; gap: 0.3rem; }
     .d-bar {
-      width: 100%; max-width: 58px; border-radius: 10px 10px 4px 4px;
+      width: 100%; max-width: 54px; border-radius: 9px 9px 4px 4px;
       min-height: 8px; transition: height 0.5s ease;
     }
-    .d-cnt { font-family: 'JetBrains Mono', monospace; font-weight: 800; font-size: 0.92rem; }
-    .d-lbl { font-size: 0.88rem; font-weight: 800; }
+    .d-cnt { font-family: 'JetBrains Mono', monospace; font-weight: 800; font-size: 0.88rem; }
+    .d-lbl { font-size: 0.85rem; font-weight: 800; }
 
     .exp-box {
-      margin-top: 1rem;
+      margin-top: 0.9rem;
       background: rgba(245, 158, 11, 0.12);
       border: 1px solid rgba(245, 158, 11, 0.38);
-      border-radius: 14px;
-      padding: 0.95rem 1.15rem;
-      font-size: 1.02rem;
-      line-height: 1.65;
+      border-radius: 13px;
+      padding: 0.88rem 1.05rem;
+      font-size: 0.98rem;
+      line-height: 1.62;
     }
     .exp-box strong { color: var(--gold-light); }
 
     .lb-row {
       display: flex; align-items: center; justify-content: space-between;
-      gap: 0.6rem; padding: 0.55rem 0.75rem;
+      gap: 0.55rem; padding: 0.5rem 0.72rem;
       border-radius: 11px; background: var(--surface-2);
-      border: 1px solid var(--border); margin-top: 0.5rem;
-      font-weight: 700;
+      border: 1px solid var(--border); margin-top: 0.45rem;
+      font-weight: 700; font-size: 0.95rem;
     }
     .lb-row.r1 { border-color: #f59e0b; background: rgba(245, 158, 11, 0.14); }
     .lb-row.r2 { border-color: #94a3b8; background: rgba(148, 163, 184, 0.12); }
@@ -379,39 +468,39 @@
     /* ================= FINAL TOP 10 PODIUM ================= */
     .podium {
       display: flex; justify-content: center; align-items: flex-end;
-      gap: 1rem; margin: 1.25rem 0 1.6rem; flex-wrap: wrap;
+      gap: 0.9rem; margin: 1.15rem 0 1.5rem; flex-wrap: wrap;
     }
     .pod-col {
-      width: 210px; text-align: center; border-radius: 18px;
-      padding: 1.1rem 0.8rem; border: 2px solid var(--border);
+      width: 205px; text-align: center; border-radius: 17px;
+      padding: 1rem 0.75rem; border: 2px solid var(--border);
       background: var(--surface);
     }
-    .pod-col.p1 { order: 2; border-color: #f59e0b; background: linear-gradient(180deg, rgba(245, 158, 11, 0.24), var(--surface)); transform: translateY(-14px); box-shadow: 0 16px 40px rgba(245, 158, 11, 0.25); }
+    .pod-col.p1 { order: 2; border-color: #f59e0b; background: linear-gradient(180deg, rgba(245, 158, 11, 0.24), var(--surface)); transform: translateY(-12px); box-shadow: 0 16px 40px rgba(245, 158, 11, 0.25); }
     .pod-col.p2 { order: 1; border-color: #cbd5e1; }
     .pod-col.p3 { order: 3; border-color: #d97706; }
-    .pod-medal { font-size: 2.4rem; }
-    .pod-name { font-size: 1.18rem; font-weight: 900; margin: 0.25rem 0; }
-    .pod-pts { font-size: 1.25rem; font-weight: 900; color: var(--gold-light); font-family: 'JetBrains Mono', monospace; }
+    .pod-medal { font-size: 2.3rem; }
+    .pod-name { font-size: 1.14rem; font-weight: 900; margin: 0.2rem 0; }
+    .pod-pts { font-size: 1.2rem; font-weight: 900; color: var(--gold-light); font-family: 'JetBrains Mono', monospace; }
 
     .top10-table {
-      width: 100%; border-collapse: collapse; margin-top: 0.75rem; font-size: 1rem;
+      width: 100%; border-collapse: collapse; margin-top: 0.7rem; font-size: 0.98rem;
     }
     .top10-table th, .top10-table td {
-      padding: 0.72rem 0.75rem; border-bottom: 1px solid var(--border); text-align: right;
+      padding: 0.68rem 0.7rem; border-bottom: 1px solid var(--border); text-align: right;
     }
-    .top10-table th { color: var(--muted); font-size: 0.88rem; }
+    .top10-table th { color: var(--muted); font-size: 0.86rem; }
     .top10-table tr.top3-row { background: rgba(245, 158, 11, 0.08); font-weight: 800; }
 
     /* Student Feedback Box */
     .fb-card {
-      text-align: center; padding: 1.5rem 1.25rem; border-radius: 18px;
+      text-align: center; padding: 1.35rem 1.1rem; border-radius: 16px;
       border: 2px solid var(--border); background: var(--surface);
-      margin-bottom: 1rem;
+      margin-bottom: 0.9rem;
     }
     .fb-card.ok { border-color: var(--win); background: rgba(16, 185, 129, 0.14); }
     .fb-card.no { border-color: var(--lose); background: rgba(239, 68, 68, 0.14); }
     .fb-card.wait { border-color: var(--primary); background: rgba(59, 130, 246, 0.12); }
-    .fb-ico { font-size: 3rem; margin-bottom: 0.35rem; }
+    .fb-ico { font-size: 2.7rem; margin-bottom: 0.3rem; }
 
     /* PIN Modal */
     .modal-bg {
@@ -421,26 +510,39 @@
     }
     .modal-bg.open { display: flex; }
     .modal {
-      width: 100%; max-width: 440px; background: var(--card-solid);
-      border: 1px solid var(--border); border-radius: 20px; padding: 1.5rem;
+      width: 100%; max-width: 420px; background: var(--card-solid);
+      border: 1px solid var(--border); border-radius: 20px; padding: 1.4rem;
       text-align: center; box-shadow: 0 28px 65px rgba(0, 0, 0, 0.6);
     }
 
     .toast {
-      position: fixed; bottom: 1.2rem; left: 50%; transform: translateX(-50%) translateY(18px);
+      position: fixed; bottom: 1.1rem; left: 50%; transform: translateX(-50%) translateY(18px);
       background: #0f172a; color: #f8fafc; border: 1px solid var(--border);
-      padding: 0.6rem 1.25rem; border-radius: 12px; font-weight: 700; font-size: 0.9rem;
+      padding: 0.58rem 1.2rem; border-radius: 12px; font-weight: 700; font-size: 0.88rem;
       opacity: 0; pointer-events: none; transition: 0.28s; z-index: 3000;
+      max-width: 92vw; text-align: center;
     }
     .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
 
     .warn-strip {
       width: 100%; max-width: 1220px;
       background: rgba(245, 158, 11, 0.14); border: 1px solid rgba(245, 158, 11, 0.45);
-      color: var(--gold-light); border-radius: 14px; padding: 0.7rem 1rem;
-      font-size: 0.9rem; font-weight: 700; text-align: center; margin-bottom: 0.9rem;
+      color: var(--gold-light); border-radius: 12px; padding: 0.6rem 0.9rem;
+      font-size: 0.86rem; font-weight: 700; text-align: center; margin-bottom: 0.8rem;
       display: none;
     }
+
+    footer {
+      width: 100%; max-width: 1220px; margin-top: auto; padding-top: 1rem;
+      display: flex; justify-content: space-between; align-items: center;
+      flex-wrap: wrap; gap: 0.5rem; color: var(--muted); font-size: 0.78rem;
+    }
+    .host-footer-btn {
+      background: transparent; border: 1px solid transparent; color: var(--muted);
+      opacity: 0.55; font-size: 0.78rem; font-weight: 700;
+      padding: 0.22rem 0.55rem; border-radius: 8px; cursor: pointer; transition: 0.2s;
+    }
+    .host-footer-btn:hover { opacity: 1; border-color: var(--border); color: var(--text); }
   </style>
 </head>
 <body>
@@ -463,11 +565,11 @@
   </header>
 
   <div class="warn-strip" id="demoBanner">
-    🧪 وضع التجربة المحلية (بدون Supabase) — لتفعيل اللعب الجماعي الحقيقي مع القاعة، الصق SUPABASE_URL و SUPABASE_ANON_KEY في أعلى الكود.
+    🧪 وضع التجربة المحلية (بدون Supabase) — لتفعيل اللعب الجماعي الحقيقي مع القاعة، تأكد من إعدادات Supabase.
   </div>
 
   <!-- =========================================================================
-       STUDENT VIEWS (MOBILE-FIRST)
+       STUDENT VIEWS (MOBILE-FIRST, ZERO-SCROLL)
   ========================================================================= -->
 
   <!-- 1. Student Join Screen -->
@@ -476,14 +578,14 @@
       <div class="join-hero">
         <div class="ico">🧠⚡</div>
         <h2>أهلاً بك في تحدي الرياضيات!</h2>
-        <p>20 سؤالاً متدرّجة (10 سريعة + 5 متوسطة + 5 تحدّي) — السرعة والدقة تصنع الفارق!<br>أصحاب أعلى <strong>10 مراكز (Top 10)</strong> يربحون الجوائز!</p>
+        <p>12 سؤالاً متدرّجة (6 سهلة + 3 متوسطة + 3 تحدّي) — السرعة والدقة تصنع الفارق!<br>أصحاب أعلى <strong>10 مراكز (Top 10)</strong> يربحون الجوائز!</p>
       </div>
 
       <input type="text" id="studentNameInput" class="name-input" maxlength="40" placeholder="اكتب اسمك الثنائي هنا..." onkeydown="if(event.key==='Enter') StudentApp.join()" />
-      <button class="btn btn-gold" style="width: 100%; font-size: 1.15rem;" id="btnJoin" onclick="StudentApp.join()">
+      <button class="btn btn-gold" style="width: 100%; font-size: 1.1rem;" id="btnJoin" onclick="StudentApp.join()">
         🚀 انضم للمسابقة الآن
       </button>
-      <p style="text-align:center; color:var(--muted); font-size:0.82rem; margin-top:0.85rem;">
+      <p style="text-align:center; color:var(--muted); font-size:0.8rem; margin-top:0.8rem;">
         سيظهر لك كود فوز خاص من 4 أرقام — احتفظ به لاستلام الجائزة لو كنت ضمن الـ Top 10!
       </p>
     </div>
@@ -492,11 +594,11 @@
   <!-- 2. Student Waiting Lobby -->
   <section class="view view-sm" id="viewStudentLobby">
     <div class="card" style="text-align:center;">
-      <div style="margin-bottom:0.6rem;"><span class="pulse-dot"></span> <span style="color:#6ee7b7; font-weight:800;">تم تسجيلك بنجاح!</span></div>
-      <h2 id="stLobbyName" style="font-size:1.65rem; font-weight:900;">—</h2>
-      <div style="color:var(--muted); font-size:0.9rem; margin-top:0.4rem;">كود الفوز الخاص بك:</div>
+      <div style="margin-bottom:0.5rem;"><span class="pulse-dot"></span> <span style="color:#6ee7b7; font-weight:800;">تم تسجيلك بنجاح!</span></div>
+      <h2 id="stLobbyName" style="font-size:1.5rem; font-weight:900;">—</h2>
+      <div style="color:var(--muted); font-size:0.88rem; margin-top:0.35rem;">كود الفوز الخاص بك:</div>
       <div class="code-badge mono" id="stLobbyCode">#0000</div>
-      <p style="color:var(--muted); font-size:0.96rem; margin:0.75rem 0 1rem; line-height:1.6;">
+      <p style="color:var(--muted); font-size:0.92rem; margin:0.65rem 0 0.9rem; line-height:1.55;">
         انظر إلى الشاشة الرئيسية...<br>سيظهر السؤال هنا على هاتفك تلقائياً لحظة بدء المسابقة!
       </p>
       <span class="pill" id="stLobbyCount">المتسابقون في القاعة: 0</span>
@@ -507,9 +609,9 @@
   <section class="view view-sm" id="viewStudentQuestion">
     <div class="card">
       <div class="q-header">
-        <span class="pill gold" id="stQNum">سؤال 1 / 20</span>
-        <span class="pill" id="stQTag">Calculus</span>
-        <span class="pill green mono" id="stQTimer">20s</span>
+        <span class="pill gold" id="stQNum">سؤال 1 / 12</span>
+        <span class="pill" id="stQTag">سهل</span>
+        <span class="pill green mono" id="stQTimer">30s</span>
       </div>
 
       <div class="timer-bar-bg"><div class="timer-bar-fill" id="stTimerBar"></div></div>
@@ -521,11 +623,11 @@
 
       <div id="stOptionsArea" class="options-grid"></div>
 
-      <div id="stSubmittedBox" style="display:none; margin-top:1rem;">
-        <div class="fb-card wait">
-          <div class="fb-ico">⏳</div>
-          <h3 style="font-size:1.25rem; font-weight:900;">تم استلام إجابتك بنجاح ✓</h3>
-          <p style="color:var(--muted); margin-top:0.35rem;">بانتظار انتهاء الوقت وكشف الإجابة الصحيحة على الشاشة...</p>
+      <div id="stSubmittedBox" style="display:none; margin-top:0.85rem;">
+        <div class="fb-card wait" style="margin-bottom:0; padding:0.95rem;">
+          <div class="fb-ico" style="font-size:2rem;">⏳</div>
+          <h3 style="font-size:1.08rem; font-weight:900;">تم استلام إجابتك بنجاح ✓</h3>
+          <p style="color:var(--muted); font-size:0.85rem; margin-top:0.25rem;">بانتظار انتهاء الوقت وكشف الإجابة الصحيحة...</p>
         </div>
       </div>
     </div>
@@ -536,18 +638,18 @@
     <div class="card">
       <div class="fb-card" id="stFbCard">
         <div class="fb-ico" id="stFbIco">🎉</div>
-        <h2 id="stFbTitle" style="font-size:1.55rem; font-weight:900;"></h2>
-        <p id="stFbPoints" style="font-size:1.15rem; font-weight:800; margin-top:0.3rem; color:var(--gold-light);"></p>
+        <h2 id="stFbTitle" style="font-size:1.38rem; font-weight:900;"></h2>
+        <p id="stFbPoints" style="font-size:1.05rem; font-weight:800; margin-top:0.25rem; color:var(--gold-light);"></p>
       </div>
 
-      <div class="exp-box" id="stFbExp" style="margin-top:0; margin-bottom:1rem;"></div>
+      <div class="exp-box" id="stFbExp" style="margin-top:0; margin-bottom:0.9rem;"></div>
 
-      <div style="display:flex; justify-content:space-between; gap:0.6rem; flex-wrap:wrap;">
+      <div style="display:flex; justify-content:space-between; gap:0.5rem; flex-wrap:wrap;">
         <span class="pill gold" id="stFbScore">مجموعك: 0 نقطة</span>
         <span class="pill green" id="stFbRank">ترتيبك: —</span>
         <span class="pill mono" id="stFbCode">#0000</span>
       </div>
-      <p style="text-align:center; color:var(--muted); font-size:0.86rem; margin-top:1rem;">
+      <p style="text-align:center; color:var(--muted); font-size:0.82rem; margin-top:0.85rem;">
         استعد للسؤال التالي...
       </p>
     </div>
@@ -556,24 +658,24 @@
   <!-- 5. Student Final Result -->
   <section class="view view-sm" id="viewStudentFinished">
     <div class="card" style="text-align:center;">
-      <div id="stFinIco" style="font-size:3.8rem;">🏆</div>
-      <h2 id="stFinTitle" style="font-size:1.75rem; font-weight:900; margin:0.35rem 0;">انتهت المسابقة!</h2>
-      <p id="stFinSub" style="color:var(--muted); font-size:1rem; line-height:1.6;"></p>
+      <div id="stFinIco" style="font-size:3.4rem;">🏆</div>
+      <h2 id="stFinTitle" style="font-size:1.55rem; font-weight:900; margin:0.3rem 0;">انتهت المسابقة!</h2>
+      <p id="stFinSub" style="color:var(--muted); font-size:0.95rem; line-height:1.55;"></p>
 
       <div class="code-badge mono" id="stFinCode">#0000</div>
 
-      <div style="display:grid; grid-template-columns:1fr 1fr 1fr; gap:0.6rem; margin:1rem 0;">
-        <div class="card" style="padding:0.85rem 0.5rem; border-radius:14px;">
-          <div style="font-size:0.78rem; color:var(--muted);">المركز</div>
-          <div id="stFinRank" style="font-size:1.5rem; font-weight:900; color:var(--gold-light);">#—</div>
+      <div style="display:grid; grid-template-columns:1fr 1fr 1fr; gap:0.5rem; margin:0.9rem 0;">
+        <div class="card" style="padding:0.75rem 0.4rem; border-radius:13px;">
+          <div style="font-size:0.75rem; color:var(--muted);">المركز</div>
+          <div id="stFinRank" style="font-size:1.35rem; font-weight:900; color:var(--gold-light);">#—</div>
         </div>
-        <div class="card" style="padding:0.85rem 0.5rem; border-radius:14px;">
-          <div style="font-size:0.78rem; color:var(--muted);">النقاط</div>
-          <div id="stFinScore" class="mono" style="font-size:1.45rem; font-weight:900; color:#6ee7b7;">0</div>
+        <div class="card" style="padding:0.75rem 0.4rem; border-radius:13px;">
+          <div style="font-size:0.75rem; color:var(--muted);">النقاط</div>
+          <div id="stFinScore" class="mono" style="font-size:1.3rem; font-weight:900; color:#6ee7b7;">0</div>
         </div>
-        <div class="card" style="padding:0.85rem 0.5rem; border-radius:14px;">
-          <div style="font-size:0.78rem; color:var(--muted);">إجابات صحيحة</div>
-          <div id="stFinCorrect" class="mono" style="font-size:1.45rem; font-weight:900;">0/20</div>
+        <div class="card" style="padding:0.75rem 0.4rem; border-radius:13px;">
+          <div style="font-size:0.75rem; color:var(--muted);">صحيح</div>
+          <div id="stFinCorrect" class="mono" style="font-size:1.3rem; font-weight:900;">0/12</div>
         </div>
       </div>
     </div>
@@ -584,15 +686,14 @@
   ========================================================================= -->
   <section class="view host-mode" id="viewHost">
     <div class="card">
-      <!-- Host Top Control Strip -->
-      <div class="q-header" style="border-bottom:1px solid var(--border); padding-bottom:0.85rem; margin-bottom:1.1rem;">
-        <div style="display:flex; align-items:center; gap:0.6rem; flex-wrap:wrap;">
+      <div class="q-header" style="border-bottom:1px solid var(--border); padding-bottom:0.75rem; margin-bottom:1rem;">
+        <div style="display:flex; align-items:center; gap:0.5rem; flex-wrap:wrap;">
           <span class="pill gold" id="hostStatusPill">بانتظار المتسابقين (Lobby)</span>
           <span class="pill green" id="hostPlayerCountPill">👥 المتسابقون: 0</span>
         </div>
-        <div style="display:flex; gap:0.5rem; flex-wrap:wrap;">
-          <button class="tool-btn" onclick="HostApp.finishNow()" title="إنهاء المسابقة الآن وعرض Top 10">🏆 عرض Top 10</button>
-          <button class="tool-btn" onclick="HostApp.exportCSV()" title="تحميل كل النتائج كملف Excel CSV">📥 تصدير CSV</button>
+        <div style="display:flex; gap:0.4rem; flex-wrap:wrap;">
+          <button class="tool-btn" onclick="HostApp.finishNow()" title="إنهاء المسابقة الآن وعرض Top 10">🏆 Top 10</button>
+          <button class="tool-btn" onclick="HostApp.exportCSV()" title="تحميل كل النتائج CSV">📥 CSV</button>
           <button class="tool-btn danger" onclick="HostApp.resetAll()" title="مسح اللاعبين وبدء جولة جديدة">🗑️ تصفير</button>
           <button class="tool-btn" onclick="HostApp.exitHost()">✕ خروج</button>
         </div>
@@ -602,21 +703,21 @@
       <div id="hostSubLobby">
         <div class="lobby-grid">
           <div class="qr-panel">
-            <h3 style="font-size:1.15rem; font-weight:900; color:var(--gold-light);">امسح الكود للدخول للمسابقة 📱</h3>
+            <h3 style="font-size:1.12rem; font-weight:900; color:var(--gold-light);">امسح الكود للدخول للمسابقة 📱</h3>
             <div class="qr-img-box">
               <img id="qrImg" alt="QR Code للدخول للمسابقة" />
             </div>
             <div class="join-url-box" id="joinUrlText"></div>
-            <button class="btn btn-ghost" style="width:100%; padding:0.55rem;" onclick="HostApp.copyJoinUrl()">📋 نسخ رابط الدخول</button>
+            <button class="btn btn-ghost" style="width:100%; padding:0.5rem; font-size:0.9rem;" onclick="HostApp.copyJoinUrl()">📋 نسخ رابط الدخول</button>
           </div>
 
-          <div style="display:flex; flex-direction:column; gap:1rem;">
+          <div style="display:flex; flex-direction:column; gap:0.95rem;">
             <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.75rem;">
               <div>
-                <h2 style="font-size:1.55rem; font-weight:900;">المتسابقون المنضمّون في القاعة</h2>
-                <p style="color:var(--muted); font-size:0.92rem;">20 سؤال ذكاء وسرعة • الجوائز لأعلى 10 مراكز (Top 10)</p>
+                <h2 style="font-size:1.45rem; font-weight:900;">المتسابقون المنضمّون في القاعة</h2>
+                <p style="color:var(--muted); font-size:0.9rem;">12 سؤالاً (30ث • 50ث • 65ث) • تنتهي خلال 12 دقيقة • جوائز للـ Top 10</p>
               </div>
-              <button class="btn btn-gold" style="font-size:1.15rem; padding:0.9rem 1.8rem;" onclick="HostApp.startQuestion(0)">
+              <button class="btn btn-gold" style="font-size:1.1rem; padding:0.85rem 1.7rem;" onclick="HostApp.startQuestion(0)">
                 ▶ ابدأ السؤال 1
               </button>
             </div>
@@ -631,11 +732,11 @@
       <!-- HOST SUB-VIEW 2: ACTIVE QUESTION / REVEAL -->
       <div id="hostSubQuestion" style="display:none;">
         <div class="host-status-strip">
-          <div style="display:flex; align-items:center; gap:0.7rem; flex-wrap:wrap;">
-            <span class="pill gold" style="font-size:1rem;" id="hQNum">سؤال 1 من 20</span>
-            <span class="pill" style="font-size:0.95rem;" id="hQTag">Calculus</span>
+          <div style="display:flex; align-items:center; gap:0.55rem; flex-wrap:wrap;">
+            <span class="pill gold" id="hQNum">سؤال 1 من 12</span>
+            <span class="pill" id="hQTag">سهل</span>
           </div>
-          <div class="big-clock" id="hClock">20</div>
+          <div class="big-clock" id="hClock">30</div>
           <div class="ans-counter" id="hAnsCounter">أجابوا: 0 / 0</div>
         </div>
 
@@ -648,28 +749,26 @@
 
         <div class="options-grid" id="hOptionsGrid"></div>
 
-        <!-- Question Action Button -->
-        <div id="hDuringActions" style="display:flex; justify-content:center; margin-top:1.2rem;">
+        <div id="hDuringActions" style="display:flex; justify-content:center; margin-top:1rem;">
           <button class="btn btn-gold" onclick="HostApp.revealCurrent()">⏭ إنهاء الوقت وكشف الإجابة</button>
         </div>
 
-        <!-- Reveal Breakdown + Top 3 -->
         <div id="hRevealSection" style="display:none;">
           <div class="exp-box" id="hExpBox"></div>
 
           <div class="reveal-grid">
             <div class="dist-box">
-              <h3 style="font-size:1.05rem; font-weight:800;">📊 توزيع إجابات القاعة</h3>
+              <h3 style="font-size:1rem; font-weight:800;">📊 توزيع إجابات القاعة</h3>
               <div class="dist-bars" id="hDistBars"></div>
             </div>
             <div class="top3-box">
-              <h3 style="font-size:1.05rem; font-weight:800;">🔥 المتصدرون حالياً (Top 3)</h3>
+              <h3 style="font-size:1rem; font-weight:800;">🔥 المتصدرون حالياً (Top 3)</h3>
               <div id="hTop3List"></div>
             </div>
           </div>
 
-          <div style="display:flex; justify-content:center; gap:0.85rem; margin-top:1.3rem; flex-wrap:wrap;">
-            <button class="btn btn-primary" id="btnHostNextQ" style="font-size:1.15rem; padding:0.9rem 2rem;" onclick="HostApp.nextQuestion()">
+          <div style="display:flex; justify-content:center; gap:0.8rem; margin-top:1.15rem; flex-wrap:wrap;">
+            <button class="btn btn-primary" id="btnHostNextQ" style="font-size:1.1rem; padding:0.85rem 1.85rem;" onclick="HostApp.nextQuestion()">
               السؤال التالي ←
             </button>
           </div>
@@ -679,8 +778,8 @@
       <!-- HOST SUB-VIEW 3: FINAL TOP 10 PODIUM -->
       <div id="hostSubFinished" style="display:none;">
         <div style="text-align:center;">
-          <h2 style="font-size:2rem; font-weight:900; color:var(--gold-light);">🎉 الفائزون الـ Top 10 في مسابقة إضاءات 🎉</h2>
-          <p style="color:var(--muted); margin-top:0.3rem;">يرجى من الفائزين إظهار «كود الفوز» على هواتفهم لاستلام الجائزة</p>
+          <h2 style="font-size:1.85rem; font-weight:900; color:var(--gold-light);">🎉 الفائزون الـ Top 10 في مسابقة إضاءات 🎉</h2>
+          <p style="color:var(--muted); margin-top:0.25rem; font-size:0.94rem;">يرجى من الفائزين إظهار «كود الفوز» على هواتفهم لاستلام الجائزة</p>
         </div>
 
         <div class="podium" id="hPodium"></div>
@@ -700,7 +799,7 @@
           </table>
         </div>
 
-        <div style="display:flex; justify-content:center; gap:0.8rem; margin-top:1.4rem; flex-wrap:wrap;">
+        <div style="display:flex; justify-content:center; gap:0.75rem; margin-top:1.3rem; flex-wrap:wrap;">
           <button class="btn btn-win" onclick="HostApp.exportCSV()">📥 تحميل جميع نتائج القاعة (CSV)</button>
           <button class="btn btn-ghost" onclick="HostApp.backToLobby()">↩ العودة لشاشة البداية</button>
         </div>
@@ -708,25 +807,25 @@
     </div>
   </section>
 
-  <footer style="width:100%; max-width:1220px; margin-top:auto; padding-top:1.25rem; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.5rem; color:var(--muted); font-size:0.82rem;">
+  <footer>
     <span>ندوة إضاءات في علم الرياضيات • قسم الرياضيات – جامعة اليرموك</span>
-    <button id="btnHostEntry" onclick="HostAuth.openModal()" style="background:transparent; border:1px solid transparent; color:var(--muted); opacity:0.55; font-size:0.8rem; font-weight:700; padding:0.25rem 0.6rem; border-radius:8px; cursor:pointer; transition:0.2s;" onmouseover="this.style.opacity=1;this.style.borderColor='var(--border)'" onmouseout="this.style.opacity=0.55;this.style.borderColor='transparent'">⚙️ لوحة المقدمات</button>
+    <button id="btnHostEntry" class="host-footer-btn" onclick="HostAuth.openModal()">⚙️ لوحة المقدمات</button>
   </footer>
 
   <!-- ================= HOST PIN MODAL ================= -->
   <div class="modal-bg" id="pinModal" onclick="if(event.target===this) HostAuth.closeModal()">
     <div class="modal">
-      <div style="font-size:2.4rem; margin-bottom:0.35rem;">🔐</div>
-      <h3 style="font-size:1.35rem; font-weight:900; margin-bottom:0.35rem;">الدخول لشاشة المقدمات (البروجيكتور)</h3>
-      <p style="color:var(--muted); font-size:0.9rem; margin-bottom:1rem;">أدخل الرمز السري الخاص بالمقدمات للتحكم بالمسابقة</p>
+      <div style="font-size:2.2rem; margin-bottom:0.3rem;">🔐</div>
+      <h3 style="font-size:1.28rem; font-weight:900; margin-bottom:0.35rem;">الدخول لشاشة المقدمات (البروجيكتور)</h3>
+      <p style="color:var(--muted); font-size:0.88rem; margin-bottom:1rem;">أدخل الرمز السري الخاص بالمقدمات للتحكم بالمسابقة</p>
       <input type="password" id="hostPinInput" class="name-input mono" placeholder="••••" onkeydown="if(event.key==='Enter') HostAuth.confirm()" />
       <div style="display:flex; gap:0.6rem; justify-content:center; flex-wrap:wrap;">
         <button class="btn btn-gold" onclick="HostAuth.confirm()">دخول شاشة العرض</button>
         <button class="btn btn-ghost" onclick="HostAuth.closeModal()">إلغاء</button>
       </div>
       <div id="demoOptionBox" style="margin-top:1rem; padding-top:0.85rem; border-top:1px solid var(--border); display:none;">
-        <p style="font-size:0.82rem; color:var(--muted); margin-bottom:0.55rem;">لم يتم ربط Supabase بعد — يمكنك تجربة المسابقة محلياً الآن:</p>
-        <button class="btn btn-primary" style="width:100%; padding:0.6rem; font-size:0.9rem;" onclick="HostAuth.enterDemo()">🧪 فتح شاشة العرض بوضع التجربة المحلية</button>
+        <p style="font-size:0.82rem; color:var(--muted); margin-bottom:0.55rem;">وضع التجربة المحلية:</p>
+        <button class="btn btn-primary" style="width:100%; padding:0.6rem; font-size:0.9rem;" onclick="HostAuth.enterDemo()">🧪 فتح شاشة العرض بوضع التجربة</button>
       </div>
     </div>
   </div>
@@ -735,8 +834,7 @@
 
   <script>
     /* =========================================================================
-       1. إعدادات قاعدة البيانات (Supabase) — الصق القيمتين هنا فقط!
-       تحصل عليهما من: Supabase -> Project Settings -> API
+       1. إعدادات قاعدة البيانات (Supabase)
     ========================================================================= */
     const SUPABASE_URL      = "https://eeshxxfmcimmmligezzo.supabase.co";
     const SUPABASE_ANON_KEY = "sb_publishable_4MWGf1Cdca8aA9EfYuE91w_A9Ed_5Ds";
@@ -744,12 +842,12 @@
     const IS_LIVE_DB = Boolean(SUPABASE_URL.trim() && SUPABASE_ANON_KEY.trim());
 
     /* =========================================================================
-       2. الـ 20 سؤال المعتمدين (Calculus 1, Calculus 2, نكشات رياضيات ذهنية)
+       2. الـ 12 سؤال المتدرّجة (6 × 30ث + 3 × 50ث + 3 × 65ث = 12 دقيقة كلياً)
     ========================================================================= */
     const QUESTIONS = [
   {
     "q": "ما قيمة المشتقة التالية بالنسبة لـ x؟",
-    "math": "d/dx [ ln(e^(π²)) + sin²(7) + cos²(7) ]",
+    "mathHtml": "<span class=\"frac\"><span class=\"num\">d</span><span class=\"den\">dx</span></span><span class=\"nw\">[ ln(e<sup>π²</sup>) + sin²(7) + cos²(7) ]</span>",
     "options": [
       "2π",
       "0",
@@ -757,41 +855,41 @@
       "1"
     ],
     "correct": 1,
-    "time": 12,
-    "tag": "⚡ سريع • فخ الثابت",
+    "time": 30,
+    "tag": "⚡ سهل • 30 ثانية",
     "exp": "المقدار كله لا يحتوي على المتغير x أصلاً! هو مجرد عدد ثابت (π² + 1)، ومشتقة أي ثابت تساوي 0."
   },
   {
-    "q": "نحن في عام 2026! ما قيمة العدد المركب التالي؟",
-    "math": "i²⁰²⁶ = ?",
+    "q": "نحن في عام 2026! ما قيمة العدد المركّب التالي؟",
+    "mathHtml": "<span class=\"nw\">i<sup>2026</sup> = ?</span>",
     "options": [
       "1",
-      "-1",
+      "−1",
       "i",
-      "-i"
+      "−i"
     ],
     "correct": 1,
-    "time": 12,
-    "tag": "⚡ سريع • أعداد مركبة",
-    "exp": "قوى i تتكرر كل 4 خطوات. باقي قسمة 2026 على 4 هو 2 (لأن 26 ÷ 4 باقيه 2)، إذن i²⁰²⁶ = i² = -1."
+    "time": 30,
+    "tag": "⚡ سهل • 30 ثانية",
+    "exp": "قوى i تتكرر كل 4 خطوات. باقي قسمة 2026 على 4 هو 2، إذن i²⁰²⁶ = i² = −1."
   },
   {
-    "q": "ما ناتج ضرب هذا المقدار الجبري الطويل (من a إلى z)؟",
-    "math": "(x − a)(x − b)(x − c) ··· (x − z)",
+    "q": "ما ناتج ضرب المقدار الجبري التالي (من a إلى z)؟",
+    "mathHtml": "<span class=\"nw\">(x − a)(x − b)(x − c) ··· (x − z)</span>",
     "options": [
       "x²⁶ − 1",
       "0",
       "1",
-      "-1"
+      "−1"
     ],
     "correct": 1,
-    "time": 12,
-    "tag": "⚡ سريع • نكشة جبرية",
+    "time": 30,
+    "tag": "⚡ سهل • 30 ثانية",
     "exp": "بين الأقواس من a إلى z يوجد القوس (x − x) الذي يساوي 0! وضرب أي مقدار في صفر يساوي 0."
   },
   {
     "q": "ما قيمة النهاية المثلثية التالية؟",
-    "math": "lim (x → 0)  sin(6x) / tan(2x)",
+    "mathHtml": "<span class=\"lim-op\"><span>lim</span><small>x → 0</small></span> <span class=\"frac\"><span class=\"num\">sin(6x)</span><span class=\"den\">tan(2x)</span></span>",
     "options": [
       "1/3",
       "3",
@@ -799,13 +897,13 @@
       "0"
     ],
     "correct": 1,
-    "time": 12,
-    "tag": "⚡ سريع • Calc 1",
+    "time": 30,
+    "tag": "⚡ سهل • 30 ثانية",
     "exp": "عندما x → 0 فإن sin(6x) ≈ 6x و tan(2x) ≈ 2x، وبالتالي النسبة تؤول إلى 6/2 = 3."
   },
   {
     "q": "إذا علمت أن 2ˣ = 5، فما قيمة 8ˣ؟",
-    "math": "2ˣ = 5   ⟹   8ˣ = ?",
+    "mathHtml": "<span class=\"nw\">2<sup>x</sup> = 5</span> <span class=\"arrow\">⟹</span> <span class=\"nw\">8<sup>x</sup> = ?</span>",
     "options": [
       "15",
       "25",
@@ -813,27 +911,13 @@
       "40"
     ],
     "correct": 2,
-    "time": 12,
-    "tag": "⚡ سريع • أسس وجبر",
+    "time": 30,
+    "tag": "⚡ سهل • 30 ثانية",
     "exp": "بما أن 8 = 2³ فإن 8ˣ = (2³)ˣ = (2ˣ)³ = 5³ = 125."
   },
   {
-    "q": "ما مقياس (Modulus) العدد المركب z = 3 − 4i؟",
-    "math": "| 3 − 4i | = ?",
-    "options": [
-      "7",
-      "5",
-      "25",
-      "-1"
-    ],
-    "correct": 1,
-    "time": 12,
-    "tag": "⚡ سريع • أعداد مركبة",
-    "exp": "المقياس هو √(3² + (-4)²) = √(9 + 16) = √25 = 5."
-  },
-  {
-    "q": "بكتيريا يتضاعف عددها كل دقيقة، وامتلأ الوعاء عند الدقيقة 60. متى كان ممتلئاً للرُبع (1/4)؟",
-    "math": "الدقيقة 60 = كامل   ⟹   الرُبع = الدقيقة ؟",
+    "q": "بكتيريا تتضاعف كل دقيقة، امتلأ الوعاء عند الدقيقة 60. متى كان ممتلئاً للرُبع (1/4)؟",
+    "mathHtml": "<span class=\"nw\">60 min = 100%</span> <span class=\"arrow\">⟹</span> <span class=\"nw\">25% = ?</span>",
     "options": [
       "الدقيقة 15",
       "الدقيقة 30",
@@ -841,69 +925,27 @@
       "الدقيقة 59"
     ],
     "correct": 2,
-    "time": 12,
-    "tag": "⚡ سريع • تفكير منطقي",
+    "time": 30,
+    "tag": "⚡ سهل • 30 ثانية",
     "exp": "بالرجوع للخلف: الدقيقة 60 (كامل)، الدقيقة 59 (النصف)، الدقيقة 58 (الرُبع)!"
   },
   {
-    "q": "إذا كان المتجهان u = (2, k) و v = (3, −1) متعامدين، فما قيمة k؟",
-    "math": "u ⊥ v  :  (2, k) · (3, −1) = 0",
-    "options": [
-      "6",
-      "-6",
-      "3/2",
-      "2/3"
-    ],
-    "correct": 0,
-    "time": 15,
-    "tag": "⚡ سريع • متجهات",
-    "exp": "شرط التعامد هو أن الضرب النقطي يساوي صفراً: 2(3) + k(-1) = 0 ⟹ 6 − k = 0 ⟹ k = 6."
-  },
-  {
-    "q": "رميت عملة نقدية عادلة مرتين وظهر «صورة» بالمرتين. ما احتمال «صورة» بالرمية الثالثة؟",
-    "math": "P(الرمية 3 = صورة | أول رميتين = صورة)",
-    "options": [
-      "1/8",
-      "1/4",
-      "1/2",
-      "3/4"
-    ],
-    "correct": 2,
-    "time": 12,
-    "tag": "⚡ سريع • احتمالات",
-    "exp": "العملة لا تملك ذاكرة! الرميات مستقلة، لذلك احتمال الرمية الثالثة يبقى 1/2 (50%) دائماً."
-  },
-  {
-    "q": "ما قيمة مشتقة الدالة f(x) = e^(ln(x³)) عند x = 2؟",
-    "math": "f(x) = e^(ln(x³))   ⟹   f'(2) = ?",
-    "options": [
-      "6",
-      "8",
-      "12",
-      "e⁸"
-    ],
-    "correct": 2,
-    "time": 15,
-    "tag": "⚡ سريع • Calc 1",
-    "exp": "بالتبسيط أولاً: e^(ln(x³)) = x³. إذن المشتقة f'(x) = 3x²، وعند x = 2 الناتج 3(4) = 12."
-  },
-  {
     "q": "ما هي المشتقة رقم 99 للدالة f(x) = sin(x)؟",
-    "math": "d⁹⁹/dx⁹⁹ [ sin(x) ] = ?",
+    "mathHtml": "<span class=\"frac\"><span class=\"num\">d<sup>99</sup></span><span class=\"den\">dx<sup>99</sup></span></span><span class=\"nw\">[ sin(x) ] = ?</span>",
     "options": [
       "sin(x)",
-      "-sin(x)",
+      "−sin(x)",
       "cos(x)",
-      "-cos(x)"
+      "−cos(x)"
     ],
     "correct": 3,
-    "time": 25,
-    "tag": "🎯 متوسط • Calc 1",
-    "exp": "مشتقات sin(x) تتكرر كل 4 خطوات: (1) cos، (2) -sin، (3) -cos، (4) sin. بما أن باقي قسمة 99 على 4 هو 3، فالمشتقة الـ 99 هي -cos(x)."
+    "time": 50,
+    "tag": "🎯 متوسط • 50 ثانية",
+    "exp": "مشتقات sin(x) تتكرر كل 4 خطوات: (1) cos، (2) −sin، (3) −cos، (4) sin. باقي قسمة 99 على 4 هو 3، إذن الجواب −cos(x)."
   },
   {
     "q": "ما قيمة التكامل المحدود التالي؟ (تذكّر التماثل!)",
-    "math": "∫₋π^π (x⁵·cos(x) + 3·sin(x) + 2) dx",
+    "mathHtml": "<span class=\"int-op\"><span class=\"sym\">∫</span><span class=\"bds\"><span>π</span><span>−π</span></span></span><span class=\"nw\">(x<sup>5</sup>cos x + 3sin x + 2) dx</span>",
     "options": [
       "0",
       "2π",
@@ -911,55 +953,27 @@
       "6π"
     ],
     "correct": 2,
-    "time": 25,
-    "tag": "🎯 متوسط • Calc 1",
-    "exp": "الدالتان x⁵cos(x) و 3sin(x) فرديتان فتكاملهما على [-π, π] يساوي 0، ويبقى تكامل الثابت 2 على طول الفترة 2π، أي 2 × 2π = 4π."
+    "time": 50,
+    "tag": "🎯 متوسط • 50 ثانية",
+    "exp": "الدالتان x⁵cos(x) و 3sin(x) فرديتان فتكاملهما على [−π, π] يساوي 0، ويبقى تكامل الثابت 2 على طول الفترة 2π، أي 2 × 2π = 4π."
   },
   {
-    "q": "أيٌّ من الدوال التالية متصلة دائماً على كل ℝ، ولكنها غير قابلة للاشتقاق عند x = 0؟",
-    "math": "متصلة على ℝ ، وغير قابلة للاشتقاق عند 0:",
-    "options": [
-      "f(x) = x³",
-      "f(x) = x · |x|",
-      "f(x) = |x|",
-      "f(x) = cos(x)"
-    ],
-    "correct": 2,
-    "time": 25,
-    "tag": "🎯 متوسط • Calc 1",
-    "exp": "الدالة |x| لها زاوية حادة عند 0 (مشتقة اليمين 1 واليسار -1). أما الفخ x|x| فهي قابلة للاشتقاق عند 0 ومشتقتها 0!"
-  },
-  {
-    "q": "ما قيمة المقدار المركّب التالي؟ (ربّع مرتين!)",
-    "math": "(1 + i)⁴ = ?",
+    "q": "ما قيمة المقدار المركّب التالي؟ (جرّب التربيع مرتين!)",
+    "mathHtml": "<span class=\"nw\">(1 + i)<sup>4</sup> = ?</span>",
     "options": [
       "4",
-      "-4",
+      "−4",
       "4i",
-      "-4i"
+      "−4i"
     ],
     "correct": 1,
-    "time": 25,
-    "tag": "🎯 متوسط • أعداد مركبة",
-    "exp": "أولاً: (1 + i)² = 1 + 2i + i² = 2i. ثم نربّع مرة ثانية: (2i)² = 4i² = -4."
-  },
-  {
-    "q": "ارتفع سعر منتج بنسبة 25%، ثم انخفض سعره الجديد بنسبة 20%. مقارنة بالسعر الأصلي، السعر الآن:",
-    "math": "+25%  ثم  −20%",
-    "options": [
-      "أعلى بـ 5%",
-      "أقل بـ 5%",
-      "عاد للسعر الأصلي تماماً",
-      "أقل بـ 1%"
-    ],
-    "correct": 2,
-    "time": 25,
-    "tag": "🎯 متوسط • نكشة نسب",
-    "exp": "لو كان السعر 100 ← بعد زيادة 25% يصبح 125 ← خصم 20% من 125 هو 25 ← 125 - 25 = 100 (يعود للسعر الأصلي تماماً!)."
+    "time": 50,
+    "tag": "🎯 متوسط • 50 ثانية",
+    "exp": "أولاً: (1 + i)² = 1 + 2i + i² = 2i. ثم نربّع مرة ثانية: (2i)² = 4i² = −4."
   },
   {
     "q": "إذا كانت f(x) = xˣ (حيث x > 0)، فما قيمة المشتقة f'(1)؟",
-    "math": "f(x) = xˣ   ⟹   f'(1) = ?",
+    "mathHtml": "<span class=\"nw\">f(x) = x<sup>x</sup></span> <span class=\"arrow\">⟹</span> <span class=\"nw\">f'(1) = ?</span>",
     "options": [
       "0",
       "1",
@@ -967,27 +981,27 @@
       "2"
     ],
     "correct": 1,
-    "time": 45,
-    "tag": "🔥 تحدّي • اشتقاق لوغاريتمي",
-    "exp": "بأخذ ln للطرفين: ln y = x ln x ⟹ y'/y = 1 + ln x ⟹ f'(x) = xˣ(1 + ln x). عند x = 1 الناتج 1¹(1 + 0) = 1."
+    "time": 65,
+    "tag": "🔥 تحدّي • 65 ثانية",
+    "exp": "بأخذ ln للطرفين: ln y = x ln x ⟹ f'(x) = xˣ(1 + ln x). عند x = 1 الناتج 1¹(1 + 0) = 1."
   },
   {
     "q": "ما قيمة المشتقة التالية عند x = 3؟ (انتبه لحدود التكامل!)",
-    "math": "d/dx [ ∫ₓ⁵ √(t² + 16) dt ]   عند x = 3",
+    "mathHtml": "<span class=\"frac\"><span class=\"num\">d</span><span class=\"den\">dx</span></span><span class=\"nw\">[ <span class=\"int-op\"><span class=\"sym\">∫</span><span class=\"bds\"><span>5</span><span>x</span></span></span>√(t² + 16) dt ]</span> <span class=\"nw\" style=\"font-size:0.78em;opacity:.85;\">(x = 3)</span>",
     "options": [
       "5",
-      "-5",
+      "−5",
       "25",
       "0"
     ],
     "correct": 1,
-    "time": 45,
-    "tag": "🔥 تحدّي • Calc 1 (FTC)",
-    "exp": "لأن المتغير x في الحد السفلي للتكامل، نعكس الإشارة عند الاشتقاق: -√(x² + 16). عند x = 3 الناتج -√(9 + 16) = -5."
+    "time": 65,
+    "tag": "🔥 تحدّي • 65 ثانية",
+    "exp": "لأن المتغير x في الحد السفلي للتكامل، نعكس الإشارة عند الاشتقاق: −√(x² + 16). عند x = 3 الناتج −√(9 + 16) = −5."
   },
   {
-    "q": "احسب قيمة التكامل التالي ذهنياً بالمعنى الهندسي (بدون تعويض مثلثي)!",
-    "math": "∫₋₂² √(4 − x²) dx",
+    "q": "احسب قيمة التكامل التالي ذهنياً بالمعنى الهندسي!",
+    "mathHtml": "<span class=\"int-op\"><span class=\"sym\">∫</span><span class=\"bds\"><span>2</span><span>−2</span></span></span><span class=\"nw\">√(4 − x²) dx</span>",
     "options": [
       "π",
       "2π",
@@ -995,49 +1009,20 @@
       "4"
     ],
     "correct": 1,
-    "time": 45,
-    "tag": "🔥 تحدّي • تكامل وهندسة",
-    "exp": "المنحنى y = √(4 - x²) هو النصف العلوي لدائرة نصف قطرها r = 2. المساحة = (1/2)πr² = (1/2)π(4) = 2π."
-  },
-  {
-    "q": "تكامل بالأجزاء من التوجيهي! ما قيمة التكامل المحدود التالي؟",
-    "math": "∫₀¹ x · eˣ dx",
-    "options": [
-      "e",
-      "e − 1",
-      "1",
-      "0"
-    ],
-    "correct": 2,
-    "time": 45,
-    "tag": "🔥 تحدّي • تكامل بالأجزاء",
-    "exp": "بالتكامل بالأجزاء (u = x و dv = eˣ dx): الناتج [x·eˣ − eˣ] من 0 إلى 1 = (e − e) − (0 − 1) = 1."
-  },
-  {
-    "q": "إذا كان المستقيم y = 2x + k مماساً لمنحنى الدالة y = x²، فما قيمة الثابت k؟",
-    "math": "y = 2x + k  مماس لـ  y = x²   ⟹   k = ?",
-    "options": [
-      "1",
-      "-1",
-      "0",
-      "-2"
-    ],
-    "correct": 1,
-    "time": 45,
-    "tag": "🔥 تحدّي • مماسات (Calc 1)",
-    "exp": "ميل المماس = 2، ومشتقة x² هي 2x ⟹ 2x = 2 ⟹ x = 1، وبالتعويض y = 1² = 1. نقطة التماس (1,1) تحقق المستقيم: 1 = 2(1) + k ⟹ k = -1."
+    "time": 65,
+    "tag": "🔥 تحدّي • 65 ثانية",
+    "exp": "المنحنى y = √(4 − x²) هو النصف العلوي لدائرة نصف قطرها r = 2. المساحة = (1/2)πr² = (1/2)π(4) = 2π."
   }
 ];
     const SHAPES = ["▲", "◆", "●", "■"];
     const BAR_COLORS = ["#ef4444", "#3b82f6", "#f59e0b", "#10b981"];
 
     /* =========================================================================
-       3. LIGHTWEIGHT SUPABASE RPC CLIENT (Zero external CDN dependencies!)
+       3. LIGHTWEIGHT SUPABASE RPC CLIENT (Supports sb_publishable_ & legacy JWT)
     ========================================================================= */
     const DB = {
       headers(isJson = false) {
         const h = { "apikey": SUPABASE_ANON_KEY };
-        // Legacy JWT anon keys start with eyJ and use Bearer; new sb_publishable_ keys use apikey header only
         if (SUPABASE_ANON_KEY.startsWith("eyJ")) {
           h["Authorization"] = `Bearer ${SUPABASE_ANON_KEY}`;
         }
@@ -1066,14 +1051,12 @@
     };
 
     /* =========================================================================
-       4. LOCAL DEMO ENGINE (Works offline before Supabase keys are added!)
+       4. LOCAL DEMO ENGINE
     ========================================================================= */
     const DemoStore = {
       active: false,
-      state: { status: "LOBBY", current_q: 0, q_started_at: null, q_duration: 20 },
       players: [],
-      answers: [], // {player_id, question_index, chosen_option, is_correct, points, elapsed_ms}
-
+      answers: [],
       seedDemoPlayers() {
         const names = [
           "أحمد العزام", "سارة بني هاني", "محمد عبيدات", "رهف خصاونة",
@@ -1083,25 +1066,22 @@
         this.players = names.map((n, i) => ({
           id: "demo-" + (i + 1),
           name: n,
-          win_code: String(1100 + i * 713 % 8800),
-          score: 0,
-          correct_count: 0,
-          total_time_ms: 0
+          win_code: String(1100 + (i * 713) % 8800),
+          score: 0, correct_count: 0, total_time_ms: 0
         }));
         this.answers = [];
       },
-
       simulateAnswersForQuestion(qIdx) {
         const q = QUESTIONS[qIdx];
         this.players.forEach(p => {
           if (this.answers.some(a => a.player_id === p.id && a.question_index === qIdx)) return;
-          const isCorrect = Math.random() < 0.62;
+          const isCorrect = Math.random() < 0.65;
           let chosen = q.correct;
           if (!isCorrect) {
             const wrong = [0, 1, 2, 3].filter(x => x !== q.correct);
             chosen = wrong[Math.floor(Math.random() * wrong.length)];
           }
-          const elapsed = Math.floor(1500 + Math.random() * (q.time * 850));
+          const elapsed = Math.floor(2000 + Math.random() * (q.time * 800));
           const ratio = Math.min(1, elapsed / (q.time * 1000));
           const pts = isCorrect ? Math.round(1000 - 500 * ratio) : 0;
           this.answers.push({ player_id: p.id, question_index: qIdx, chosen_option: chosen, is_correct: isCorrect, points: pts, elapsed_ms: elapsed });
@@ -1110,14 +1090,12 @@
           p.total_time_ms += elapsed;
         });
       },
-
       getLeaderboard(limit = 10) {
         return [...this.players]
           .sort((a, b) => b.score - a.score || b.correct_count - a.correct_count || a.total_time_ms - b.total_time_ms)
           .slice(0, limit)
           .map((p, idx) => ({ rank_num: idx + 1, ...p }));
       },
-
       getQStats(qIdx) {
         const counts = [0, 0, 0, 0];
         this.answers.filter(a => a.question_index === qIdx).forEach(a => counts[a.chosen_option]++);
@@ -1168,7 +1146,7 @@
       el.textContent = msg;
       el.classList.add("show");
       clearTimeout(toastTid);
-      toastTid = setTimeout(() => el.classList.remove("show"), 2600);
+      toastTid = setTimeout(() => el.classList.remove("show"), 2500);
     }
     function showView(id) {
       document.querySelectorAll(".view").forEach(v => v.classList.toggle("active", v.id === id));
@@ -1187,13 +1165,13 @@
     const PLAYER_STORAGE = "seminar_math_quiz_player_v1";
 
     const StudentApp = {
-      player: null,        // {id, name, win_code, score, correct_count}
+      player: null,
       pollId: null,
       clockId: null,
       lastRenderKey: "",
       currentState: null,
       clockOffsetMs: 0,
-      answeredMap: {},   // qIndex -> chosenOption
+      answeredMap: {},
 
       loadSaved() {
         try {
@@ -1201,11 +1179,9 @@
           if (raw && raw.id && raw.name && raw.win_code) this.player = raw;
         } catch (_) {}
       },
-
       savePlayer() {
         try { localStorage.setItem(PLAYER_STORAGE, JSON.stringify(this.player)); } catch (_) {}
       },
-
       clearPlayer() {
         this.player = null;
         this.answeredMap = {};
@@ -1216,7 +1192,7 @@
         const name = document.getElementById("studentNameInput").value.trim();
         if (name.length < 2) { toast("⚠️ اكتب اسمك الثنائي (حرفين على الأقل)"); return; }
         if (!IS_LIVE_DB) {
-          toast("⚠️ الداتابيز غير مربوطة بعد — افتح «شاشة العرض» للتجربة المحلية");
+          toast("⚠️ الداتابيز غير مربوطة — افتح لوحة المقدمات للتجربة");
           return;
         }
         const btn = document.getElementById("btnJoin");
@@ -1241,10 +1217,9 @@
         if (!IS_LIVE_DB || !this.player) return;
         this.stopPolling();
         this.pollOnce();
-        this.pollId = setInterval(() => this.pollOnce(), 1600);
+        this.pollId = setInterval(() => this.pollOnce(), 1500);
         this.clockId = setInterval(() => this.tickLocalBar(), 200);
       },
-
       stopPolling() {
         clearInterval(this.pollId); this.pollId = null;
         clearInterval(this.clockId); this.clockId = null;
@@ -1255,19 +1230,14 @@
         try {
           const st = await DB.rpc("quiz_poll_state");
           this.currentState = st;
-          const serverMs = new Date(st.server_now).getTime();
-          this.clockOffsetMs = serverMs - Date.now();
-
+          this.clockOffsetMs = new Date(st.server_now).getTime() - Date.now();
           const renderKey = `${st.status}:${st.current_q}:${st.q_started_at || ''}`;
 
           if (st.status === "LOBBY") {
-            // Verify player still exists (in case host pressed Reset All)
             if (this.lastRenderKey !== renderKey) {
               const ps = await DB.rpc("quiz_get_player_status", { p_player_id: this.player.id, p_q_index: 0 });
               if (!ps.exists) {
-                this.clearPlayer();
-                this.stopPolling();
-                showView("viewStudentJoin");
+                this.clearPlayer(); this.stopPolling(); showView("viewStudentJoin");
                 toast("بدأت جولة جديدة — سجّل اسمك للانضمام");
                 return;
               }
@@ -1280,8 +1250,8 @@
           }
           else if (st.status === "QUESTION") {
             if (this.lastRenderKey !== renderKey) {
-              this.lastRenderKey = renderKey;
               await this.renderQuestion(st.current_q);
+              this.lastRenderKey = renderKey;
             }
           }
           else if (st.status === "REVEAL") {
@@ -1296,9 +1266,7 @@
               this.lastRenderKey = renderKey;
             }
           }
-        } catch (e) {
-          // Silently retry on flaky college network
-        }
+        } catch (_) {}
       },
 
       async renderQuestion(qIdx) {
@@ -1308,9 +1276,8 @@
         document.getElementById("stQNum").textContent = `سؤال ${qIdx + 1} / ${QUESTIONS.length}`;
         document.getElementById("stQTag").textContent = q.tag;
         document.getElementById("stQText").textContent = q.q;
-        document.getElementById("stQMath").textContent = q.math;
+        document.getElementById("stQMath").innerHTML = q.mathHtml;
 
-        // Check if student already answered (e.g., after phone refresh)
         let alreadyChosen = this.answeredMap[qIdx];
         if (alreadyChosen === undefined) {
           try {
@@ -1332,7 +1299,7 @@
             ${alreadyChosen !== undefined ? 'disabled' : ''}
             onclick="StudentApp.submit(${qIdx}, ${idx})">
             <span class="opt-shape">${SHAPES[idx]}</span>
-            <span class="opt-val">${escapeHtml(opt)}</span>
+            <span class="opt-val" dir="auto">${escapeHtml(opt)}</span>
           </button>
         `).join("");
 
@@ -1354,8 +1321,8 @@
         tEl.textContent = `${remSec}s`;
         bar.style.width = `${pct}%`;
         bar.classList.remove("warn", "danger");
-        if (remSec <= 5) bar.classList.add("danger");
-        else if (remSec <= 10) bar.classList.add("warn");
+        if (remSec <= 7) bar.classList.add("danger");
+        else if (remSec <= 15) bar.classList.add("warn");
 
         if (remMs <= 0 && this.answeredMap[st.current_q] === undefined) {
           document.querySelectorAll("#stOptionsArea .opt-btn").forEach(b => b.disabled = true);
@@ -1398,6 +1365,7 @@
 
       async renderReveal(qIdx) {
         const q = QUESTIONS[qIdx];
+        if (!q) return;
         showView("viewStudentReveal");
         const ps = await DB.rpc("quiz_get_player_status", { p_player_id: this.player.id, p_q_index: qIdx });
         if (!ps.exists) { this.clearPlayer(); this.stopPolling(); showView("viewStudentJoin"); return; }
@@ -1467,10 +1435,7 @@
       async confirm() {
         const p = document.getElementById("hostPinInput").value.trim();
         if (!p) return;
-        if (!IS_LIVE_DB) {
-          this.enterDemo();
-          return;
-        }
+        if (!IS_LIVE_DB) { this.enterDemo(); return; }
         try {
           await DB.rpc("quiz_host_action", { p_pin: p, p_action: "VERIFY", p_q_index: 0 });
           this.pin = p;
@@ -1478,8 +1443,6 @@
           HostApp.enter(false);
         } catch (e) {
           const msg = String(e.message || "");
-          // Backwards-compatible if old SQL without VERIFY branch is still active:
-          // old SQL checks PIN first, then throws "أمر غير معروف" only when PIN is correct!
           if (msg.includes("أمر غير معروف")) {
             this.pin = p;
             this.closeModal();
@@ -1500,6 +1463,8 @@
       active: false,
       pollId: null,
       clockId: null,
+      autoRevealTid: null,
+      actionBusy: false,
       state: null,
       clockOffsetMs: 0,
       lastTickSec: -1,
@@ -1520,7 +1485,7 @@
 
         if (isDemo) {
           DemoStore.seedDemoPlayers();
-          this.state = { status: "LOBBY", current_q: 0, q_started_at: null, q_duration: 20, player_count: DemoStore.players.length, answered_count: 0 };
+          this.state = { status: "LOBBY", current_q: 0, q_started_at: null, q_duration: 30, player_count: DemoStore.players.length, answered_count: 0 };
           this.renderAll();
         } else {
           this.syncLive();
@@ -1531,7 +1496,7 @@
 
       exitHost() {
         this.active = false;
-        clearInterval(this.pollId); clearInterval(this.clockId);
+        clearInterval(this.pollId); clearInterval(this.clockId); clearTimeout(this.autoRevealTid);
         document.getElementById("btnHostEntry").style.display = "inline-flex";
         document.getElementById("demoBanner").style.display = "none";
         showView("viewStudentJoin");
@@ -1543,7 +1508,7 @@
       },
 
       async syncLive() {
-        if (!this.active || DemoStore.active) return;
+        if (!this.active || DemoStore.active || this.actionBusy) return;
         try {
           const st = await DB.rpc("quiz_poll_state");
           const prevKey = this.state ? `${this.state.status}:${this.state.current_q}` : "";
@@ -1560,6 +1525,16 @@
           } else if (st.status === "QUESTION") {
             if (prevKey !== nextKey) this.renderAll();
             document.getElementById("hAnsCounter").textContent = `أجابوا: ${st.answered_count} / ${st.player_count}`;
+
+            // Smart Kahoot Auto-Reveal: if everyone in the hall answered (after >=3s), reveal automatically!
+            const elapsedMs = st.q_started_at ? (Date.now() + this.clockOffsetMs - new Date(st.q_started_at).getTime()) : 0;
+            if (st.player_count > 0 && st.answered_count >= st.player_count && elapsedMs > 3000 && !this.autoRevealTid) {
+              toast("⚡ الجميع أجاب! جاري كشف الإجابة...");
+              this.autoRevealTid = setTimeout(() => {
+                this.autoRevealTid = null;
+                if (this.state && this.state.status === "QUESTION") this.revealCurrent();
+              }, 1300);
+            }
           } else if (st.status === "REVEAL" || st.status === "FINISHED") {
             if (prevKey !== nextKey) await this.renderAll();
           }
@@ -1593,19 +1568,20 @@
         else if (st.status === "QUESTION" || st.status === "REVEAL") {
           const qIdx = st.current_q;
           const q = QUESTIONS[qIdx];
+          if (!q) return;
           document.getElementById("hostStatusPill").textContent =
             st.status === "QUESTION" ? `جاري اللعب — سؤال ${qIdx + 1}` : `كشف الإجابة — سؤال ${qIdx + 1}`;
 
           document.getElementById("hQNum").textContent = `سؤال ${qIdx + 1} من ${QUESTIONS.length}`;
           document.getElementById("hQTag").textContent = q.tag;
           document.getElementById("hQText").textContent = q.q;
-          document.getElementById("hQMath").textContent = q.math;
+          document.getElementById("hQMath").innerHTML = q.mathHtml;
 
           const grid = document.getElementById("hOptionsGrid");
           grid.innerHTML = q.options.map((opt, i) => {
             let cls = `opt-btn opt-${i}`;
             if (st.status === "REVEAL") cls += (i === q.correct ? " correct-reveal" : " dimmed");
-            return `<div class="${cls}"><span class="opt-shape">${SHAPES[i]}</span><span class="opt-val">${escapeHtml(opt)}</span></div>`;
+            return `<div class="${cls}"><span class="opt-shape">${SHAPES[i]}</span><span class="opt-val" dir="auto">${escapeHtml(opt)}</span></div>`;
           }).join("");
 
           document.getElementById("hDuringActions").style.display = st.status === "QUESTION" ? "flex" : "none";
@@ -1621,7 +1597,7 @@
             document.getElementById("hAnsCounter").textContent = `أجابوا: ${stats.answered} / ${stats.total_players}`;
             const maxC = Math.max(1, ...stats.counts);
             document.getElementById("hDistBars").innerHTML = stats.counts.map((c, i) => {
-              const h = Math.max(10, Math.round((c / maxC) * 90));
+              const h = Math.max(10, Math.round((c / maxC) * 84));
               const check = i === q.correct ? " ✅" : "";
               return `
                 <div class="d-col">
@@ -1637,7 +1613,7 @@
             document.getElementById("hTop3List").innerHTML = top3.length
               ? top3.map((p, idx) => `
                   <div class="lb-row r${idx + 1}">
-                    <span>${medals[idx] || '#' + (idx + 1)} ${escapeHtml(p.name)} <span class="mono" style="font-size:0.78rem; color:var(--muted);">#${p.win_code}</span></span>
+                    <span>${medals[idx] || '#' + (idx + 1)} ${escapeHtml(p.name)} <span class="mono" style="font-size:0.76rem; color:var(--muted);">#${p.win_code}</span></span>
                     <span class="mono" style="color:var(--gold-light);">${p.score.toLocaleString()}</span>
                   </div>
                 `).join("")
@@ -1666,9 +1642,9 @@
               <div class="pod-col p${i + 1}">
                 <div class="pod-medal">${medals[i]}</div>
                 <div class="pod-name">${escapeHtml(p.name)}</div>
-                <div class="mono" style="font-size:0.85rem; color:var(--muted); margin-bottom:0.35rem;">كود #${p.win_code}</div>
+                <div class="mono" style="font-size:0.84rem; color:var(--muted); margin-bottom:0.3rem;">كود #${p.win_code}</div>
                 <div class="pod-pts">${p.score.toLocaleString()} نقطة</div>
-                <div style="font-size:0.82rem; color:#6ee7b7; margin-top:3px;">${p.correct_count} / ${QUESTIONS.length} صح</div>
+                <div style="font-size:0.8rem; color:#6ee7b7; margin-top:3px;">${p.correct_count} / ${QUESTIONS.length} صح</div>
               </div>
             `;
           }).join("");
@@ -1689,7 +1665,7 @@
 
       tickHostClock() {
         const st = this.state;
-        if (!this.active || !st || st.status !== "QUESTION" || !st.q_started_at) return;
+        if (!this.active || !st || st.status !== "QUESTION" || !st.q_started_at || this.actionBusy) return;
         const nowServer = Date.now() + (DemoStore.active ? 0 : this.clockOffsetMs);
         const started = new Date(st.q_started_at).getTime();
         const remMs = Math.max(0, (st.q_duration * 1000) - (nowServer - started));
@@ -1700,8 +1676,8 @@
         const bar = document.getElementById("hTimerBar");
         clk.textContent = remSec;
         bar.style.width = `${pct}%`;
-        clk.className = "big-clock" + (remSec <= 5 ? " danger" : remSec <= 10 ? " warn" : "");
-        bar.className = "timer-bar-fill" + (remSec <= 5 ? " danger" : remSec <= 10 ? " warn" : "");
+        clk.className = "big-clock" + (remSec <= 7 ? " danger" : remSec <= 15 ? " warn" : "");
+        bar.className = "timer-bar-fill" + (remSec <= 7 ? " danger" : remSec <= 15 ? " warn" : "");
 
         if (remSec <= 5 && remSec > 0 && remSec !== this.lastTickSec) {
           this.lastTickSec = remSec;
@@ -1713,8 +1689,12 @@
       },
 
       async startQuestion(qIdx) {
+        if (this.actionBusy) return;
+        clearTimeout(this.autoRevealTid); this.autoRevealTid = null;
         this.lastTickSec = -1;
         const q = QUESTIONS[qIdx];
+        if (!q) return;
+
         if (DemoStore.active) {
           this.state = {
             status: "QUESTION", current_q: qIdx,
@@ -1723,34 +1703,48 @@
           };
           this.renderAll();
           setTimeout(() => {
-            if (this.state.status === "QUESTION" && this.state.current_q === qIdx) {
+            if (this.state && this.state.status === "QUESTION" && this.state.current_q === qIdx) {
               DemoStore.simulateAnswersForQuestion(qIdx);
               this.state.answered_count = DemoStore.players.length;
               document.getElementById("hAnsCounter").textContent = `أجابوا: ${DemoStore.players.length} / ${DemoStore.players.length}`;
             }
-          }, 1800);
-        } else {
-          try {
-            this.state = await DB.rpc("quiz_host_action", { p_pin: HostAuth.pin, p_action: "START_Q", p_q_index: qIdx });
-            this.clockOffsetMs = new Date(this.state.server_now).getTime() - Date.now();
-            await this.renderAll();
-          } catch (e) {
-            toast("⚠️ خطأ في الاتصال بـ Supabase — تأكد من تشغيل كود SQL أولاً");
-            console.error(e);
-          }
+          }, 2000);
+          return;
+        }
+
+        this.actionBusy = true;
+        try {
+          this.state = await DB.rpc("quiz_host_action", { p_pin: HostAuth.pin, p_action: "START_Q", p_q_index: qIdx });
+          this.clockOffsetMs = new Date(this.state.server_now).getTime() - Date.now();
+          await this.renderAll();
+        } catch (e) {
+          toast("⚠️ خطأ في الاتصال بـ Supabase — تأكد من تحديث كود SQL");
+          console.error(e);
+        } finally {
+          this.actionBusy = false;
         }
       },
 
       async revealCurrent() {
-        if (!this.state || this.state.status !== "QUESTION") return;
+        if (this.actionBusy || !this.state || this.state.status !== "QUESTION") return;
+        clearTimeout(this.autoRevealTid); this.autoRevealTid = null;
         AudioFX.reveal();
+
         if (DemoStore.active) {
           DemoStore.simulateAnswersForQuestion(this.state.current_q);
           this.state.status = "REVEAL";
           await this.renderAll();
-        } else {
+          return;
+        }
+
+        this.actionBusy = true;
+        try {
           this.state = await DB.rpc("quiz_host_action", { p_pin: HostAuth.pin, p_action: "REVEAL", p_q_index: this.state.current_q });
           await this.renderAll();
+        } catch (e) {
+          toast("⚠️ تعذّر كشف الإجابة — أعد المحاولة");
+        } finally {
+          this.actionBusy = false;
         }
       },
 
@@ -1761,36 +1755,58 @@
       },
 
       async finishNow() {
+        if (this.actionBusy) return;
+        clearTimeout(this.autoRevealTid); this.autoRevealTid = null;
         if (DemoStore.active) {
           this.state.status = "FINISHED";
           await this.renderAll();
-        } else {
+          return;
+        }
+        this.actionBusy = true;
+        try {
           this.state = await DB.rpc("quiz_host_action", { p_pin: HostAuth.pin, p_action: "FINISH", p_q_index: this.state?.current_q || 0 });
           await this.renderAll();
+        } finally {
+          this.actionBusy = false;
         }
       },
 
       async backToLobby() {
+        if (this.actionBusy) return;
+        clearTimeout(this.autoRevealTid); this.autoRevealTid = null;
         if (DemoStore.active) {
           this.state.status = "LOBBY";
           await this.renderAll();
-        } else {
+          return;
+        }
+        this.actionBusy = true;
+        try {
           this.state = await DB.rpc("quiz_host_action", { p_pin: HostAuth.pin, p_action: "LOBBY", p_q_index: 0 });
           await this.renderAll();
+        } finally {
+          this.actionBusy = false;
         }
       },
 
       async resetAll() {
+        if (this.actionBusy) return;
         if (!confirm("هل أنت متأكد من مسح جميع أسماء المتسابقين والنقاط وبدء مسابقة جديدة؟")) return;
+        clearTimeout(this.autoRevealTid); this.autoRevealTid = null;
         if (DemoStore.active) {
           DemoStore.seedDemoPlayers();
-          this.state = { status: "LOBBY", current_q: 0, q_started_at: null, q_duration: 20, player_count: DemoStore.players.length, answered_count: 0 };
+          this.state = { status: "LOBBY", current_q: 0, q_started_at: null, q_duration: 30, player_count: DemoStore.players.length, answered_count: 0 };
           await this.renderAll();
-        } else {
+          toast("✓ تم تصفير المسابقة بنجاح");
+          return;
+        }
+        this.actionBusy = true;
+        try {
           this.state = await DB.rpc("quiz_host_action", { p_pin: HostAuth.pin, p_action: "RESET_ALL", p_q_index: 0 });
           await this.renderAll();
+          toast("✓ تم تصفير المسابقة بنجاح");
+        } finally {
+          this.actionBusy = false;
         }
-        toast("✓ تم تصفير المسابقة بنجاح");
       },
 
       async exportCSV() {
