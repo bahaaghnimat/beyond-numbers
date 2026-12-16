@@ -458,7 +458,6 @@
     <div class="toolbar">
       <a class="tool-btn" href="../index.html">🏠 الرئيسية</a>
       <button class="tool-btn" id="btnSound" onclick="AudioFX.toggle()">🔊 الصوت</button>
-      <button class="tool-btn gold" id="btnHostEntry" onclick="HostAuth.openModal()">🎬 شاشة العرض (للمقدمات)</button>
       <button class="tool-btn" id="btnFS" onclick="toggleFS()" title="ملء الشاشة">⛶</button>
     </div>
   </header>
@@ -709,12 +708,17 @@
     </div>
   </section>
 
+  <footer style="width:100%; max-width:1220px; margin-top:auto; padding-top:1.25rem; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.5rem; color:var(--muted); font-size:0.82rem;">
+    <span>ندوة إضاءات في علم الرياضيات • قسم الرياضيات – جامعة اليرموك</span>
+    <button id="btnHostEntry" onclick="HostAuth.openModal()" style="background:transparent; border:1px solid transparent; color:var(--muted); opacity:0.55; font-size:0.8rem; font-weight:700; padding:0.25rem 0.6rem; border-radius:8px; cursor:pointer; transition:0.2s;" onmouseover="this.style.opacity=1;this.style.borderColor='var(--border)'" onmouseout="this.style.opacity=0.55;this.style.borderColor='transparent'">⚙️ لوحة المقدمات</button>
+  </footer>
+
   <!-- ================= HOST PIN MODAL ================= -->
   <div class="modal-bg" id="pinModal" onclick="if(event.target===this) HostAuth.closeModal()">
     <div class="modal">
       <div style="font-size:2.4rem; margin-bottom:0.35rem;">🔐</div>
       <h3 style="font-size:1.35rem; font-weight:900; margin-bottom:0.35rem;">الدخول لشاشة المقدمات (البروجيكتور)</h3>
-      <p style="color:var(--muted); font-size:0.9rem; margin-bottom:1rem;">أدخل الرمز السري للتحكم بالمسابقة (الافتراضي: <span class="mono" style="color:var(--gold-light);">2026</span>)</p>
+      <p style="color:var(--muted); font-size:0.9rem; margin-bottom:1rem;">أدخل الرمز السري الخاص بالمقدمات للتحكم بالمسابقة</p>
       <input type="password" id="hostPinInput" class="name-input mono" placeholder="••••" onkeydown="if(event.key==='Enter') HostAuth.confirm()" />
       <div style="display:flex; gap:0.6rem; justify-content:center; flex-wrap:wrap;">
         <button class="btn btn-gold" onclick="HostAuth.confirm()">دخول شاشة العرض</button>
@@ -736,7 +740,6 @@
     ========================================================================= */
     const SUPABASE_URL      = "https://eeshxxfmcimmmligezzo.supabase.co";
     const SUPABASE_ANON_KEY = "sb_publishable_4MWGf1Cdca8aA9EfYuE91w_A9Ed_5Ds";
-    const DEMO_HOST_PIN     = "2026";
 
     const IS_LIVE_DB = Boolean(SUPABASE_URL.trim() && SUPABASE_ANON_KEY.trim());
 
@@ -1465,26 +1468,29 @@
         const p = document.getElementById("hostPinInput").value.trim();
         if (!p) return;
         if (!IS_LIVE_DB) {
-          if (p === DEMO_HOST_PIN) { this.enterDemo(); return; }
-          toast("⚠️ الرمز السري غير صحيح (الافتراضي: 2026)");
+          this.enterDemo();
           return;
         }
         try {
-          // Verify PIN via a safe non-destructive call? We verify by reading state, or testing PIN on first action;
-          // Let's validate PIN cleanly via LOBBY only if currently in LOBBY, else check against DEMO_HOST_PIN & keep for RPC!
-          if (p !== DEMO_HOST_PIN) {
-            toast("⚠️ الرمز السري غير صحيح");
-            return;
-          }
+          await DB.rpc("quiz_host_action", { p_pin: p, p_action: "VERIFY", p_q_index: 0 });
           this.pin = p;
           this.closeModal();
           HostApp.enter(false);
         } catch (e) {
-          toast("⚠️ تعذّر التحقق من الرمز");
+          const msg = String(e.message || "");
+          // Backwards-compatible if old SQL without VERIFY branch is still active:
+          // old SQL checks PIN first, then throws "أمر غير معروف" only when PIN is correct!
+          if (msg.includes("أمر غير معروف")) {
+            this.pin = p;
+            this.closeModal();
+            HostApp.enter(false);
+            return;
+          }
+          toast("❌ الرمز السري غير صحيح");
         }
       },
       enterDemo() {
-        this.pin = DEMO_HOST_PIN;
+        this.pin = "";
         this.closeModal();
         HostApp.enter(true);
       }
