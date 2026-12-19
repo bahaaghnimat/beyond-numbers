@@ -1,0 +1,1249 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Solving Systems of Non-Linear Equations | ندوة إضاءات في علم الرياضيات</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Crect width=%27100%27 height=%27100%27 rx=%2722%27 fill=%27%23070914%27/%3E%3Ctext x=%2750%27 y=%2772%27 font-size=%2766%27 font-style=%27italic%27 text-anchor=%27middle%27 fill=%27%23e9d6a6%27%3EJ%3C/text%3E%3C/svg%3E">
+  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@500;700;800&family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #070914;
+      --slide-bg: radial-gradient(ellipse at 18% 12%, #191d3e 0%, #0a0d1d 55%, #060812 100%);
+      --card: rgba(20, 25, 50, 0.8);
+      --border: rgba(165, 192, 255, 0.22);
+      --border-gold: rgba(233, 214, 166, 0.44);
+      --cream: #f4f2ec;
+      --muted: #a6aecf;
+      --gold: #e9d6a6;
+      --amber: #f59e0b;
+      --sky: #38bdf8;
+      --lav: #c4b0ff;
+      --rose: #fb7185;
+      --mint: #34d399;
+      --ui-bg: rgba(9, 12, 24, 0.94);
+      --ui-surface: #151b35;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      width: 100%; height: 100%; background: #05070e; color: var(--cream);
+      font-family: 'Tajawal', 'Space Grotesk', sans-serif;
+      overflow: hidden; user-select: none; -webkit-user-select: none;
+    }
+    button { font-family: inherit; }
+
+    /* ================= PRESENTER SHELL ================= */
+    .shell {
+      width: 100%; height: 100%; height: 100dvh;
+      display: flex; flex-direction: column;
+      padding-top: env(safe-area-inset-top, 0px);
+      padding-bottom: env(safe-area-inset-bottom, 0px);
+    }
+
+    .topbar {
+      height: 54px; flex: none; background: var(--ui-bg);
+      border-bottom: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 14px; gap: 10px; z-index: 40;
+    }
+    .brand { display: flex; align-items: center; gap: 9px; min-width: 0; }
+    .brand-ico {
+      width: 34px; height: 34px; border-radius: 10px;
+      background: linear-gradient(135deg, rgba(56,189,248,0.22), rgba(233,214,166,0.18));
+      border: 1px solid var(--border-gold); color: var(--gold);
+      display: grid; place-items: center;
+      font-family: 'Playfair Display', serif; font-style: italic; font-size: 1.2rem; font-weight: 700;
+      flex: none;
+    }
+    .brand-txt strong {
+      display: block; font-size: 0.95rem; color: var(--cream);
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+    .brand-txt small { display: block; font-size: 0.74rem; color: var(--muted); white-space: nowrap; }
+
+    .timer-box {
+      display: inline-flex; align-items: center; gap: 5px;
+      background: var(--ui-surface); border: 1px solid var(--border);
+      padding: 4px 8px; border-radius: 10px; direction: ltr;
+    }
+    .t-btn {
+      width: 28px; height: 28px; border-radius: 7px;
+      border: 1px solid rgba(255,255,255,0.12); background: #0c1022;
+      color: var(--cream); font-size: 0.78rem; cursor: pointer;
+      display: grid; place-items: center; transition: 0.18s;
+    }
+    .t-btn:hover { border-color: var(--gold); color: var(--gold); }
+    .t-disp {
+      font-family: 'JetBrains Mono', monospace; font-size: 0.98rem; font-weight: 800;
+      min-width: 58px; text-align: center; color: var(--gold);
+      padding: 2px 6px; border-radius: 6px; background: rgba(233,214,166,0.1);
+    }
+    .t-disp.warn { color: #fbbf24; background: rgba(245,158,11,0.2); }
+    .t-disp.danger { color: #fb7185; background: rgba(244,63,94,0.22); animation: pulse 1s infinite; }
+    @keyframes pulse { 50% { opacity: 0.45; } }
+
+    .tools { display: flex; align-items: center; gap: 6px; }
+    .tool-btn {
+      background: var(--ui-surface); color: var(--cream); border: 1px solid var(--border);
+      padding: 6px 11px; border-radius: 9px; font-size: 0.82rem; font-weight: 700;
+      cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; gap: 4px;
+      transition: 0.18s;
+    }
+    .tool-btn:hover { border-color: var(--gold); color: var(--gold); }
+
+    /* ================= STAGE VIEWPORT (1440 x 810 LTR SLIDES) ================= */
+    .stage-wrap {
+      flex: 1; min-height: 0; width: 100%;
+      display: flex; align-items: center; justify-content: center;
+      position: relative; overflow: hidden; background: #05070e;
+    }
+    .slide-scaler {
+      width: 1440px; height: 810px; position: relative;
+      transform-origin: center center;
+      box-shadow: 0 26px 85px rgba(0,0,0,0.8);
+      background: #070914; overflow: hidden; flex: none;
+      direction: ltr;
+    }
+    .slide {
+      position: absolute; inset: 0; width: 1440px; height: 810px;
+      background: var(--slide-bg); overflow: hidden;
+      opacity: 0; visibility: hidden; pointer-events: none;
+      transition: opacity 0.28s ease;
+      padding: 50px 72px 46px;
+      display: flex; flex-direction: column;
+      font-family: 'Space Grotesk', 'Segoe UI', sans-serif;
+      text-align: left;
+    }
+    .slide.active { opacity: 1; visibility: visible; pointer-events: auto; }
+
+    .glow-orb {
+      position: absolute; border-radius: 50%; filter: blur(85px);
+      pointer-events: none; z-index: 0; opacity: 0.24;
+    }
+    .wm-sym {
+      position: absolute; font-family: 'Playfair Display', serif; font-style: italic; font-weight: 700;
+      color: var(--gold); opacity: 0.04; pointer-events: none; z-index: 0; line-height: 1;
+    }
+    .slide-inner {
+      position: relative; z-index: 2;
+      flex: 1; display: flex; flex-direction: column;
+    }
+
+    /* ================= BOTTOM BAR ================= */
+    .bottombar {
+      height: 50px; flex: none; background: var(--ui-bg);
+      border-top: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 14px; gap: 10px; z-index: 40;
+    }
+    .nav-btn {
+      background: var(--ui-surface); color: var(--cream); border: 1px solid var(--border);
+      padding: 6px 14px; border-radius: 9px; font-size: 0.85rem; font-weight: 800;
+      cursor: pointer; transition: 0.18s;
+    }
+    .nav-btn:hover:not(:disabled) { border-color: var(--gold); color: var(--gold); }
+    .nav-btn:disabled { opacity: 0.35; cursor: not-allowed; }
+
+    .dots-row {
+      display: flex; align-items: center; gap: 5px; direction: ltr;
+      overflow-x: auto; padding: 2px 4px;
+    }
+    .dot-btn {
+      min-width: 26px; height: 26px; border-radius: 7px;
+      border: 1px solid rgba(165,192,255,0.22); background: #0e1326;
+      color: var(--muted); font-family: 'JetBrains Mono', monospace;
+      font-size: 0.74rem; font-weight: 700; cursor: pointer; transition: 0.18s;
+    }
+    .dot-btn:hover { border-color: var(--gold); color: var(--cream); }
+    .dot-btn.active { background: var(--gold); color: #090c1a; border-color: var(--gold); font-weight: 900; }
+
+    body.pure-mode .topbar, body.pure-mode .bottombar { display: none; }
+    .float-hud {
+      position: fixed; bottom: 14px; left: 16px; z-index: 60;
+      display: none; align-items: center; gap: 8px;
+      background: rgba(11, 15, 30, 0.82); border: 1px solid var(--border-gold);
+      border-radius: 10px; padding: 5px 10px; backdrop-filter: blur(8px);
+      font-family: 'JetBrains Mono', monospace; font-size: 0.82rem; color: var(--gold);
+      opacity: 0.45; transition: opacity 0.2s; direction: ltr;
+    }
+    .float-hud:hover { opacity: 1; }
+    body.pure-mode .float-hud { display: flex; }
+    .float-hud button {
+      background: transparent; border: 1px solid var(--border-gold);
+      color: var(--cream); border-radius: 6px; padding: 2px 7px; cursor: pointer;
+      font-family: 'Tajawal', sans-serif; font-size: 0.78rem;
+    }
+
+    .edge-nav {
+      position: absolute; top: 0; bottom: 0; width: 58px; z-index: 25;
+      display: flex; align-items: center; justify-content: center;
+      background: transparent; border: none; color: rgba(244,242,236,0.35);
+      font-size: 2.1rem; cursor: pointer; opacity: 0; transition: 0.2s;
+    }
+    .stage-wrap:hover .edge-nav { opacity: 1; }
+    .edge-nav:hover { color: var(--gold); }
+    .edge-nav.left { left: 0; }
+    .edge-nav.right { right: 0; }
+
+    @media (max-width: 720px) {
+      .brand-txt small { display: none; }
+      .brand-txt strong { font-size: 0.82rem; }
+      .tool-btn span.lbl { display: none; }
+      .edge-nav { display: none; }
+    }
+
+    /* ================= SLIDE TYPOGRAPHY & CARDS ================= */
+    .s-top {
+      display: flex; justify-content: space-between; align-items: flex-start;
+      margin-bottom: 24px; padding-bottom: 16px;
+      border-bottom: 1px solid rgba(233,214,166,0.22);
+    }
+    .kicker {
+      font-family: 'JetBrains Mono', monospace; font-size: 14px; font-weight: 800;
+      letter-spacing: 0.14em; text-transform: uppercase; color: var(--gold);
+      margin-bottom: 6px;
+    }
+    .s-title {
+      font-family: 'Playfair Display', Georgia, serif; font-size: 42px; font-weight: 700;
+      color: var(--cream); line-height: 1.15;
+    }
+    .s-sub {
+      font-size: 19px; color: var(--muted); margin-top: 6px;
+    }
+    .s-badge {
+      font-family: 'JetBrains Mono', monospace; font-size: 15px; font-weight: 800;
+      color: var(--muted); background: rgba(255,255,255,0.05);
+      border: 1px solid var(--border); padding: 5px 14px; border-radius: 999px;
+      flex: none;
+    }
+
+    .glass-card {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 22px; padding: 28px 32px;
+      box-shadow: 0 18px 50px rgba(0,0,0,0.42), inset 0 1px 0 rgba(255,255,255,0.06);
+    }
+    .gold-card {
+      background: linear-gradient(135deg, rgba(233,214,166,0.12), rgba(56,189,248,0.07));
+      border: 1px solid var(--border-gold); border-radius: 22px;
+      padding: 26px 30px; box-shadow: 0 16px 42px rgba(0,0,0,0.36);
+    }
+    .card-lbl {
+      font-family: 'JetBrains Mono', monospace; font-size: 14px; font-weight: 800;
+      letter-spacing: 0.1em; text-transform: uppercase; color: var(--sky);
+      margin-bottom: 12px;
+    }
+    .card-lbl.gold { color: var(--gold); }
+    .card-lbl.rose { color: var(--rose); }
+    .card-lbl.mint { color: var(--mint); }
+    .card-lbl.lav { color: var(--lav); }
+
+    .hero-h1 {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 82px; font-weight: 700; line-height: 1.08;
+      background: linear-gradient(105deg, #ffffff 12%, var(--gold) 52%, var(--sky) 92%);
+      -webkit-background-clip: text; background-clip: text; color: transparent;
+    }
+
+    /* ================= MATHEMATICAL NOTATION (PURE CSS) ================= */
+    .math {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-weight: 600; color: var(--cream);
+      display: inline-flex; align-items: center; gap: 4px; flex-wrap: wrap;
+    }
+    .math var { font-style: italic; }
+    .math sub, .math sup {
+      font-family: 'JetBrains Mono', monospace; font-size: 0.64em; font-weight: 700;
+      line-height: 0; position: relative; vertical-align: baseline;
+    }
+    .math sup { top: -0.52em; color: var(--sky); }
+    .math sub { bottom: -0.26em; color: var(--gold); }
+
+    .eq-box {
+      background: rgba(8, 12, 26, 0.78); border: 1px solid var(--border-gold);
+      border-radius: 16px; padding: 18px 26px;
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      font-family: 'Playfair Display', Georgia, serif; font-weight: 700; color: var(--gold);
+      box-shadow: 0 10px 28px rgba(0,0,0,0.36);
+    }
+    .eq-box var { font-style: italic; }
+    .eq-box sub, .eq-box sup {
+      font-family: 'JetBrains Mono', monospace; font-size: 0.62em;
+      line-height: 0; position: relative; vertical-align: baseline;
+    }
+    .eq-box sup { top: -0.52em; color: var(--sky); }
+    .eq-box sub { bottom: -0.26em; color: var(--lav); }
+
+    /* Inline Fractions */
+    .frac {
+      display: inline-flex; flex-direction: column; align-items: center;
+      vertical-align: middle; line-height: 1.08; margin: 0 3px; font-size: 0.86em;
+    }
+    .frac .num {
+      padding: 0 5px 2px; border-bottom: 1.8px solid currentColor;
+    }
+    .frac .den {
+      padding: 2px 5px 0;
+    }
+
+    /* Clean Matrices with crisp brackets/parens */
+    .mat-wrap {
+      display: inline-flex; align-items: stretch; vertical-align: middle; margin: 0 4px;
+    }
+    .mat-l, .mat-r {
+      width: 11px; border-top: 2.5px solid var(--gold); border-bottom: 2.5px solid var(--gold);
+    }
+    .mat-l { border-left: 2.5px solid var(--gold); border-radius: 10px 0 0 10px; }
+    .mat-r { border-right: 2.5px solid var(--gold); border-radius: 0 10px 10px 0; }
+    .mat-wrap.sq .mat-l { border-radius: 2px 0 0 2px; }
+    .mat-wrap.sq .mat-r { border-radius: 0 2px 2px 0; }
+    .mat-grid {
+      display: grid; gap: 10px 22px; padding: 6px 10px; text-align: center; align-items: center;
+    }
+    .mat-grid.c1 { grid-template-columns: 1fr; }
+    .mat-grid.c2 { grid-template-columns: auto auto; }
+
+    /* Integral Symbol */
+    .int-sym {
+      display: inline-flex; align-items: center; position: relative; margin: 0 4px;
+    }
+    .int-glyph { font-size: 1.65em; line-height: 0.9; font-weight: 400; color: var(--gold); }
+    .int-lim {
+      display: inline-flex; flex-direction: column; justify-content: space-between;
+      height: 1.9em; font-family: 'JetBrains Mono', monospace; font-size: 0.56em;
+      color: var(--sky); margin-left: 1px;
+    }
+
+    /* Convergence Table (Slide 10) */
+    .conv-tbl {
+      width: 100%; border-collapse: separate; border-spacing: 0;
+      background: var(--card); border: 1px solid var(--border-gold);
+      border-radius: 20px; overflow: hidden;
+      font-family: 'JetBrains Mono', monospace;
+    }
+    .conv-tbl th {
+      background: rgba(233,214,166,0.14); color: var(--gold);
+      font-size: 21px; font-weight: 800; padding: 18px 24px;
+      text-align: center; border-bottom: 1px solid var(--border-gold);
+    }
+    .conv-tbl td {
+      font-size: 24px; font-weight: 700; padding: 17px 24px;
+      text-align: center; border-bottom: 1px solid rgba(165,192,255,0.12);
+      color: var(--cream);
+    }
+    .conv-tbl tr:last-child td { border-bottom: none; }
+    .conv-tbl tr.conv-hi td {
+      background: rgba(52, 211, 153, 0.13); color: var(--mint);
+    }
+
+    .slide-foot {
+      margin-top: auto; padding-top: 10px;
+      font-family: 'JetBrains Mono', monospace; font-size: 13px; color: var(--muted);
+      display: flex; justify-content: space-between;
+    }
+  </style>
+</head>
+<body>
+  <div class="shell">
+
+    <!-- ================= TOP PRESENTER BAR ================= -->
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-ico">J</div>
+        <div class="brand-txt">
+          <strong>Solving Systems of Non-Linear Equations — فقرة آيات شبيب</strong>
+          <small>ندوة إضاءات في علم الرياضيات • 13:30 – 13:45 (15 دقيقة)</small>
+        </div>
+      </div>
+
+      <div class="timer-box" aria-label="مؤقت الفقرة 15 دقيقة">
+        <button class="t-btn" onclick="SessionTimer.start()" title="تشغيل المؤقت (T)">▶</button>
+        <button class="t-btn" onclick="SessionTimer.pause()" title="إيقاف مؤقت">⏸</button>
+        <button class="t-btn" onclick="SessionTimer.reset()" title="إعادة ضبط 15:00">↺</button>
+        <span class="t-disp" id="timerDisplay">15:00</span>
+      </div>
+
+      <div class="tools">
+        <a class="tool-btn" href="../index.html">🏠 <span class="lbl">الرئيسية</span></a>
+        <button class="tool-btn" onclick="Deck.togglePure()" title="وضع العرض الصافي (H)">👁️ <span class="lbl">عرض صافي</span></button>
+        <button class="tool-btn" onclick="Deck.toggleFS()" title="ملء الشاشة (F)">⛶ <span class="lbl">ملء الشاشة</span></button>
+      </div>
+    </header>
+
+    <!-- ================= 1440 x 810 SLIDES STAGE ================= -->
+    <main class="stage-wrap" id="stageWrap">
+      <button class="edge-nav left" onclick="Deck.prev()" aria-label="Previous Slide">‹</button>
+      <button class="edge-nav right" onclick="Deck.next()" aria-label="Next Slide">›</button>
+
+      <div class="slide-scaler" id="slideScaler">
+
+        <!-- ==================== SLIDE 1 / 14 ==================== -->
+        <section class="slide active" data-slide="0">
+          <div class="glow-orb" style="width:560px;height:560px;top:-130px;right:-90px;background:#6366f1;"></div>
+          <div class="glow-orb" style="width:460px;height:460px;bottom:-120px;left:-60px;background:#f59e0b;"></div>
+          <div class="wm-sym" style="font-size:520px;right:70px;bottom:-60px;">J⁻¹</div>
+
+          <div class="slide-inner" style="justify-content:center;align-items:flex-start;gap:26px;padding-left:20px;">
+            <div class="kicker" style="font-size:18px;letter-spacing:0.2em;padding:7px 18px;border:1px solid var(--border-gold);border-radius:999px;background:rgba(233,214,166,0.08);">
+              NUMERICAL ANALYSIS &amp; ALGEBRA
+            </div>
+            <h1 class="hero-h1" style="max-width:1120px;">
+              Solving Systems of<br>Non-Linear Equations
+            </h1>
+            <p style="font-size:30px;color:var(--muted);max-width:960px;line-height:1.45;font-weight:500;">
+              From Graphical Intuition to the <span style="color:var(--gold);font-weight:700;">Newton-Raphson Iterative Method</span>
+            </p>
+            <div style="width:240px;height:3px;background:linear-gradient(90deg,var(--gold),var(--sky),transparent);margin-top:8px;"></div>
+          </div>
+        </section>
+
+        <!-- ==================== SLIDE 2 / 14 ==================== -->
+        <section class="slide" data-slide="1">
+          <div class="glow-orb" style="width:460px;height:460px;top:-80px;right:-80px;background:#38bdf8;"></div>
+          <div class="slide-inner">
+            <div class="s-top">
+              <div>
+                <div class="kicker">PROBLEM MOTIVATION</div>
+                <h2 class="s-title">Linear vs. Non-Linear Systems</h2>
+              </div>
+              <span class="s-badge">02 / 14</span>
+            </div>
+
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:38px;flex:1;align-items:center;">
+              <div class="glass-card" style="height:440px;display:flex;flex-direction:column;justify-content:space-between;border-color:rgba(56,189,248,0.4);">
+                <div class="card-lbl" style="font-size:17px;">LINEAR SYSTEM</div>
+                <div style="display:flex;flex-direction:column;gap:20px;align-items:center;">
+                  <div class="eq-box" style="font-size:44px;width:100%;color:var(--sky);border-color:rgba(56,189,248,0.35);">
+                    <var>x</var> + <var>y</var> = 10
+                  </div>
+                  <div class="eq-box" style="font-size:44px;width:100%;color:var(--sky);border-color:rgba(56,189,248,0.35);">
+                    <var>x</var> − <var>y</var> = 4
+                  </div>
+                </div>
+                <div style="font-size:25px;font-weight:600;color:var(--mint);text-align:center;padding-top:12px;border-top:1px solid var(--border);">
+                  Exact algebraic solution: <span style="font-family:'JetBrains Mono',monospace;">(7, 3)</span>.
+                </div>
+              </div>
+
+              <div class="gold-card" style="height:440px;display:flex;flex-direction:column;justify-content:space-between;">
+                <div class="card-lbl gold" style="font-size:17px;">NON-LINEAR SYSTEM</div>
+                <div style="display:flex;flex-direction:column;gap:20px;align-items:center;">
+                  <div class="eq-box" style="font-size:44px;width:100%;">
+                    <var>x</var><sup>2</sup> + <var>y</var><sup>2</sup> − 4 = 0
+                  </div>
+                  <div class="eq-box" style="font-size:44px;width:100%;">
+                    <var>e</var><sup><var>x</var></sup> + <var>y</var> − 1 = 0
+                  </div>
+                </div>
+                <div style="font-size:25px;font-weight:600;color:var(--rose);text-align:center;padding-top:12px;border-top:1px solid var(--border-gold);">
+                  Requires numerical approximation methods.
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== SLIDE 3 / 14 ==================== -->
+        <section class="slide" data-slide="2">
+          <div class="glow-orb" style="width:460px;height:460px;bottom:-90px;left:-70px;background:#c4b0ff;"></div>
+          <div class="slide-inner">
+            <div class="s-top">
+              <div>
+                <div class="kicker">APPROACHES</div>
+                <h2 class="s-title">Methods for Non-Linear Systems</h2>
+              </div>
+              <span class="s-badge">03 / 14</span>
+            </div>
+
+            <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:26px;flex:1;align-content:center;">
+              <div class="glass-card" style="padding:32px 28px;display:flex;flex-direction:column;gap:12px;">
+                <div style="font-family:'JetBrains Mono',monospace;font-size:22px;font-weight:800;color:var(--sky);">01</div>
+                <div style="font-size:29px;font-weight:700;color:var(--cream);">1. Substitution</div>
+                <div style="font-size:21px;color:var(--muted);">Direct variable isolation.</div>
+              </div>
+
+              <div class="glass-card" style="padding:32px 28px;display:flex;flex-direction:column;gap:12px;">
+                <div style="font-family:'JetBrains Mono',monospace;font-size:22px;font-weight:800;color:var(--sky);">02</div>
+                <div style="font-size:29px;font-weight:700;color:var(--cream);">2. Elimination</div>
+                <div style="font-size:21px;color:var(--muted);">Algebraic term cancellation.</div>
+              </div>
+
+              <div class="glass-card" style="padding:32px 28px;display:flex;flex-direction:column;gap:12px;">
+                <div style="font-family:'JetBrains Mono',monospace;font-size:22px;font-weight:800;color:var(--mint);">03</div>
+                <div style="font-size:29px;font-weight:700;color:var(--cream);">3. Graphical Method</div>
+                <div style="font-size:21px;color:var(--muted);">Visual curve intersections.</div>
+              </div>
+
+              <div class="gold-card" style="padding:32px 28px;display:flex;flex-direction:column;gap:12px;">
+                <div style="font-family:'JetBrains Mono',monospace;font-size:22px;font-weight:800;color:var(--gold);">04</div>
+                <div style="font-size:29px;font-weight:700;color:var(--gold);">4. Newton-Raphson</div>
+                <div style="font-size:21px;color:var(--cream);">Fast Jacobian-based iteration.</div>
+              </div>
+
+              <div class="glass-card" style="padding:32px 28px;display:flex;flex-direction:column;gap:12px;">
+                <div style="font-family:'JetBrains Mono',monospace;font-size:22px;font-weight:800;color:var(--lav);">05</div>
+                <div style="font-size:29px;font-weight:700;color:var(--cream);">5. Broyden's Method</div>
+                <div style="font-size:21px;color:var(--muted);">Quasi-Newton secant approximation.</div>
+              </div>
+
+              <div class="glass-card" style="padding:32px 28px;display:flex;flex-direction:column;gap:12px;">
+                <div style="font-family:'JetBrains Mono',monospace;font-size:22px;font-weight:800;color:var(--rose);">06</div>
+                <div style="font-size:29px;font-weight:700;color:var(--cream);">6. Gröbner &amp; Homotopy</div>
+                <div style="font-size:21px;color:var(--muted);">Symbolic polynomial continuation.</div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== SLIDE 4 / 14 ==================== -->
+        <section class="slide" data-slide="3">
+          <div class="glow-orb" style="width:460px;height:460px;top:-60px;left:-60px;background:#38bdf8;"></div>
+          <div class="slide-inner">
+            <div class="s-top">
+              <div>
+                <div class="kicker">VISUAL INTERPRETATION</div>
+                <h2 class="s-title">Graphical Method</h2>
+              </div>
+              <span class="s-badge">04 / 14</span>
+            </div>
+
+            <div style="display:grid;grid-template-columns:0.86fr 1.14fr;gap:36px;flex:1;align-items:center;">
+              <div style="display:flex;flex-direction:column;gap:22px;">
+                <div class="glass-card" style="padding:26px 30px;border-color:rgba(56,189,248,0.45);">
+                  <div class="card-lbl">CURVE 1 (CIRCLE)</div>
+                  <div class="math" style="font-size:32px;color:var(--sky);">
+                    <var>f</var><sub>1</sub>(<var>x</var>, <var>y</var>) = <var>x</var><sup>2</sup> + <var>y</var><sup>2</sup> − 4 = 0
+                  </div>
+                </div>
+
+                <div class="glass-card" style="padding:26px 30px;border-color:rgba(251,113,133,0.45);">
+                  <div class="card-lbl rose">CURVE 2 (EXPONENTIAL)</div>
+                  <div class="math" style="font-size:32px;color:var(--rose);">
+                    <var>f</var><sub>2</sub>(<var>x</var>, <var>y</var>) = <var>e</var><sup><var>x</var></sup> + <var>y</var> − 1 = 0
+                  </div>
+                </div>
+
+                <div class="gold-card" style="padding:22px 28px;">
+                  <p style="font-size:24px;font-weight:600;color:var(--gold);line-height:1.45;">
+                    Solutions occur where both curves intersect.
+                  </p>
+                </div>
+              </div>
+
+              <div class="glass-card" style="padding:18px;display:flex;justify-content:center;align-items:center;border-color:var(--border-gold);">
+                <svg viewBox="0 0 640 480" width="640" height="480" xmlns="http://www.w3.org/2000/svg">
+  <rect x="64" y="48" width="548" height="380" fill="rgba(7,9,20,0.65)" stroke="rgba(165,192,255,0.28)" stroke-width="1.2"/>
+  <text x="338.0" y="28" fill="#e9d6a6" font-size="16" font-weight="700" text-anchor="middle" font-family="Playfair Display, Georgia, serif">Graph of the System: f₁(x, y) = x² + y² − 4 = 0 and f₂(x, y) = eˣ + y − 1 = 0</text>
+  <line x1="103.1" y1="48" x2="103.1" y2="428" stroke="rgba(165,192,255,0.14)" stroke-width="1"/><text x="103.1" y="450" fill="#a6aecf" font-size="14" text-anchor="middle" font-family="JetBrains Mono, monospace">-3</text><line x1="181.4" y1="48" x2="181.4" y2="428" stroke="rgba(165,192,255,0.14)" stroke-width="1"/><text x="181.4" y="450" fill="#a6aecf" font-size="14" text-anchor="middle" font-family="JetBrains Mono, monospace">-2</text><line x1="259.7" y1="48" x2="259.7" y2="428" stroke="rgba(165,192,255,0.14)" stroke-width="1"/><text x="259.7" y="450" fill="#a6aecf" font-size="14" text-anchor="middle" font-family="JetBrains Mono, monospace">-1</text><line x1="338.0" y1="48" x2="338.0" y2="428" stroke="rgba(244,242,236,0.45)" stroke-width="1.8"/><text x="338.0" y="450" fill="#a6aecf" font-size="14" text-anchor="middle" font-family="JetBrains Mono, monospace">0</text><line x1="416.3" y1="48" x2="416.3" y2="428" stroke="rgba(165,192,255,0.14)" stroke-width="1"/><text x="416.3" y="450" fill="#a6aecf" font-size="14" text-anchor="middle" font-family="JetBrains Mono, monospace">1</text><line x1="494.6" y1="48" x2="494.6" y2="428" stroke="rgba(165,192,255,0.14)" stroke-width="1"/><text x="494.6" y="450" fill="#a6aecf" font-size="14" text-anchor="middle" font-family="JetBrains Mono, monospace">2</text><line x1="572.9" y1="48" x2="572.9" y2="428" stroke="rgba(165,192,255,0.14)" stroke-width="1"/><text x="572.9" y="450" fill="#a6aecf" font-size="14" text-anchor="middle" font-family="JetBrains Mono, monospace">3</text><line x1="64" y1="428.0" x2="612" y2="428.0" stroke="rgba(165,192,255,0.14)" stroke-width="1"/><text x="52" y="433.0" fill="#a6aecf" font-size="14" text-anchor="end" font-family="JetBrains Mono, monospace">-3</text><line x1="64" y1="364.7" x2="612" y2="364.7" stroke="rgba(165,192,255,0.14)" stroke-width="1"/><text x="52" y="369.7" fill="#a6aecf" font-size="14" text-anchor="end" font-family="JetBrains Mono, monospace">-2</text><line x1="64" y1="301.3" x2="612" y2="301.3" stroke="rgba(165,192,255,0.14)" stroke-width="1"/><text x="52" y="306.3" fill="#a6aecf" font-size="14" text-anchor="end" font-family="JetBrains Mono, monospace">-1</text><line x1="64" y1="238.0" x2="612" y2="238.0" stroke="rgba(244,242,236,0.45)" stroke-width="1.8"/><text x="52" y="243.0" fill="#a6aecf" font-size="14" text-anchor="end" font-family="JetBrains Mono, monospace">0</text><line x1="64" y1="174.7" x2="612" y2="174.7" stroke="rgba(165,192,255,0.14)" stroke-width="1"/><text x="52" y="179.7" fill="#a6aecf" font-size="14" text-anchor="end" font-family="JetBrains Mono, monospace">1</text><line x1="64" y1="111.3" x2="612" y2="111.3" stroke="rgba(165,192,255,0.14)" stroke-width="1"/><text x="52" y="116.3" fill="#a6aecf" font-size="14" text-anchor="end" font-family="JetBrains Mono, monospace">2</text><line x1="64" y1="48.0" x2="612" y2="48.0" stroke="rgba(165,192,255,0.14)" stroke-width="1"/><text x="52" y="53.0" fill="#a6aecf" font-size="14" text-anchor="end" font-family="JetBrains Mono, monospace">3</text>
+  <text x="338.0" y="472" fill="#f4f2ec" font-size="15" font-weight="700" text-anchor="middle" font-family="JetBrains Mono, monospace">x</text>
+  <text x="20" y="238.0" fill="#f4f2ec" font-size="15" font-weight="700" text-anchor="middle" font-family="JetBrains Mono, monospace" transform="rotate(-90 20 238.0)">y</text>
+
+  <!-- Curve 1: Circle -->
+  <ellipse cx="338.0" cy="238.0" rx="156.6" ry="126.7" fill="none" stroke="#38bdf8" stroke-width="3.2"/>
+  <!-- Curve 2: Exponential -->
+  <path d="M 64.0,176.6 L 67.2,176.7 L 70.4,176.7 L 73.6,176.8 L 76.8,176.9 L 79.9,177.0 L 83.1,177.1 L 86.3,177.2 L 89.5,177.3 L 92.7,177.4 L 95.9,177.5 L 99.1,177.7 L 102.3,177.8 L 105.4,177.9 L 108.6,178.0 L 111.8,178.2 L 115.0,178.3 L 118.2,178.5 L 121.4,178.6 L 124.6,178.8 L 127.8,179.0 L 130.9,179.2 L 134.1,179.4 L 137.3,179.5 L 140.5,179.7 L 143.7,180.0 L 146.9,180.2 L 150.1,180.4 L 153.3,180.6 L 156.4,180.9 L 159.6,181.2 L 162.8,181.4 L 166.0,181.7 L 169.2,182.0 L 172.4,182.3 L 175.6,182.6 L 178.8,183.0 L 181.9,183.3 L 185.1,183.7 L 188.3,184.0 L 191.5,184.4 L 194.7,184.8 L 197.9,185.2 L 201.1,185.7 L 204.3,186.1 L 207.4,186.6 L 210.6,187.1 L 213.8,187.6 L 217.0,188.2 L 220.2,188.7 L 223.4,189.3 L 226.6,189.9 L 229.8,190.6 L 232.9,191.2 L 236.1,191.9 L 239.3,192.6 L 242.5,193.4 L 245.7,194.1 L 248.9,195.0 L 252.1,195.8 L 255.3,196.7 L 258.5,197.6 L 261.6,198.5 L 264.8,199.5 L 268.0,200.6 L 271.2,201.6 L 274.4,202.8 L 277.6,203.9 L 280.8,205.2 L 284.0,206.4 L 287.1,207.7 L 290.3,209.1 L 293.5,210.5 L 296.7,212.0 L 299.9,213.6 L 303.1,215.2 L 306.3,216.9 L 309.5,218.6 L 312.6,220.5 L 315.8,222.4 L 319.0,224.4 L 322.2,226.4 L 325.4,228.6 L 328.6,230.8 L 331.8,233.2 L 335.0,235.6 L 338.1,238.1 L 341.3,240.8 L 344.5,243.5 L 347.7,246.4 L 350.9,249.3 L 354.1,252.4 L 357.3,255.7 L 360.5,259.0 L 363.6,262.5 L 366.8,266.2 L 370.0,270.0 L 373.2,274.0 L 376.4,278.1 L 379.6,282.4 L 382.8,286.9 L 386.0,291.5 L 389.1,296.4 L 392.3,301.5 L 395.5,306.7 L 398.7,312.2 L 401.9,317.9 L 405.1,323.9 L 408.3,330.1 L 411.5,336.5 L 414.6,343.3 L 417.8,350.3 L 421.0,357.6 L 424.2,365.2 L 427.4,373.1 L 430.6,381.3 L 433.8,389.9 L 437.0,398.9 L 440.2,408.2 L 443.3,417.9 L 446.5,428.0" fill="none" stroke="#fb7185" stroke-width="3.2" stroke-linecap="round"/>
+
+  <!-- Curve 1 annotation -->
+  <text x="457.0" y="144.3" fill="#38bdf8" font-size="14" font-weight="700" font-family="JetBrains Mono, monospace">f₁(x,y)=x²+y²−4=0</text>
+
+  <!-- Intersection Point 1 -->
+  <circle cx="195.8" cy="185.0" r="7.5" fill="#f43f5e" stroke="#ffffff" stroke-width="2.2"/>
+  <rect x="127.8" y="133.0" width="142" height="38" rx="8" fill="rgba(12,16,36,0.9)" stroke="rgba(251,113,133,0.65)" stroke-width="1.2"/>
+  <text x="198.8" y="150.0" fill="#a6aecf" font-size="11.5" text-anchor="middle" font-family="JetBrains Mono, monospace">approx:</text>
+  <text x="198.8" y="165.0" fill="#fde68a" font-size="13.5" font-weight="800" text-anchor="middle" font-family="JetBrains Mono, monospace">(−1.82, 0.84)</text>
+
+  <!-- Intersection Point 2 -->
+  <circle cx="416.6" cy="347.5" r="7.5" fill="#f43f5e" stroke="#ffffff" stroke-width="2.2"/>
+  <rect x="428.6" y="331.5" width="124" height="30" rx="8" fill="rgba(12,16,36,0.9)" stroke="rgba(251,113,133,0.65)" stroke-width="1.2"/>
+  <text x="490.6" y="351.5" fill="#fde68a" font-size="13.5" font-weight="800" text-anchor="middle" font-family="JetBrains Mono, monospace">(1.00, −1.73)</text>
+
+  <!-- Legend box -->
+  <rect x="354" y="58" width="248" height="72" rx="10" fill="rgba(11,15,32,0.92)" stroke="rgba(165,192,255,0.32)" stroke-width="1.2"/>
+  <line x1="366" y1="74" x2="390" y2="74" stroke="#38bdf8" stroke-width="3"/>
+  <text x="398" y="78" fill="#f4f2ec" font-size="12" font-family="JetBrains Mono, monospace">f₁(x,y) = x²+y²−4 = 0 (Circle)</text>
+  <line x1="366" y1="95" x2="390" y2="95" stroke="#fb7185" stroke-width="3"/>
+  <text x="398" y="99" fill="#f4f2ec" font-size="12" font-family="JetBrains Mono, monospace">f₂(x,y) = eˣ+y−1 = 0</text>
+  <circle cx="378" cy="115" r="5" fill="#f43f5e" stroke="#fff" stroke-width="1.4"/>
+  <text x="398" y="119" fill="#fde68a" font-size="12" font-family="JetBrains Mono, monospace">Intersection Points</text>
+</svg>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== SLIDE 5 / 14 ==================== -->
+        <section class="slide" data-slide="4">
+          <div class="glow-orb" style="width:500px;height:500px;bottom:-90px;right:-60px;background:#f59e0b;"></div>
+          <div class="slide-inner">
+            <div class="s-top">
+              <div>
+                <div class="kicker">NUMERICAL ALGORITHM</div>
+                <h2 class="s-title">Newton-Raphson Formulation</h2>
+              </div>
+              <span class="s-badge">05 / 14</span>
+            </div>
+
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:38px;flex:1;align-items:center;">
+              <div class="glass-card" style="height:410px;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:32px;">
+                <div class="card-lbl" style="font-size:20px;">1. Jacobian Matrix</div>
+                <div class="eq-box" style="font-size:34px;padding:28px 36px;">
+                  <var>J</var>(<var>x</var>, <var>y</var>) =
+                  <span class="mat-wrap">
+                    <span class="mat-l"></span>
+                    <span class="mat-grid c2">
+                      <span class="frac"><span class="num">∂<var>f</var><sub>1</sub></span><span class="den">∂<var>x</var></span></span>
+                      <span class="frac"><span class="num">∂<var>f</var><sub>1</sub></span><span class="den">∂<var>y</var></span></span>
+                      <span class="frac"><span class="num">∂<var>f</var><sub>2</sub></span><span class="den">∂<var>x</var></span></span>
+                      <span class="frac"><span class="num">∂<var>f</var><sub>2</sub></span><span class="den">∂<var>y</var></span></span>
+                    </span>
+                    <span class="mat-r"></span>
+                  </span>
+                </div>
+              </div>
+
+              <div class="gold-card" style="height:410px;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:32px;">
+                <div class="card-lbl gold" style="font-size:20px;">2. Iterative Formula</div>
+                <div class="eq-box" style="font-size:38px;padding:34px 36px;">
+                  <var>X</var><sub>n+1</sub> = <var>X</var><sub>n</sub> − <var>J</var><sup>−1</sup>(<var>X</var><sub>n</sub>) · <var>F</var>(<var>X</var><sub>n</sub>)
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== SLIDE 6 / 14 ==================== -->
+        <section class="slide" data-slide="5">
+          <div class="glow-orb" style="width:460px;height:460px;top:-90px;right:-60px;background:#6366f1;"></div>
+          <div class="slide-inner">
+            <div class="s-top" style="margin-bottom:16px;padding-bottom:12px;">
+              <div>
+                <h2 class="s-title" style="font-size:33px;">Derivation of the Jacobian Matrix in the Newton-Raphson Method</h2>
+                <div class="s-sub" style="font-size:17px;">How the Jacobian matrix naturally arises from first-order Taylor series expansion</div>
+              </div>
+              <span class="s-badge">06 / 14</span>
+            </div>
+
+            <div style="display:flex;flex-direction:column;gap:12px;flex:1;justify-content:center;">
+              <!-- Step 1 -->
+              <div class="glass-card" style="padding:14px 24px;">
+                <div class="card-lbl" style="margin-bottom:6px;">Step 1 &nbsp;|&nbsp; 1. Taylor Series Expansion (First-Order Approximation)</div>
+                <div style="display:flex;flex-direction:column;gap:6px;font-size:18px;">
+                  <div>• For 1 variable: <span class="math" style="color:var(--gold);font-size:20px;margin-left:6px;"><var>f</var>(<var>x</var><sub>n</sub> + Δ<var>x</var>) ≈ <var>f</var>(<var>x</var><sub>n</sub>) + <var>f</var>′(<var>x</var><sub>n</sub>)Δ<var>x</var></span></div>
+                  <div>• For 2 variables (<var>x</var>, <var>y</var>): <span class="math" style="color:var(--gold);font-size:20px;margin-left:6px;"><var>f</var>(<var>x</var><sub>n</sub> + Δ<var>x</var>, <var>y</var><sub>n</sub> + Δ<var>y</var>) ≈ <var>f</var>(<var>x</var><sub>n</sub>, <var>y</var><sub>n</sub>) + <span class="frac"><span class="num">∂<var>f</var></span><span class="den">∂<var>x</var></span></span>Δ<var>x</var> + <span class="frac"><span class="num">∂<var>f</var></span><span class="den">∂<var>y</var></span></span>Δ<var>y</var></span></div>
+                </div>
+              </div>
+
+              <!-- Step 2 -->
+              <div class="glass-card" style="padding:14px 24px;">
+                <div class="card-lbl lav" style="margin-bottom:6px;">Step 2 &nbsp;|&nbsp; 2. System of 2 Equations set to Zero (f₁(x, y) = 0, f₂(x, y) = 0)</div>
+                <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;font-size:17px;">
+                  <div>
+                    <div style="color:var(--muted);margin-bottom:4px;">• Expanding each equation at (<var>x</var><sub>n</sub>, <var>y</var><sub>n</sub>) and setting to zero:</div>
+                    <div class="math" style="font-size:18px;color:var(--cream);display:flex;margin-bottom:4px;"><var>f</var><sub>1</sub>(<var>x</var><sub>n</sub>, <var>y</var><sub>n</sub>) + <span class="frac"><span class="num">∂<var>f</var><sub>1</sub></span><span class="den">∂<var>x</var></span></span>Δ<var>x</var> + <span class="frac"><span class="num">∂<var>f</var><sub>1</sub></span><span class="den">∂<var>y</var></span></span>Δ<var>y</var> ≈ 0</div>
+                    <div class="math" style="font-size:18px;color:var(--cream);display:flex;"><var>f</var><sub>2</sub>(<var>x</var><sub>n</sub>, <var>y</var><sub>n</sub>) + <span class="frac"><span class="num">∂<var>f</var><sub>2</sub></span><span class="den">∂<var>x</var></span></span>Δ<var>x</var> + <span class="frac"><span class="num">∂<var>f</var><sub>2</sub></span><span class="den">∂<var>y</var></span></span>Δ<var>y</var> ≈ 0</div>
+                  </div>
+                  <div>
+                    <div style="color:var(--muted);margin-bottom:4px;">• Rearranging (moving constant terms to the right-hand side):</div>
+                    <div class="math" style="font-size:18px;color:var(--sky);display:flex;margin-bottom:4px;"><span class="frac"><span class="num">∂<var>f</var><sub>1</sub></span><span class="den">∂<var>x</var></span></span>Δ<var>x</var> + <span class="frac"><span class="num">∂<var>f</var><sub>1</sub></span><span class="den">∂<var>y</var></span></span>Δ<var>y</var> ≈ −<var>f</var><sub>1</sub>(<var>x</var><sub>n</sub>, <var>y</var><sub>n</sub>)</div>
+                    <div class="math" style="font-size:18px;color:var(--sky);display:flex;"><span class="frac"><span class="num">∂<var>f</var><sub>2</sub></span><span class="den">∂<var>x</var></span></span>Δ<var>x</var> + <span class="frac"><span class="num">∂<var>f</var><sub>2</sub></span><span class="den">∂<var>y</var></span></span>Δ<var>y</var> ≈ −<var>f</var><sub>2</sub>(<var>x</var><sub>n</sub>, <var>y</var><sub>n</sub>)</div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Step 3 -->
+              <div class="glass-card" style="padding:14px 24px;">
+                <div class="card-lbl gold" style="margin-bottom:6px;">Step 3 &nbsp;|&nbsp; 3. Matrix Formulation (The Jacobian Emerges)</div>
+                <div style="display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap;">
+                  <div class="math" style="font-size:19px;color:var(--gold);">
+                    <span class="mat-wrap"><span class="mat-l"></span><span class="mat-grid c2" style="gap:6px 14px;">
+                      <span class="frac"><span class="num">∂<var>f</var><sub>1</sub></span><span class="den">∂<var>x</var></span></span>
+                      <span class="frac"><span class="num">∂<var>f</var><sub>1</sub></span><span class="den">∂<var>y</var></span></span>
+                      <span class="frac"><span class="num">∂<var>f</var><sub>2</sub></span><span class="den">∂<var>x</var></span></span>
+                      <span class="frac"><span class="num">∂<var>f</var><sub>2</sub></span><span class="den">∂<var>y</var></span></span>
+                    </span><span class="mat-r"></span></span>
+                    <span class="mat-wrap"><span class="mat-l"></span><span class="mat-grid c1" style="gap:6px;"><span>Δ<var>x</var></span><span>Δ<var>y</var></span></span><span class="mat-r"></span></span>
+                    = −
+                    <span class="mat-wrap"><span class="mat-l"></span><span class="mat-grid c1" style="gap:6px;"><span><var>f</var><sub>1</sub>(<var>x</var><sub>n</sub>, <var>y</var><sub>n</sub>)</span><span><var>f</var><sub>2</sub>(<var>x</var><sub>n</sub>, <var>y</var><sub>n</sub>)</span></span><span class="mat-r"></span></span>
+                  </div>
+                  <div style="flex:1;min-width:440px;font-size:17px;line-height:1.5;color:var(--cream);">
+                    • Grouping coefficients into matrix-vector form: <span class="math" style="color:var(--sky);"><var>J</var>(<var>x</var><sub>n</sub>)Δ<var>x</var> = −<var>F</var>(<var>x</var><sub>n</sub>)</span><br>
+                    • <span style="color:var(--gold);font-weight:700;">Jacobian Matrix</span> (rows = equations, columns = partial derivatives).
+                  </div>
+                </div>
+              </div>
+
+              <!-- Step 4 -->
+              <div class="gold-card" style="padding:14px 24px;display:flex;align-items:center;justify-content:space-between;gap:24px;">
+                <div>
+                  <div class="card-lbl mint" style="margin-bottom:4px;">Step 4 &nbsp;|&nbsp; 4. General Case (m Equations, n Variables) &amp; Iteration Rule</div>
+                  <div style="font-size:18px;color:var(--cream);">
+                    • <span class="math" style="font-size:20px;color:var(--sky);"><var>J</var> ∈ ℝ<sup>m×n</sup></span> where
+                    <span class="math" style="font-size:20px;color:var(--gold);"><var>J</var><sub>ij</sub> = <span class="frac"><span class="num">∂<var>f</var><sub>i</sub></span><span class="den">∂<var>x</var><sub>j</sub></span></span></span>
+                  </div>
+                </div>
+                <div class="eq-box" style="font-size:24px;padding:12px 24px;">
+                  <var>x</var><sub>n+1</sub> = <var>x</var><sub>n</sub> + Δ<var>x</var> &nbsp;⇒&nbsp; <var>x</var><sub>n+1</sub> = <var>x</var><sub>n</sub> − [<var>J</var>(<var>x</var><sub>n</sub>)]<sup>−1</sup> <var>F</var>(<var>x</var><sub>n</sub>)
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== SLIDE 7 / 14 ==================== -->
+        <section class="slide" data-slide="6">
+          <div class="glow-orb" style="width:460px;height:460px;bottom:-80px;left:-60px;background:#38bdf8;"></div>
+          <div class="slide-inner">
+            <div class="s-top">
+              <div>
+                <div class="kicker">STEP-BY-STEP DERIVATION</div>
+                <h2 class="s-title">System Vectors &amp; Jacobian</h2>
+              </div>
+              <span class="s-badge">07 / 14</span>
+            </div>
+
+            <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:28px;flex:1;align-items:center;">
+              <div class="glass-card" style="height:360px;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:28px;">
+                <div class="card-lbl" style="font-size:18px;">Function Vector</div>
+                <div class="eq-box" style="font-size:30px;padding:24px 26px;">
+                  <var>F</var>(<var>X</var>) =
+                  <span class="mat-wrap"><span class="mat-l"></span><span class="mat-grid c1">
+                    <span><var>x</var><sup>2</sup> + <var>y</var><sup>2</sup> − 4</span>
+                    <span><var>e</var><sup><var>x</var></sup> + <var>y</var> − 1</span>
+                  </span><span class="mat-r"></span></span>
+                </div>
+              </div>
+
+              <div class="gold-card" style="height:360px;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:28px;">
+                <div class="card-lbl gold" style="font-size:18px;">Jacobian Matrix</div>
+                <div class="eq-box" style="font-size:32px;padding:24px 28px;">
+                  <var>J</var>(<var>x</var>, <var>y</var>) =
+                  <span class="mat-wrap"><span class="mat-l"></span><span class="mat-grid c2">
+                    <span>2<var>x</var></span><span>2<var>y</var></span>
+                    <span><var>e</var><sup><var>x</var></sup></span><span>1</span>
+                  </span><span class="mat-r"></span></span>
+                </div>
+              </div>
+
+              <div class="glass-card" style="height:360px;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:28px;">
+                <div class="card-lbl lav" style="font-size:18px;">Linear Step</div>
+                <div class="eq-box" style="font-size:28px;padding:24px 24px;">
+                  <var>J</var>(<var>X</var><sub>n</sub>)
+                  <span class="mat-wrap"><span class="mat-l"></span><span class="mat-grid c1">
+                    <span>Δ<var>x</var></span>
+                    <span>Δ<var>y</var></span>
+                  </span><span class="mat-r"></span></span>
+                  = −<var>F</var>(<var>X</var><sub>n</sub>)
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== SLIDE 8 / 14 ==================== -->
+        <section class="slide" data-slide="7">
+          <div class="glow-orb" style="width:460px;height:460px;top:-80px;right:-70px;background:#34d399;"></div>
+          <div class="slide-inner">
+            <div class="s-top">
+              <div>
+                <div class="kicker">INITIALIZATION</div>
+                <h2 class="s-title">Iteration 0: Initial Guess</h2>
+              </div>
+              <span class="s-badge">08 / 14</span>
+            </div>
+
+            <div style="display:grid;grid-template-columns:0.85fr 1fr 1.15fr;gap:26px;flex:1;align-items:center;">
+              <div class="gold-card" style="height:350px;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:26px;">
+                <div class="card-lbl gold" style="font-size:17px;">Starting Vector</div>
+                <div class="eq-box" style="font-size:36px;padding:24px 32px;">
+                  <var>X</var><sub>0</sub> =
+                  <span class="mat-wrap sq"><span class="mat-l"></span><span class="mat-grid c1" style="font-family:'JetBrains Mono',monospace;">
+                    <span>1</span>
+                    <span>−1</span>
+                  </span><span class="mat-r"></span></span>
+                </div>
+              </div>
+
+              <div class="glass-card" style="height:350px;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:26px;">
+                <div class="card-lbl" style="font-size:17px;">Function Vector F(X₀)</div>
+                <div class="eq-box" style="font-size:29px;padding:24px 26px;">
+                  <var>F</var>(<var>X</var><sub>0</sub>) =
+                  <span class="mat-wrap"><span class="mat-l"></span><span class="mat-grid c1" style="font-family:'JetBrains Mono',monospace;">
+                    <span>−2.000000</span>
+                    <span>0.718282</span>
+                  </span><span class="mat-r"></span></span>
+                </div>
+              </div>
+
+              <div class="glass-card" style="height:350px;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:26px;">
+                <div class="card-lbl lav" style="font-size:17px;">Jacobian Matrix J(X₀)</div>
+                <div class="eq-box" style="font-size:26px;padding:24px 22px;">
+                  <span class="mat-wrap"><span class="mat-l"></span><span class="mat-grid c2" style="font-family:'JetBrains Mono',monospace;">
+                    <span>2.000000</span><span>−2.000000</span>
+                    <span>2.718282</span><span>1.000000</span>
+                  </span><span class="mat-r"></span></span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== SLIDE 9 / 14 ==================== -->
+        <section class="slide" data-slide="8">
+          <div class="glow-orb" style="width:480px;height:480px;bottom:-90px;right:-60px;background:#38bdf8;"></div>
+          <div class="slide-inner">
+            <div class="s-top">
+              <div>
+                <div class="kicker">FIRST UPDATE</div>
+                <h2 class="s-title">Iteration 1 Calculation</h2>
+              </div>
+              <span class="s-badge">09 / 14</span>
+            </div>
+
+            <div style="display:flex;flex-direction:column;gap:24px;flex:1;justify-content:center;">
+              <div class="glass-card" style="display:flex;align-items:center;justify-content:space-between;padding:30px 40px;">
+                <div style="display:flex;align-items:center;gap:20px;">
+                  <div style="width:52px;height:52px;border-radius:14px;background:rgba(56,189,248,0.18);border:1px solid var(--sky);color:var(--sky);display:grid;place-items:center;font-family:'JetBrains Mono',monospace;font-size:24px;font-weight:800;">1</div>
+                  <div style="font-size:28px;font-weight:700;color:var(--cream);">Solve Linear System</div>
+                </div>
+                <div class="eq-box" style="font-size:30px;font-family:'JetBrains Mono',monospace;color:var(--sky);">
+                  Δx = 0.075765, &nbsp; Δy = −0.924234
+                </div>
+              </div>
+
+              <div class="glass-card" style="display:flex;align-items:center;justify-content:space-between;padding:30px 40px;">
+                <div style="display:flex;align-items:center;gap:20px;">
+                  <div style="width:52px;height:52px;border-radius:14px;background:rgba(196,176,255,0.18);border:1px solid var(--lav);color:var(--lav);display:grid;place-items:center;font-family:'JetBrains Mono',monospace;font-size:24px;font-weight:800;">2</div>
+                  <div style="font-size:28px;font-weight:700;color:var(--cream);">Update Coordinates</div>
+                </div>
+                <div class="eq-box" style="font-size:30px;font-family:'JetBrains Mono',monospace;color:var(--lav);">
+                  x₁ = 1 + 0.075765, &nbsp; y₁ = −1 − 0.924234
+                </div>
+              </div>
+
+              <div class="gold-card" style="display:flex;align-items:center;justify-content:space-between;padding:30px 40px;">
+                <div style="display:flex;align-items:center;gap:20px;">
+                  <div style="width:52px;height:52px;border-radius:14px;background:rgba(233,214,166,0.2);border:1px solid var(--gold);color:var(--gold);display:grid;place-items:center;font-family:'JetBrains Mono',monospace;font-size:24px;font-weight:800;">3</div>
+                  <div style="font-size:28px;font-weight:700;color:var(--gold);">New Approximation</div>
+                </div>
+                <div class="eq-box" style="font-size:34px;font-family:'JetBrains Mono',monospace;color:var(--mint);">
+                  X₁ = (1.075765, −1.924234)
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== SLIDE 10 / 14 ==================== -->
+        <section class="slide" data-slide="9">
+          <div class="glow-orb" style="width:460px;height:460px;top:-80px;left:-60px;background:#34d399;"></div>
+          <div class="slide-inner">
+            <div class="s-top">
+              <div>
+                <div class="kicker">ITERATION HISTORY (6 DECIMAL PLACES)</div>
+                <h2 class="s-title">Convergence Results</h2>
+              </div>
+              <span class="s-badge">10 / 14</span>
+            </div>
+
+            <div style="flex:1;display:flex;align-items:center;">
+              <table class="conv-tbl">
+                <thead>
+                  <tr>
+                    <th>Iteration (n)</th>
+                    <th>x<sub>n</sub></th>
+                    <th>y<sub>n</sub></th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr><td>0</td><td>1.000000</td><td>−1.000000</td></tr>
+                  <tr><td>1</td><td>1.075765</td><td>−1.924234</td></tr>
+                  <tr><td>2</td><td>1.009471</td><td>−1.737845</td></tr>
+                  <tr><td>3</td><td>1.004189</td><td>−1.729653</td></tr>
+                  <tr class="conv-hi"><td>4</td><td>1.004169</td><td>−1.729637</td></tr>
+                  <tr class="conv-hi"><td>5</td><td>1.004169</td><td>−1.729637</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== SLIDE 11 / 14 ==================== -->
+        <section class="slide" data-slide="10">
+          <div class="glow-orb" style="width:560px;height:560px;top:90px;left:430px;background:#34d399;opacity:0.2;"></div>
+          <div class="slide-inner">
+            <div class="s-top">
+              <div>
+                <div class="kicker">CONVERGED SOLUTION</div>
+                <h2 class="s-title">Final Root Approximation</h2>
+              </div>
+              <span class="s-badge">11 / 14</span>
+            </div>
+
+            <div style="flex:1;display:flex;flex-direction:column;justify-content:center;gap:34px;">
+              <div style="display:grid;grid-template-columns:1fr 1fr;gap:40px;">
+                <div class="gold-card" style="padding:52px 36px;text-align:center;">
+                  <div style="font-family:'Playfair Display',serif;font-style:italic;font-size:48px;color:var(--sky);margin-bottom:14px;">x</div>
+                  <div style="font-family:'JetBrains Mono',monospace;font-size:74px;font-weight:800;color:var(--gold);letter-spacing:0.02em;">1.004169</div>
+                </div>
+
+                <div class="gold-card" style="padding:52px 36px;text-align:center;">
+                  <div style="font-family:'Playfair Display',serif;font-style:italic;font-size:48px;color:var(--rose);margin-bottom:14px;">y</div>
+                  <div style="font-family:'JetBrains Mono',monospace;font-size:74px;font-weight:800;color:var(--mint);letter-spacing:0.02em;">−1.729637</div>
+                </div>
+              </div>
+
+              <div class="glass-card" style="text-align:center;padding:24px 36px;">
+                <p style="font-size:26px;font-weight:600;color:var(--cream);">
+                  Values stabilize completely by <span style="color:var(--gold);font-weight:800;">Iteration 4</span> with <span style="color:var(--mint);font-weight:800;">6-decimal precision</span>.
+                </p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== SLIDE 12 / 14 ==================== -->
+        <section class="slide" data-slide="11">
+          <div class="glow-orb" style="width:480px;height:480px;bottom:-100px;left:-60px;background:#6366f1;"></div>
+          <div class="slide-inner">
+            <div class="s-top" style="margin-bottom:14px;padding-bottom:10px;">
+              <div>
+                <div class="kicker" style="margin-bottom:2px;">CONVERGENCE ANALYSIS</div>
+                <h2 class="s-title" style="font-size:32px;">Proof of Local Quadratic Convergence</h2>
+                <div class="s-sub" style="font-size:16px;">
+                  Newton-Raphson Method for Non-Linear Systems:
+                  <span class="math" style="color:var(--gold);margin-left:6px;"><var>X</var><sub>n+1</sub> = <var>X</var><sub>n</sub> − <var>J</var>(<var>X</var><sub>n</sub>)<sup>−1</sup> <var>F</var>(<var>X</var><sub>n</sub>)</span>
+                </div>
+              </div>
+              <span class="s-badge">12 / 14</span>
+            </div>
+
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;flex:1;align-content:center;">
+              <!-- Left column: Steps 1, 2, 3 -->
+              <div style="display:flex;flex-direction:column;gap:12px;">
+                <div class="glass-card" style="padding:14px 20px;">
+                  <div class="card-lbl" style="margin-bottom:6px;">[1. Assumptions &amp; Preliminaries]</div>
+                  <div style="font-size:15.5px;line-height:1.5;display:flex;flex-direction:column;gap:4px;">
+                    <div>• Let <var>X</var>* be an exact root: <span class="math" style="color:var(--gold);"><var>F</var>(<var>X</var>*) = 0</span>, where <span class="math"><var>J</var>(<var>X</var>*)</span> is non-singular and invertible.</div>
+                    <div>• <var>J</var>(<var>X</var>) is <var>L</var>-Lipschitz continuous near <var>X</var>*: <span class="math" style="color:var(--sky);">‖<var>J</var>(<var>U</var>) − <var>J</var>(<var>V</var>)‖ ≤ <var>L</var>‖<var>U</var> − <var>V</var>‖</span>.</div>
+                    <div>• Define error at step <var>n</var>: <span class="math" style="color:var(--gold);"><var>e</var><sub>n</sub> = <var>X</var><sub>n</sub> − <var>X</var>*</span>.</div>
+                  </div>
+                </div>
+
+                <div class="glass-card" style="padding:14px 20px;">
+                  <div class="card-lbl lav" style="margin-bottom:6px;">[2. Error Recurrence Relation]</div>
+                  <div style="font-size:15.5px;line-height:1.5;display:flex;flex-direction:column;gap:5px;">
+                    <div>Subtracting <var>X</var>* from both sides of the iteration formula:</div>
+                    <div class="math" style="color:var(--gold);font-size:17px;"><var>e</var><sub>n+1</sub> = <var>X</var><sub>n+1</sub> − <var>X</var>* = <var>e</var><sub>n</sub> − <var>J</var>(<var>X</var><sub>n</sub>)<sup>−1</sup> <var>F</var>(<var>X</var><sub>n</sub>)</div>
+                    <div>Multiply by <var>J</var>(<var>X</var><sub>n</sub>): <span class="math" style="color:var(--sky);font-size:17px;margin-left:6px;"><var>J</var>(<var>X</var><sub>n</sub>)<var>e</var><sub>n+1</sub> = <var>J</var>(<var>X</var><sub>n</sub>)<var>e</var><sub>n</sub> − <var>F</var>(<var>X</var><sub>n</sub>)</span></div>
+                  </div>
+                </div>
+
+                <div class="glass-card" style="padding:14px 20px;">
+                  <div class="card-lbl mint" style="margin-bottom:6px;">[3. Integral Taylor Expansion with Remainder]</div>
+                  <div style="font-size:15px;line-height:1.48;display:flex;flex-direction:column;gap:5px;">
+                    <div>Since <var>F</var>(<var>X</var>*) = 0, express <var>F</var>(<var>X</var><sub>n</sub>) via the Fundamental Theorem of Calculus along [<var>X</var>*, <var>X</var><sub>n</sub>]:</div>
+                    <div class="math" style="color:var(--gold);font-size:17px;">
+                      <var>F</var>(<var>X</var><sub>n</sub>) = <var>F</var>(<var>X</var><sub>n</sub>) − <var>F</var>(<var>X</var>*) =
+                      <span class="int-sym"><span class="int-glyph">∫</span><span class="int-lim"><span>1</span><span>0</span></span></span>
+                      <var>J</var>(<var>X</var>* + <var>t</var><var>e</var><sub>n</sub>)<var>e</var><sub>n</sub> <var>dt</var>
+                    </div>
+                    <div>Substitute into the error equation:</div>
+                    <div class="math" style="color:var(--sky);font-size:17px;">
+                      <var>J</var>(<var>X</var><sub>n</sub>)<var>e</var><sub>n</sub> − <var>F</var>(<var>X</var><sub>n</sub>) =
+                      <span class="int-sym"><span class="int-glyph">∫</span><span class="int-lim"><span>1</span><span>0</span></span></span>
+                      [<var>J</var>(<var>X</var><sub>n</sub>) − <var>J</var>(<var>X</var>* + <var>t</var><var>e</var><sub>n</sub>)]<var>e</var><sub>n</sub> <var>dt</var>
+                    </div>
+                    <div style="color:var(--muted);">Note that <var>X</var><sub>n</sub> − (<var>X</var>* + <var>t</var><var>e</var><sub>n</sub>) = (1 − <var>t</var>)<var>e</var><sub>n</sub>.</div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Right column: Steps 4, 5 & Conclusion -->
+              <div style="display:flex;flex-direction:column;gap:12px;">
+                <div class="glass-card" style="padding:16px 22px;">
+                  <div class="card-lbl rose" style="margin-bottom:8px;">[4. Applying the Lipschitz Bound]</div>
+                  <div style="font-size:15.5px;line-height:1.55;display:flex;flex-direction:column;gap:8px;">
+                    <div>Taking the norm of both sides and applying Lipschitz continuity <span class="math" style="color:var(--sky);">‖<var>J</var>(<var>X</var><sub>n</sub>) − <var>J</var>(<var>X</var>* + <var>t</var><var>e</var><sub>n</sub>)‖ ≤ <var>L</var>(1 − <var>t</var>)‖<var>e</var><sub>n</sub>‖</span>:</div>
+                    <div class="math" style="color:var(--gold);font-size:18px;">
+                      ‖<var>J</var>(<var>X</var><sub>n</sub>)<var>e</var><sub>n</sub> − <var>F</var>(<var>X</var><sub>n</sub>)‖ ≤
+                      <span class="int-sym"><span class="int-glyph">∫</span><span class="int-lim"><span>1</span><span>0</span></span></span>
+                      <var>L</var>(1 − <var>t</var>)‖<var>e</var><sub>n</sub>‖<sup>2</sup> <var>dt</var> =
+                      <span class="frac"><span class="num"><var>L</var></span><span class="den">2</span></span>‖<var>e</var><sub>n</sub>‖<sup>2</sup>
+                    </div>
+                    <div style="color:var(--muted);font-size:14.5px;">(since ∫₀¹ (1 − t) dt = 1/2)</div>
+                  </div>
+                </div>
+
+                <div class="glass-card" style="padding:16px 22px;">
+                  <div class="card-lbl gold" style="margin-bottom:8px;">[5. Final Quadratic Bound]</div>
+                  <div style="font-size:15.5px;line-height:1.55;display:flex;flex-direction:column;gap:8px;">
+                    <div>Multiply by <var>J</var>(<var>X</var><sub>n</sub>)<sup>−1</sup>:</div>
+                    <div class="math" style="color:var(--cream);font-size:17px;">
+                      ‖<var>e</var><sub>n+1</sub>‖ = ‖<var>J</var>(<var>X</var><sub>n</sub>)<sup>−1</sup>[<var>J</var>(<var>X</var><sub>n</sub>)<var>e</var><sub>n</sub> − <var>F</var>(<var>X</var><sub>n</sub>)]‖ ≤ ‖<var>J</var>(<var>X</var><sub>n</sub>)<sup>−1</sup>‖ · <span class="frac"><span class="num"><var>L</var></span><span class="den">2</span></span>‖<var>e</var><sub>n</sub>‖<sup>2</sup>
+                    </div>
+                    <div>For <var>X</var><sub>n</sub> close to <var>X</var>*, <span class="math" style="color:var(--sky);">‖<var>J</var>(<var>X</var><sub>n</sub>)<sup>−1</sup>‖ ≤ <var>M</var></span> is bounded:</div>
+                    <div class="eq-box" style="font-size:22px;padding:10px 20px;color:var(--mint);">
+                      ‖<var>e</var><sub>n+1</sub>‖ ≤ <var>C</var>‖<var>e</var><sub>n</sub>‖<sup>2</sup>, &nbsp; where &nbsp; <var>C</var> = <span class="frac"><span class="num"><var>L</var></span><span class="den">2</span></span><var>M</var>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="gold-card" style="padding:16px 22px;">
+                  <div style="font-size:16px;line-height:1.55;color:var(--cream);">
+                    <strong style="color:var(--gold);">Conclusion:</strong>
+                    <span class="math" style="color:var(--mint);">‖<var>e</var><sub>n+1</sub>‖ ≤ <var>C</var>‖<var>e</var><sub>n</sub>‖<sup>2</sup></span>
+                    establishes <strong>local quadratic convergence</strong>. The number of accurate decimal digits roughly doubles with each iteration when <var>X</var><sub>0</sub> is sufficiently close to <var>X</var>*.
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== SLIDE 13 / 14 ==================== -->
+        <section class="slide" data-slide="12">
+          <div class="glow-orb" style="width:460px;height:460px;top:-70px;right:-70px;background:#c4b0ff;"></div>
+          <div class="slide-inner">
+            <div class="s-top" style="margin-bottom:20px;">
+              <div>
+                <div class="kicker">INVESTIGATING CONVERGENCE TO THE SECOND ROOT</div>
+                <h2 class="s-title">6. Multiple Solutions &amp; Alternative Initial Guess</h2>
+              </div>
+              <span class="s-badge">13 / 14</span>
+            </div>
+
+            <div style="display:grid;grid-template-columns:1.05fr 0.95fr;gap:28px;margin-bottom:22px;">
+              <div class="glass-card" style="padding:26px 30px;display:flex;flex-direction:column;gap:14px;">
+                <div class="card-lbl gold" style="font-size:16px;">A Key Mathematical Insight</div>
+                <p style="font-size:19px;line-height:1.55;color:var(--cream);">
+                  <strong style="color:var(--rose);">Note!</strong> In non-linear systems, multiple solutions can exist. This is a crucial point for numerical stability and analysis in presentation/seminar sessions.
+                </p>
+                <div style="background:rgba(10,14,30,0.7);border:1px solid var(--border);border-radius:14px;padding:14px 18px;font-size:19px;">
+                  If we choose an alternative initial guess:<br>
+                  <span style="font-family:'JetBrains Mono',monospace;color:var(--sky);font-weight:800;">X₀ = [−2, 1]ᵀ</span>
+                  <span style="color:var(--muted);"> meaning </span>
+                  <span style="font-family:'JetBrains Mono',monospace;color:var(--gold);font-weight:700;">x₀ = −2, y₀ = 1</span>
+                </div>
+                <p style="font-size:18px;line-height:1.5;color:var(--muted);">
+                  By starting in the upper-left quadrant (near x = −2, y = 1), the Newton-Raphson method diverges from the first root and converges to the second intersection point.
+                </p>
+              </div>
+
+              <div class="gold-card" style="padding:26px 30px;display:flex;flex-direction:column;justify-content:center;gap:18px;">
+                <div class="card-lbl mint" style="font-size:16px;">Convergence to the Second Solution</div>
+                <p style="font-size:20px;color:var(--cream);">Newton's method converges to another distinct real solution:</p>
+                <div style="display:flex;flex-direction:column;gap:12px;font-family:'JetBrains Mono',monospace;font-size:28px;font-weight:800;">
+                  <div style="background:rgba(10,14,30,0.72);border:1px solid var(--border);border-radius:14px;padding:12px 20px;color:var(--sky);">x ≈ −1.816264</div>
+                  <div style="background:rgba(10,14,30,0.72);border:1px solid var(--border);border-radius:14px;padding:12px 20px;color:var(--rose);">y ≈ &nbsp;0.837368</div>
+                </div>
+                <div class="eq-box" style="font-size:23px;font-family:'JetBrains Mono',monospace;width:100%;color:var(--mint);">
+                  X* ≈ [−1.816264, 0.837368]ᵀ
+                </div>
+              </div>
+            </div>
+
+            <div class="glass-card" style="padding:18px 28px;border-color:var(--border-gold);">
+              <div style="font-size:18px;color:var(--cream);margin-bottom:8px;">
+                <strong style="color:var(--gold);">Conclusion:</strong> The system has at least two distinct real solutions, both successfully captured by choosing different initial guesses:
+              </div>
+              <div style="display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;font-family:'JetBrains Mono',monospace;font-size:18px;font-weight:700;">
+                <div><span style="color:var(--sky);">Guess 1 [1, −1]ᵀ</span> → <span style="color:var(--mint);">Solution 1 ≈ [1.004169, −1.729637]ᵀ</span></div>
+                <div><span style="color:var(--lav);">Guess 2 [−2, 1]ᵀ</span> → <span style="color:var(--gold);">Solution 2 ≈ [−1.816264, 0.837368]ᵀ</span></div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== SLIDE 14 / 14 ==================== -->
+        <section class="slide" data-slide="13">
+          <div class="glow-orb" style="width:500px;height:500px;bottom:-100px;right:-80px;background:#f59e0b;"></div>
+          <div class="slide-inner">
+            <div class="s-top" style="margin-bottom:20px;">
+              <div>
+                <div class="kicker">TAKEAWAYS FROM THE NEWTON-RAPHSON METHOD FOR NON-LINEAR SYSTEMS</div>
+                <h2 class="s-title">7. Key Conclusions &amp; Summary</h2>
+              </div>
+              <span class="s-badge">14 / 14</span>
+            </div>
+
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:20px;flex:1;align-content:center;">
+              <div class="glass-card" style="padding:22px 26px;">
+                <div class="card-lbl">01 | Derivative Dependence</div>
+                <div style="font-size:21px;font-weight:700;color:var(--gold);margin-bottom:8px;">Reliance on Jacobian Matrix</div>
+                <p style="font-size:17.5px;line-height:1.52;color:var(--cream);">
+                  Newton-Raphson heavily depends on partial derivatives. Calculating and inverting the Jacobian matrix <var>J</var>(<var>X</var><sub>n</sub>) at each iteration is computationally expensive and requires continuous differentiability.
+                </p>
+              </div>
+
+              <div class="glass-card" style="padding:22px 26px;">
+                <div class="card-lbl rose">02 | Importance of Initial Guess</div>
+                <div style="font-size:21px;font-weight:700;color:var(--gold);margin-bottom:8px;">Sensitivity to X₀</div>
+                <p style="font-size:17.5px;line-height:1.52;color:var(--cream);">
+                  The choice of initial guess <var>X</var><sub>0</sub> is critical. A bad guess can cause divergence, while different guesses (e.g., [1, −1]ᵀ vs [−2, 1]ᵀ) lead to different physical or mathematical roots.
+                </p>
+              </div>
+
+              <div class="glass-card" style="padding:22px 26px;">
+                <div class="card-lbl mint">03 | Convergence Behavior</div>
+                <div style="font-size:21px;font-weight:700;color:var(--gold);margin-bottom:8px;">Local Quadratic Convergence</div>
+                <p style="font-size:17.5px;line-height:1.52;color:var(--cream);">
+                  When close to a root, convergence is quadratic (rapidly doubling accurate digits). However, it requires a reasonably close initial estimate to guarantee convergence.
+                </p>
+              </div>
+
+              <div class="glass-card" style="padding:22px 26px;">
+                <div class="card-lbl lav">04 | Multi-Solution Detection</div>
+                <div style="font-size:21px;font-weight:700;color:var(--gold);margin-bottom:8px;">Identifying Multiple Roots</div>
+                <p style="font-size:17.5px;line-height:1.52;color:var(--cream);">
+                  Non-linear systems often exhibit multiple real solutions (as verified by our two distinct roots: (1.004, −1.730) and (−1.816, 0.837)). Multiple guesses or hybrid methods are essential.
+                </p>
+              </div>
+            </div>
+
+            <div class="gold-card" style="margin-top:18px;padding:16px 26px;text-align:center;">
+              <p style="font-size:19.5px;font-weight:600;color:var(--cream);">
+                <strong style="color:var(--gold);">Summary:</strong> Newton-Raphson is fast and accurate locally, but global root-finding requires careful initialization and geometric insight.
+              </p>
+            </div>
+          </div>
+        </section>
+
+      </div>
+    </main>
+
+    <!-- ================= BOTTOM SLIDE NAVIGATION ================= -->
+    <footer class="bottombar">
+      <button class="nav-btn" id="btnPrev" onclick="Deck.prev()">→ السابق</button>
+      <div class="dots-row" id="dotsRow" aria-label="اختر الشريحة"></div>
+      <div style="display:flex;align-items:center;gap:10px;">
+        <span style="font-family:'JetBrains Mono',monospace;font-size:0.84rem;color:var(--gold);direction:ltr;" id="slideCounter">1 / 14</span>
+        <button class="nav-btn" id="btnNext" onclick="Deck.next()">التالي ←</button>
+      </div>
+    </footer>
+  </div>
+
+  <div class="float-hud" id="floatHud">
+    <span id="hudSlide">1/14</span>
+    <span>•</span>
+    <span id="hudTimer">15:00</span>
+    <button onclick="Deck.togglePure()" title="إظهار الأشرطة (H)">إظهار</button>
+  </div>
+
+  <script>
+    function fitStage() {
+      const wrap = document.getElementById('stageWrap');
+      const scaler = document.getElementById('slideScaler');
+      if (!wrap || !scaler) return;
+      const scale = Math.min(wrap.clientWidth / 1440, wrap.clientHeight / 810);
+      scaler.style.transform = `scale(${scale})`;
+    }
+    window.addEventListener('resize', fitStage);
+    document.addEventListener('fullscreenchange', () => setTimeout(fitStage, 80));
+
+    const SessionTimer = {
+      TOTAL: 900, // 15 minutes (13:30 - 13:45)
+      rem: 900,
+      id: null,
+      render() {
+        const m = Math.floor(this.rem / 60);
+        const s = this.rem % 60;
+        const txt = `${m}:${s < 10 ? '0' : ''}${s}`;
+        const el = document.getElementById('timerDisplay');
+        el.textContent = txt;
+        document.getElementById('hudTimer').textContent = txt;
+        el.classList.remove('warn', 'danger');
+        if (this.rem <= 60) el.classList.add('danger');
+        else if (this.rem <= 180) el.classList.add('warn');
+      },
+      start() {
+        if (this.id) return;
+        if (this.rem <= 0) this.rem = this.TOTAL;
+        this.id = setInterval(() => {
+          if (this.rem > 0) {
+            this.rem--;
+            this.render();
+            if (this.rem === 0) this.pause();
+          }
+        }, 1000);
+      },
+      pause() { clearInterval(this.id); this.id = null; },
+      toggle() { this.id ? this.pause() : this.start(); },
+      reset() { this.pause(); this.rem = this.TOTAL; this.render(); }
+    };
+
+    const Deck = {
+      current: 0,
+      slides: [],
+      init() {
+        this.slides = Array.from(document.querySelectorAll('.slide'));
+        const dots = document.getElementById('dotsRow');
+        dots.innerHTML = this.slides.map((_, i) =>
+          `<button class="dot-btn" data-dot="${i}" onclick="Deck.go(${i})">${i + 1}</button>`
+        ).join('');
+        this.go(0);
+        fitStage();
+      },
+      go(idx) {
+        idx = Math.max(0, Math.min(this.slides.length - 1, idx));
+        this.current = idx;
+        this.slides.forEach((s, i) => s.classList.toggle('active', i === idx));
+        document.querySelectorAll('.dot-btn').forEach((d, i) => d.classList.toggle('active', i === idx));
+        document.getElementById('slideCounter').textContent = `${idx + 1} / ${this.slides.length}`;
+        document.getElementById('hudSlide').textContent = `${idx + 1}/${this.slides.length}`;
+        document.getElementById('btnPrev').disabled = (idx === 0);
+        document.getElementById('btnNext').disabled = (idx === this.slides.length - 1);
+      },
+      next() { this.go(this.current + 1); },
+      prev() { this.go(this.current - 1); },
+      togglePure() {
+        document.body.classList.toggle('pure-mode');
+        setTimeout(fitStage, 40);
+      },
+      toggleFS() {
+        if (document.fullscreenElement) document.exitFullscreen();
+        else if (document.documentElement.requestFullscreen) document.documentElement.requestFullscreen();
+      }
+    };
+
+    /* LTR slide navigation (matches greek-archives.html & clickers) */
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight' || e.key === 'PageDown' || e.code === 'Space' || e.key === 'Enter') {
+        e.preventDefault();
+        Deck.next();
+      } else if (e.key === 'ArrowLeft' || e.key === 'PageUp' || e.key === 'Backspace') {
+        e.preventDefault();
+        Deck.prev();
+      } else if (e.key === 'Home') {
+        Deck.go(0);
+      } else if (e.key === 'End') {
+        Deck.go(Deck.slides.length - 1);
+      } else if (e.key.toLowerCase() === 't') {
+        SessionTimer.toggle();
+      } else if (e.key.toLowerCase() === 'f') {
+        Deck.toggleFS();
+      } else if (e.key.toLowerCase() === 'h') {
+        Deck.togglePure();
+      } else if (e.key === 'Escape' && document.body.classList.contains('pure-mode')) {
+        Deck.togglePure();
+      }
+    });
+
+    let touchStartX = null;
+    document.getElementById('stageWrap').addEventListener('touchstart', (e) => {
+      touchStartX = e.changedTouches[0].clientX;
+    }, { passive: true });
+    document.getElementById('stageWrap').addEventListener('touchend', (e) => {
+      if (touchStartX === null) return;
+      const dx = e.changedTouches[0].clientX - touchStartX;
+      touchStartX = null;
+      if (Math.abs(dx) > 45) {
+        if (dx < 0) Deck.next();
+        else Deck.prev();
+      }
+    }, { passive: true });
+
+    SessionTimer.render();
+    Deck.init();
+  </script>
+</body>
+</html>
