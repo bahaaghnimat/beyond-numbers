@@ -136,7 +136,7 @@ var S=[
 ["11:50","12:25","التكاملات الإهليجية","Elliptic Integrals",["عبدالرحمن الجرّاح"],["Abdulrahman Al-Jarrah"]],
 ["12:25","12:40","مسابقات وجوائز","Contests & Prizes",["سحر البزور","رؤى ارشيدات"],["Sahar Al-Bzour","Ruwa Arshidat"]],
 ["12:40","12:50","Monty Hall Paradox","Monty Hall Paradox",["لين العمري"],["Leen Al-Omari"]],
-["12:50","13:00","From Alpha to Omega","From Alpha to Omega",["جنا أبو الهيجاء"],["Jana Abu Al-Haija"]],
+["12:50","13:00","The Greek Archives","The Greek Archives",["جنا أبو الهيجاء"],["Jana Abu Al-Haija"]],
 ["13:00","13:15","Imaginary Numbers","Imaginary Numbers",["رؤى مقدادي","تقوى درادكة"],["Ruwa Miqdadi","Taqwa Daradkeh"]],
 ["13:15","13:25","Mathematical Software Packages","Mathematical Software Packages",["بهاء الدين غنيمات"],["Bahaa Al-Deen Ghnaimat"]],
 ["13:25","13:30","خاتمة","Closing",[],[]]];
@@ -144,7 +144,7 @@ function mins(a,b){var x=a.split(":"),y=b.split(":");return (y[0]-x[0])*60+(y[1]
 function fmt(t){var x=t.split(":"),h=+x[0];return (h>12?h-12:h)+":"+x[1]}
 var tl=document.getElementById("tl"),ppl=document.getElementById("ppl"),seen={},k=0;
 var io=new IntersectionObserver(function(e){e.forEach(function(x){if(x.isIntersecting){x.target.classList.add("on");io.unobserve(x.target)}})},{threshold:.1});
-var LINKS={1:"sessions/ai-math.html",3:"sessions/quiz.html",4:"sessions/monty-hall.html",7:"sessions/software.html"};
+var LINKS={1:"sessions/ai-math.html",3:"sessions/quiz.html",4:"sessions/monty-hall.html",5:"sessions/greek-archives.html",7:"sessions/software.html"};
 S.forEach(function(s,i){
 var d=document.createElement("div");d.className="glass it tl3";d.dataset.n=i+1;
 d.innerHTML='<div class="row"><span class="tm">'+fmt(s[0])+' – '+fmt(s[1])+'</span><span class="du">'+mins(s[0],s[1])+' <span class="ar">د</span><span class="en">min</span></span></div><div class="tt"><span class="ar">'+s[2]+'</span><span class="en">'+s[3]+'</span></div>'+
