@@ -42,7 +42,7 @@ html[lang=en] h1{font-family:Unbounded,sans-serif;font-weight:500;font-size:clam
 .tagl{display:inline-flex;align-items:center;gap:14px;margin-top:20px;color:var(--gold);font-weight:800;font-size:19px}
 .tagl::before,.tagl::after{content:"";width:34px;height:1px;background:var(--gold)}
 html[lang=en] .tagl{font-family:Unbounded,sans-serif;font-weight:500;font-size:14px;letter-spacing:.3em}
-.cd{margin-top:14px;color:var(--gold);font-weight:700;font-size:18px;min-height:28px}
+.cd{margin:16px auto 4px;min-height:36px;display:flex;flex-direction:column;align-items:center;gap:8px}.cd-lbl{font-size:14px;font-weight:700;color:var(--gold);letter-spacing:.04em;opacity:.92}.cd-grid{display:inline-flex;align-items:center;gap:8px;direction:ltr}.cd-unit{min-width:66px;padding:9px 10px 7px;border-radius:14px;background:rgba(16,20,42,.78);border:1px solid rgba(233,214,166,.42);box-shadow:0 10px 28px rgba(0,0,0,.38),inset 0 1px 0 rgba(255,255,255,.08);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);text-align:center}.cd-num{display:block;font:600 26px/1.1 Unbounded,'Space Grotesk',monospace;font-variant-numeric:tabular-nums;color:var(--gold);text-shadow:0 0 18px rgba(233,214,166,.28)}.cd-cap{display:block;margin-top:4px;font-size:11px;font-weight:700;color:var(--mu)}.cd-sep{font:700 22px/1 'Space Grotesk',sans-serif;color:rgba(233,214,166,.55);padding-bottom:14px;animation:bl2 1s steps(2,end) infinite}.cd-live{display:inline-flex;align-items:center;gap:8px;padding:8px 20px;border-radius:99px;background:rgba(255,90,122,.16);border:1px solid rgba(255,90,122,.6);color:#ff9ab0;font-size:16px;font-weight:800;box-shadow:0 0 24px rgba(255,90,122,.28)}.cd-dot{width:9px;height:9px;border-radius:50%;background:#ff5a7a;box-shadow:0 0 10px #ff5a7a;animation:bl2 1.1s infinite}.cd-done{display:inline-flex;align-items:center;gap:8px;padding:8px 20px;border-radius:99px;background:rgba(233,214,166,.12);border:1px solid rgba(233,214,166,.45);color:var(--gold);font-size:15px;font-weight:700}@media(max-width:480px){.cd-unit{min-width:56px;padding:7px 8px 6px;border-radius:12px}.cd-num{font-size:21px}.cd-sep{font-size:18px}}
 .soon-t{display:inline-block;margin-top:12px;font-size:14px;color:var(--mu);border:1px dashed var(--bd);border-radius:99px;padding:3px 16px}
 .tag2{display:inline-block;font-size:12px;font-weight:700;color:var(--gold);border:1px solid var(--gold);border-radius:99px;padding:0 10px;margin-inline-start:6px}
 .it.live{border-color:#ff5a7a;box-shadow:0 0 34px rgba(255,90,122,.35)}.lt{font-size:13px;font-weight:800;color:#ff8da1;animation:bl2 1.2s infinite}
@@ -257,13 +257,35 @@ var x=s.x/s.z*m*.5+W/2,y=s.y/s.z*m*.5+H/2,x0=s.x/pz*m*.5+W/2,y0=s.y/pz*m*.5+H/2,
 cx.strokeStyle=i%7==0?"rgba(233,214,166,"+a+")":"rgba(190,205,255,"+a*.9+")";cx.lineWidth=a*1.8+.3;cx.beginPath();cx.moveTo(x0,y0);cx.lineTo(x,y);cx.stroke()});
 requestAnimationFrame(dr)})();
 
-function amman(){var p={};new Intl.DateTimeFormat("en-GB",{timeZone:"Asia/Amman",year:"numeric",month:"2-digit",day:"2-digit",hour:"2-digit",minute:"2-digit",hour12:false}).formatToParts(new Date()).forEach(function(x){p[x.type]=x.value});return{d:p.year+"-"+p.month+"-"+p.day,m:(+p.hour%24)*60+ +p.minute,t:Date.UTC(+p.year,+p.month-1,+p.day)}}
-function tick(){var a=amman(),ev=Date.UTC(2026,11,20),df=Math.round((ev-a.t)/864e5),cd=document.getElementById("cd"),ar=R.lang=="ar";
-if(df>1)cd.innerHTML=ar?"⏳ بعد "+df+" يوماً":"⏳ in "+df+" days";else if(df==1)cd.innerHTML=ar?"⏳ غداً!":"⏳ Tomorrow!";else if(df==0)cd.innerHTML=ar?"🔴 اليوم هو الموعد!":"🔴 Today is the day!";else cd.innerHTML="";
+function amman(){var p={};new Intl.DateTimeFormat("en-GB",{timeZone:"Asia/Amman",year:"numeric",month:"2-digit",day:"2-digit",hour:"2-digit",minute:"2-digit",second:"2-digit",hour12:false}).formatToParts(new Date()).forEach(function(x){p[x.type]=x.value});var h=+p.hour%24,mn=+p.minute,sc=+p.second;return{d:p.year+"-"+p.month+"-"+p.day,m:h*60+mn,t:Date.UTC(+p.year,+p.month-1,+p.day),ms:Date.UTC(+p.year,+p.month-1,+p.day,h,mn,sc)}}
+function pad2(n){return n<10?"0"+n:""+n}
+var cdMode="";
+function tick(){var a=amman(),ev=Date.UTC(2026,11,20),df=Math.round((ev-a.t)/864e5),startMs=Date.UTC(2026,11,20,11,30,0),endMs=Date.UTC(2026,11,20,13,50,0),rem=Math.floor((startMs-a.ms)/1000),cd=document.getElementById("cd"),ar=R.lang=="ar";
+if(rem>0){
+var d=Math.floor(rem/86400),h=Math.floor((rem%86400)/3600),m=Math.floor((rem%3600)/60),s=rem%60,mode=(d>0?"d4":"d3")+"_"+(ar?"ar":"en");
+if(cdMode!==mode){
+cdMode=mode;
+cd.innerHTML='<div class="cd-lbl">'+(ar?"⏳ تبدأ الندوة بعد (11:30 صباحاً)":"⏳ Seminar starts in (11:30 AM)")+'</div><div class="cd-grid">'+
+(d>0?'<div class="cd-unit"><span class="cd-num" id="cdD">00</span><span class="cd-cap">'+(ar?"يوم":"DAYS")+'</span></div><span class="cd-sep">:</span>':'')+
+'<div class="cd-unit"><span class="cd-num" id="cdH">00</span><span class="cd-cap">'+(ar?"ساعة":"HRS")+'</span></div><span class="cd-sep">:</span>'+
+'<div class="cd-unit"><span class="cd-num" id="cdM">00</span><span class="cd-cap">'+(ar?"دقيقة":"MIN")+'</span></div><span class="cd-sep">:</span>'+
+'<div class="cd-unit"><span class="cd-num" id="cdS">00</span><span class="cd-cap">'+(ar?"ثانية":"SEC")+'</span></div></div>';
+}
+if(d>0){var elD=document.getElementById("cdD");if(elD)elD.textContent=pad2(d);}
+document.getElementById("cdH").textContent=pad2(h);
+document.getElementById("cdM").textContent=pad2(m);
+document.getElementById("cdS").textContent=pad2(s);
+}else if(a.ms<endMs){
+var lMode="live_"+(ar?"ar":"en");
+if(cdMode!==lMode){cdMode=lMode;cd.innerHTML='<div class="cd-live"><span class="cd-dot"></span><span>'+(ar?"الندوة جارية الآن!":"Seminar is LIVE now!")+'</span></div>';}
+}else{
+var eMode="done_"+(ar?"ar":"en");
+if(cdMode!==eMode){cdMode=eMode;cd.innerHTML='<div class="cd-done">'+(ar?"✨ شكراً لحضوركم ندوة إضاءات في علم الرياضيات":"✨ Thank you for attending Illuminations in Mathematics")+'</div>';}
+}
 $$(".it").forEach(function(e,i){var s=S[i],on=df==0&&a.m>=mm(s[0])&&a.m<mm(s[1]);e.classList.toggle("live",on);var t=e.querySelector(".lt");if(on&&!t){t=document.createElement("span");t.className="lt";t.innerHTML=`🔴 <span class="ar">الآن</span><span class="en">LIVE</span>`;e.querySelector(".row").appendChild(t)}if(!on&&t)t.remove()})}
 function mm(t){var x=t.split(":");return +x[0]*60+ +x[1]}
 function $$(q){return[].slice.call(document.querySelectorAll(q))}
-tick();setInterval(tick,30000);new MutationObserver(tick).observe(document.documentElement,{attributes:true,attributeFilter:["lang"]});
+tick();setInterval(tick,1000);new MutationObserver(tick).observe(document.documentElement,{attributes:true,attributeFilter:["lang"]});
 
 /* Offline ISO/IEC 18004 QR Code Generator (Byte Mode, ECC Level M, Ver 1-10) */
 var QREnc=(function(){
