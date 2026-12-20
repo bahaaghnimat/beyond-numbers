@@ -2023,11 +2023,13 @@
         this.actionBusy = true;
         try {
           this.state = await DB.rpc("quiz_host_action", { p_pin: HostAuth.pin, p_action: "RESET_ALL", p_q_index: 0 });
+          this.lastRenderedKey = "";
           this.renderLobbyChips([]);
           await this.renderAll();
           toast("✓ تم تصفير كل البيانات وبدء جلسة جديدة بنجاح");
         } catch (e) {
-          toast("⚠️ تعذّر التصفير — أعد المحاولة");
+          console.error("RESET_ALL error:", e);
+          toast("⚠️ تعذّر التصفير — تأكد من تشغيل quiz_reset_fix.sql في Supabase");
         } finally {
           this.actionBusy = false;
         }

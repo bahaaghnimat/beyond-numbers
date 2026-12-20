@@ -1,0 +1,1634 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Elliptic Integrals — عبد الرحمن الجرّاح | ندوة إضاءات في علم الرياضيات</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Crect width=%27100%27 height=%27100%27 rx=%2722%27 fill=%27%23070914%27/%3E%3Ctext x=%2750%27 y=%2774%27 font-size=%2768%27 font-style=%27italic%27 text-anchor=%27middle%27 fill=%27%23e9d6a6%27%3E%E2%88%AB%3C/text%3E%3C/svg%3E">
+  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@500;700;800&family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+  <style>
+    :root {
+      --bg: #070914;
+      --slide-bg: radial-gradient(ellipse at 18% 12%, #191d3e 0%, #0a0d1d 55%, #060812 100%);
+      --card: rgba(20, 25, 50, 0.8);
+      --border: rgba(165, 192, 255, 0.22);
+      --border-gold: rgba(233, 214, 166, 0.44);
+      --cream: #f4f2ec;
+      --muted: #a6aecf;
+      --gold: #e9d6a6;
+      --amber: #f59e0b;
+      --sky: #38bdf8;
+      --lav: #c4b0ff;
+      --rose: #fb7185;
+      --mint: #34d399;
+      --ui-bg: rgba(9, 12, 24, 0.94);
+      --ui-surface: #151b35;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      width: 100%; height: 100%; background: #05070e; color: var(--cream);
+      font-family: 'Tajawal', 'Space Grotesk', sans-serif;
+      overflow: hidden; user-select: none; -webkit-user-select: none;
+    }
+    button { font-family: inherit; }
+
+    /* ================= PRESENTER SHELL ================= */
+    .shell {
+      width: 100%; height: 100%; height: 100dvh;
+      display: flex; flex-direction: column;
+      padding-top: env(safe-area-inset-top, 0px);
+      padding-bottom: env(safe-area-inset-bottom, 0px);
+    }
+
+    .topbar {
+      height: 54px; flex: none; background: var(--ui-bg);
+      border-bottom: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 14px; gap: 10px; z-index: 40;
+    }
+    .brand { display: flex; align-items: center; gap: 9px; min-width: 0; }
+    .brand-ico {
+      width: 34px; height: 34px; border-radius: 10px;
+      background: linear-gradient(135deg, rgba(233,214,166,0.22), rgba(56,189,248,0.18));
+      border: 1px solid var(--border-gold); color: var(--gold);
+      display: grid; place-items: center;
+      font-family: 'Playfair Display', serif; font-style: italic; font-size: 1.35rem; font-weight: 700;
+      flex: none;
+    }
+    .brand-txt strong {
+      display: block; font-size: 0.94rem; color: var(--cream);
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+    .brand-txt small { display: block; font-size: 0.74rem; color: var(--muted); white-space: nowrap; }
+
+    .timer-box {
+      display: inline-flex; align-items: center; gap: 5px;
+      background: var(--ui-surface); border: 1px solid var(--border);
+      padding: 4px 8px; border-radius: 10px; direction: ltr;
+    }
+    .t-btn {
+      width: 28px; height: 28px; border-radius: 7px;
+      border: 1px solid rgba(255,255,255,0.12); background: #0c1022;
+      color: var(--cream); font-size: 0.78rem; cursor: pointer;
+      display: grid; place-items: center; transition: 0.18s;
+    }
+    .t-btn:hover { border-color: var(--gold); color: var(--gold); }
+    .t-disp {
+      font-family: 'JetBrains Mono', monospace; font-size: 0.98rem; font-weight: 800;
+      min-width: 58px; text-align: center; color: var(--gold);
+      padding: 2px 6px; border-radius: 6px; background: rgba(233,214,166,0.1);
+    }
+    .t-disp.warn { color: #fbbf24; background: rgba(245,158,11,0.2); }
+    .t-disp.danger { color: #fb7185; background: rgba(244,63,94,0.22); animation: pulse 1s infinite; }
+    @keyframes pulse { 50% { opacity: 0.45; } }
+
+    .tools { display: flex; align-items: center; gap: 6px; }
+    .tool-btn {
+      background: var(--ui-surface); color: var(--cream); border: 1px solid var(--border);
+      padding: 6px 11px; border-radius: 9px; font-size: 0.82rem; font-weight: 700;
+      cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; gap: 4px;
+      transition: 0.18s;
+    }
+    .tool-btn:hover { border-color: var(--gold); color: var(--gold); }
+
+    /* ================= STAGE VIEWPORT (1440 x 810 LTR SLIDES) ================= */
+    .stage-wrap {
+      flex: 1; min-height: 0; width: 100%;
+      display: flex; align-items: center; justify-content: center;
+      position: relative; overflow: hidden; background: #05070e;
+    }
+    .slide-scaler {
+      width: 1440px; height: 810px; position: relative;
+      transform-origin: center center;
+      box-shadow: 0 26px 85px rgba(0,0,0,0.8);
+      background: #070914; overflow: hidden; flex: none;
+      direction: ltr;
+    }
+    .slide {
+      position: absolute; inset: 0; width: 1440px; height: 810px;
+      background: var(--slide-bg); overflow: hidden;
+      opacity: 0; visibility: hidden; pointer-events: none;
+      transition: opacity 0.22s ease;
+      padding: 56px 76px 52px;
+      display: flex; flex-direction: column;
+      font-family: 'Space Grotesk', 'Segoe UI', sans-serif;
+      text-align: left;
+    }
+    .slide.active { opacity: 1; visibility: visible; pointer-events: auto; }
+
+    .glow-orb {
+      position: absolute; border-radius: 50%; filter: blur(85px);
+      pointer-events: none; z-index: 0; opacity: 0.24;
+    }
+    .wm-sym {
+      position: absolute; font-family: 'Playfair Display', serif; font-style: italic; font-weight: 700;
+      color: var(--gold); opacity: 0.045; pointer-events: none; z-index: 0; line-height: 1;
+    }
+    .slide-inner {
+      position: relative; z-index: 2;
+      flex: 1; display: flex; flex-direction: column;
+    }
+    .s-num-corner {
+      position: absolute; top: 22px; right: 32px; z-index: 5;
+      font-family: 'JetBrains Mono', monospace; font-size: 15px; font-weight: 800;
+      color: rgba(166,174,207,0.7); background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(165,192,255,0.16); padding: 4px 12px; border-radius: 999px;
+      direction: ltr;
+    }
+
+    /* ================= BOTTOM BAR (78-SLIDE SCRUBBER + JUMP) ================= */
+    .bottombar {
+      height: 52px; flex: none; background: var(--ui-bg);
+      border-top: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 14px; gap: 12px; z-index: 40;
+    }
+    .nav-btn {
+      background: var(--ui-surface); color: var(--cream); border: 1px solid var(--border);
+      padding: 6px 14px; border-radius: 9px; font-size: 0.85rem; font-weight: 800;
+      cursor: pointer; transition: 0.18s; flex: none;
+    }
+    .nav-btn:hover:not(:disabled) { border-color: var(--gold); color: var(--gold); }
+    .nav-btn:disabled { opacity: 0.35; cursor: not-allowed; }
+
+    .scrubber-wrap {
+      flex: 1; display: flex; align-items: center; gap: 12px; direction: ltr; max-width: 720px;
+    }
+    .slide-range {
+      flex: 1; accent-color: #e9d6a6; height: 6px; cursor: pointer;
+    }
+    .jump-box {
+      display: inline-flex; align-items: center; gap: 4px; direction: ltr;
+      font-family: 'JetBrains Mono', monospace; font-size: 0.86rem; color: var(--gold);
+      background: #0d1226; border: 1px solid var(--border); padding: 3px 8px; border-radius: 8px;
+    }
+    .jump-box input {
+      width: 40px; background: transparent; border: none; color: #fff;
+      font-family: 'JetBrains Mono', monospace; font-size: 0.88rem; font-weight: 800;
+      text-align: center; outline: none;
+    }
+
+    body.pure-mode .topbar, body.pure-mode .bottombar { display: none; }
+    .float-hud {
+      position: fixed; bottom: 14px; left: 16px; z-index: 60;
+      display: none; align-items: center; gap: 8px;
+      background: rgba(11, 15, 30, 0.84); border: 1px solid var(--border-gold);
+      border-radius: 10px; padding: 5px 10px; backdrop-filter: blur(8px);
+      font-family: 'JetBrains Mono', monospace; font-size: 0.82rem; color: var(--gold);
+      opacity: 0.45; transition: opacity 0.2s; direction: ltr;
+    }
+    .float-hud:hover { opacity: 1; }
+    body.pure-mode .float-hud { display: flex; }
+    .float-hud button {
+      background: transparent; border: 1px solid var(--border-gold);
+      color: var(--cream); border-radius: 6px; padding: 2px 7px; cursor: pointer;
+      font-family: 'Tajawal', sans-serif; font-size: 0.78rem;
+    }
+
+    .edge-nav {
+      position: absolute; top: 0; bottom: 0; width: 58px; z-index: 25;
+      display: flex; align-items: center; justify-content: center;
+      background: transparent; border: none; color: rgba(244,242,236,0.35);
+      font-size: 2.1rem; cursor: pointer; opacity: 0; transition: 0.2s;
+    }
+    .stage-wrap:hover .edge-nav { opacity: 1; }
+    .edge-nav:hover { color: var(--gold); }
+    .edge-nav.left { left: 0; }
+    .edge-nav.right { right: 0; }
+
+    /* Slide Index Drawer Modal */
+    .drawer-ov {
+      position: fixed; inset: 0; z-index: 90;
+      background: rgba(4, 6, 14, 0.86); backdrop-filter: blur(10px);
+      display: none; align-items: center; justify-content: center; padding: 18px;
+    }
+    .drawer-ov.open { display: flex; }
+    .drawer-box {
+      width: min(960px, 96vw); max-height: 86dvh; display: flex; flex-direction: column;
+      background: #0e1328; border: 1px solid var(--border-gold); border-radius: 22px;
+      padding: 20px; box-shadow: 0 28px 80px rgba(0,0,0,0.85);
+    }
+    .drawer-head {
+      display: flex; justify-content: space-between; align-items: center;
+      padding-bottom: 12px; margin-bottom: 14px; border-bottom: 1px solid var(--border);
+    }
+    .drawer-grid {
+      overflow-y: auto; display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+      gap: 8px; padding-right: 4px; direction: ltr;
+    }
+    .d-item {
+      text-align: left; background: #141a34; border: 1px solid var(--border);
+      border-radius: 10px; padding: 9px 11px; color: var(--cream); cursor: pointer;
+      display: flex; align-items: center; gap: 8px; transition: 0.16s;
+      font-family: 'Space Grotesk', sans-serif; font-size: 0.8rem;
+    }
+    .d-item:hover { border-color: var(--gold); }
+    .d-item.active { background: rgba(233,214,166,0.18); border-color: var(--gold); color: var(--gold); }
+    .d-num {
+      font-family: 'JetBrains Mono', monospace; font-weight: 800; font-size: 0.76rem;
+      color: var(--gold); background: rgba(233,214,166,0.12); padding: 2px 6px; border-radius: 6px;
+      flex: none;
+    }
+
+    @media (max-width: 720px) {
+      .brand-txt small { display: none; }
+      .brand-txt strong { font-size: 0.8rem; }
+      .tool-btn span.lbl { display: none; }
+      .edge-nav { display: none; }
+    }
+
+    /* ================= SLIDE DESIGN SYSTEM ================= */
+    .hero-h1 {
+      font-family: 'Playfair Display', Georgia, serif; font-weight: 700; line-height: 1.08;
+      background: linear-gradient(105deg, #ffffff 10%, var(--gold) 52%, var(--sky) 92%);
+      -webkit-background-clip: text; background-clip: text; color: transparent;
+    }
+    .s-title {
+      font-family: 'Playfair Display', Georgia, serif; font-weight: 700; line-height: 1.18; color: var(--cream);
+    }
+    .s-heading {
+      font-family: 'Playfair Display', Georgia, serif; font-size: 38px; font-weight: 700; color: var(--gold);
+      line-height: 1.25;
+    }
+    .glass-card {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 22px; padding: 28px 34px;
+      box-shadow: 0 18px 50px rgba(0,0,0,0.42), inset 0 1px 0 rgba(255,255,255,0.06);
+    }
+    .gold-card {
+      background: linear-gradient(135deg, rgba(233,214,166,0.12), rgba(56,189,248,0.07));
+      border: 1px solid var(--border-gold); border-radius: 22px;
+      padding: 26px 32px; box-shadow: 0 16px 42px rgba(0,0,0,0.36);
+    }
+    .eq-hero {
+      background: rgba(8, 12, 26, 0.82); border: 1.5px solid var(--border-gold);
+      border-radius: 20px; padding: 28px 40px; text-align: center; color: var(--gold);
+      display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 14px 38px rgba(0,0,0,0.45), 0 0 28px rgba(233,214,166,0.1);
+    }
+    .eq-box-full {
+      background: rgba(14, 19, 40, 0.78); border: 1px solid var(--border);
+      border-radius: 18px; padding: 20px 30px; text-align: center; color: var(--cream);
+    }
+    .card-lbl {
+      font-family: 'JetBrains Mono', monospace; font-size: 16px; font-weight: 800;
+      letter-spacing: 0.08em; text-transform: uppercase; color: var(--sky);
+    }
+    .card-lbl.gold { color: var(--gold); }
+    .card-lbl.mint { color: var(--mint); }
+    .card-lbl.lav { color: var(--lav); }
+
+    .txt-lg { font-size: 31px; font-weight: 600; line-height: 1.55; color: var(--cream); }
+    .txt-md { font-size: 26px; font-weight: 500; line-height: 1.55; color: var(--cream); }
+    .txt-sm { font-size: 22.5px; font-weight: 500; line-height: 1.5; color: var(--cream); }
+    .txt-xs { font-size: 20.5px; font-weight: 500; line-height: 1.48; color: var(--cream); }
+
+    .hl-gold { color: var(--gold); font-weight: 800; }
+    .hl-sky { color: var(--sky); font-weight: 800; }
+    .hl-lav { color: var(--lav); font-weight: 800; }
+    .hl-rose { color: var(--rose); font-weight: 800; }
+    .hl-mint { color: var(--mint); font-weight: 800; }
+
+    .data-tbl {
+      width: 100%; border-collapse: separate; border-spacing: 0;
+      background: var(--card); border: 1px solid var(--border-gold);
+      border-radius: 22px; overflow: hidden;
+    }
+    .data-tbl th {
+      background: rgba(233,214,166,0.14); color: var(--gold);
+      font-size: 26px; font-weight: 800; padding: 22px 26px;
+      text-align: center; border-bottom: 1px solid var(--border-gold);
+    }
+    .data-tbl td {
+      font-size: 28px; padding: 28px 26px; text-align: center;
+      border-bottom: 1px solid rgba(165,192,255,0.14); color: var(--cream);
+    }
+    .data-tbl tr:last-child td { border-bottom: none; }
+
+    /* KaTeX Polish for Dark Auditorium Theme */
+    .katex-display { margin: 0 !important; }
+    .katex { font-size: 1.04em !important; color: inherit; }
+  </style>
+</head>
+<body>
+  <div class="shell">
+
+    <!-- ================= TOP PRESENTER BAR ================= -->
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-ico">∫</div>
+        <div class="brand-txt">
+          <strong>Elliptic Integrals — فقرة عبد الرحمن الجرّاح</strong>
+          <small>ندوة إضاءات في علم الرياضيات • 11:50 – 12:25 (35 دقيقة • 78 شريحة)</small>
+        </div>
+      </div>
+
+      <div class="timer-box" aria-label="مؤقت الفقرة 35 دقيقة">
+        <button class="t-btn" onclick="SessionTimer.start()" title="تشغيل المؤقت (T)">▶</button>
+        <button class="t-btn" onclick="SessionTimer.pause()" title="إيقاف مؤقت">⏸</button>
+        <button class="t-btn" onclick="SessionTimer.reset()" title="إعادة ضبط 35:00">↺</button>
+        <span class="t-disp" id="timerDisplay">35:00</span>
+      </div>
+
+      <div class="tools">
+        <a class="tool-btn" href="../index.html">🏠 <span class="lbl">الرئيسية</span></a>
+        <button class="tool-btn" onclick="Deck.toggleDrawer()" title="فهرس الشرائح (G)">☰ <span class="lbl">الشرائح</span></button>
+        <button class="tool-btn" onclick="Deck.togglePure()" title="وضع العرض الصافي (H)">👁️ <span class="lbl">عرض صافي</span></button>
+        <button class="tool-btn" onclick="Deck.toggleFS()" title="ملء الشاشة (F)">⛶ <span class="lbl">ملء الشاشة</span></button>
+      </div>
+    </header>
+
+    <!-- ================= 1440 x 810 SLIDES STAGE ================= -->
+    <main class="stage-wrap" id="stageWrap">
+      <button class="edge-nav left" onclick="Deck.prev()" aria-label="Previous Slide">‹</button>
+      <button class="edge-nav right" onclick="Deck.next()" aria-label="Next Slide">›</button>
+
+      <div class="slide-scaler" id="slideScaler">
+        <section class="slide active" data-slide="0">
+  <div class="glow-orb" style="width:580px;height:580px;top:-130px;right:-80px;background:#6366f1;"></div>
+  <div class="glow-orb" style="width:460px;height:460px;bottom:-120px;left:-60px;background:#f59e0b;"></div>
+  <div class="wm-sym" style="font-size:560px;right:70px;bottom:-80px;">∫</div>
+  <div class="slide-inner" style="justify-content:center;align-items:center;text-align:center;gap:28px;">
+    <h1 class="hero-h1" style="font-size:108px;">Elliptic Integrals</h1>
+    <div style="width:260px;height:3px;background:linear-gradient(90deg,transparent,var(--gold),transparent);"></div>
+    <p style="font-size:38px;font-weight:700;color:var(--gold);letter-spacing:0.03em;">Abdulrahman AL Jarrah</p>
+  </div>
+</section><section class="slide" data-slide="1"><span class="s-num-corner">02 / 78</span>
+  <div class="glow-orb" style="width:460px;height:460px;top:-80px;right:-60px;background:#38bdf8;"></div>
+  <div class="slide-inner" style="justify-content:center;gap:30px;">
+    <h2 class="s-title" style="font-size:52px;color:var(--gold);">Elliptic Integrals — Types, Variables, and Definitions</h2>
+    <div class="glass-card" style="padding:40px 46px;display:flex;flex-direction:column;gap:24px;">
+      <p class="txt-lg">Elliptic integrals are categorized into three standard types: <span class="hl-sky">the first kind</span>, <span class="hl-gold">the second kind</span>, and <span class="hl-lav">the third kind</span>.</p>
+      <p class="txt-lg" style="color:var(--muted);font-style:italic;">Let’s define them one by one...</p>
+    </div>
+  </div>
+</section><section class="slide" data-slide="2"><span class="s-num-corner">03 / 78</span>
+  <div class="glow-orb" style="width:460px;height:460px;bottom:-100px;left:-60px;background:#f59e0b;"></div>
+  <div class="slide-inner" style="justify-content:center;gap:22px;">
+    <div class="s-heading">Equation of an ellipse :</div>
+    <div class="eq-hero">$$\frac{x^2}{a^2} + \frac{y^2}{b^2} = 1$$</div>
+    <div class="gold-card" style="padding:18px 30px;text-align:center;">
+      <span class="txt-md"><span class="hl-rose">$a$:</span> Longest axis &nbsp;,&nbsp; <span class="hl-sky">$b$:</span> Shorter axis</span>
+    </div>
+    <div class="glass-card" style="padding:28px 36px;display:flex;flex-direction:column;gap:16px;">
+      <p class="txt-md">We chose the positive part of the ellipse because we are usually located in the upper quadrant when calculating the length of a quarter arc.</p>
+      <p class="txt-md">At the end of the integration, the entire quarter is covered, and then we multiply or repeat if we need the full circumference of the ellipse.</p>
+      <p class="txt-md">If we need to calculate the arc length in a specific quarter, we take the corresponding region in the first quadrant and compute it.</p>
+    </div>
+  </div>
+</section><section class="slide" data-slide="3"><span class="s-num-corner">04 / 78</span>
+  <div class="glow-orb" style="width:520px;height:520px;top:120px;left:450px;background:#38bdf8;opacity:0.18;"></div>
+  <div class="slide-inner" style="justify-content:center;align-items:center;">
+    <div class="glass-card" style="padding:28px 42px;border-color:var(--border-gold);display:flex;justify-content:center;align-items:center;">
+      <svg viewBox="0 0 920 560" width="900" height="545" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <radialGradient id="elFill" cx="50%" cy="50%" r="55%">
+      <stop offset="0%" stop-color="#e9d6a6" stop-opacity="0.14"/>
+      <stop offset="100%" stop-color="#38bdf8" stop-opacity="0.04"/>
+    </radialGradient>
+    <filter id="elGlow" x="-15%" y="-15%" width="130%" height="130%">
+      <feGaussianBlur stdDeviation="4" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+  <!-- Soft subtle grid -->
+  <ellipse cx="460" cy="280" rx="390" ry="230" fill="url(#elFill)" stroke="#e9d6a6" stroke-width="3.4" filter="url(#elGlow)"/>
+  <!-- Dashed axes from center C to right & bottom -->
+  <line x1="460" y1="280" x2="850" y2="280" stroke="rgba(244,242,236,0.45)" stroke-width="2.4" stroke-dasharray="10 8"/>
+  <line x1="460" y1="280" x2="460" y2="510" stroke="rgba(244,242,236,0.45)" stroke-width="2.4" stroke-dasharray="10 8"/>
+  <!-- Semi-major axis a (crimson/rose, left vertex to center C) -->
+  <line x1="70" y1="280" x2="460" y2="280" stroke="#fb7185" stroke-width="6" stroke-linecap="round"/>
+  <!-- Semi-minor axis b (sky blue, center C to top vertex) -->
+  <line x1="460" y1="280" x2="460" y2="50" stroke="#38bdf8" stroke-width="6" stroke-linecap="round"/>
+  <!-- Key points: left vertex, F1, C, F2, top vertex -->
+  <circle cx="70" cy="280" r="8" fill="#f4f2ec" stroke="#fb7185" stroke-width="2.5"/>
+  <circle cx="145" cy="280" r="8" fill="#fde68a" stroke="#070914" stroke-width="2.5"/>
+  <circle cx="460" cy="280" r="8.5" fill="#f4f2ec" stroke="#e9d6a6" stroke-width="2.5"/>
+  <circle cx="775" cy="280" r="8" fill="#fde68a" stroke="#070914" stroke-width="2.5"/>
+  <circle cx="460" cy="50" r="8" fill="#f4f2ec" stroke="#38bdf8" stroke-width="2.5"/>
+  <!-- Labels matching original exactly -->
+  <text x="275" y="254" fill="#fb7185" font-size="64" font-style="italic" font-weight="700" font-family="Playfair Display, Georgia, serif">a</text>
+  <text x="480" y="182" fill="#38bdf8" font-size="64" font-style="italic" font-weight="700" font-family="Playfair Display, serif">b</text>
+  <text x="476" y="330" fill="#f4f2ec" font-size="44" font-style="italic" font-weight="700" font-family="Playfair Display, serif">C</text>
+  <text x="145" y="332" fill="#e9d6a6" font-size="38" font-style="italic" font-weight="700" text-anchor="middle" font-family="Playfair Display, serif">F<tspan dy="10" font-size="25" font-style="normal">1</tspan></text>
+  <text x="775" y="332" fill="#e9d6a6" font-size="38" font-style="italic" font-weight="700" text-anchor="middle" font-family="Playfair Display, serif">F<tspan dy="10" font-size="25" font-style="normal">2</tspan></text>
+</svg>
+    </div>
+  </div>
+</section><section class="slide" data-slide="4"><span class="s-num-corner">05 / 78</span>
+  <div class="glow-orb" style="width:480px;height:480px;top:-90px;left:-60px;background:#6366f1;"></div>
+  <div class="slide-inner" style="justify-content:center;gap:34px;">
+    <div class="s-heading">Riemann sums :</div>
+    <div class="eq-hero" style="font-size:44px;padding:42px 48px;">
+      $$\lim_{n\to\infty}\sum_{i=1}^{\infty} f(x_i)\cdot \Delta x = \int_{a}^{b} f(x)\,dx \;,\qquad \Delta x = \frac{b-a}{n}$$
+    </div>
+    <div style="width:100%;height:2px;background:linear-gradient(90deg,transparent,var(--gold),transparent);opacity:0.65;"></div>
+  </div>
+</section><section class="slide" data-slide="5"><span class="s-num-corner">06 / 78</span>
+  <div class="glow-orb" style="width:500px;height:500px;top:140px;left:460px;background:#38bdf8;opacity:0.18;"></div>
+  <div class="slide-inner" style="justify-content:center;align-items:center;">
+    <div class="eq-hero" style="font-size:54px;padding:52px 72px;">
+      $$ds = \sqrt{(x_2 - x_1)^2 + (y_2 - y_1)^2}$$
+    </div>
+  </div>
+</section><section class="slide" data-slide="6"><span class="s-num-corner">07 / 78</span>
+  <div class="glow-orb" style="width:500px;height:500px;top:140px;left:460px;background:#c4b0ff;opacity:0.18;"></div>
+  <div class="slide-inner" style="justify-content:center;align-items:center;">
+    <div class="eq-hero" style="font-size:40px;padding:48px 50px;">
+      $$s = s_1 + s_2 = \sqrt{(x_2 - x_1)^2 + (y_2 - y_1)^2} + \sqrt{(x_3 - x_2)^2 + (y_3 - y_2)^2}$$
+    </div>
+  </div>
+</section><section class="slide" data-slide="7"><span class="s-num-corner">08 / 78</span>
+  <div class="glow-orb" style="width:500px;height:500px;top:140px;left:460px;background:#e9d6a6;opacity:0.16;"></div>
+  <div class="slide-inner" style="justify-content:center;align-items:center;">
+    <div class="gold-card" style="padding:56px 110px;">
+      <div style="font-family:'Playfair Display',serif;font-style:italic;font-size:74px;font-weight:700;color:var(--gold);">And so on……</div>
+    </div>
+  </div>
+</section><section class="slide" data-slide="8"><span class="s-num-corner">09 / 78</span>
+  <div class="glow-orb" style="width:460px;height:460px;bottom:-90px;right:-60px;background:#38bdf8;"></div>
+  <div class="slide-inner" style="justify-content:center;gap:26px;">
+    <div class="eq-box-full" style="font-size:34px;">
+      $$ds = \sqrt{(\Delta x)^2 + (\Delta y)^2} = \Delta x \sqrt{1 + \left(\frac{\Delta y}{\Delta x}\right)^2}$$
+    </div>
+    <div class="eq-box-full" style="font-size:34px;">
+      $$s_n = \sum_{i=1}^{n} \sqrt{1 + \left(\frac{dy}{dx}\right)^2}\,\Delta x \;,\quad \text{for } x_i\;,\quad \Delta x = \frac{b-a}{n}$$
+    </div>
+    <div class="eq-hero" style="font-size:36px;padding:28px 36px;">
+      $$s = \lim_{\Delta x\to 0}\sum_{i=1}^{n}\sqrt{1 + \left(\frac{dy}{dx}\right)^2}\,\Delta x = \int_{a}^{b} \sqrt{1 + \left(\frac{dy}{dx}\right)^2}\,dx$$
+    </div>
+  </div>
+</section><section class="slide" data-slide="9"><span class="s-num-corner">10 / 78</span>
+  <div class="glow-orb" style="width:460px;height:460px;top:-80px;left:-60px;background:#c4b0ff;"></div>
+  <div class="slide-inner" style="justify-content:center;gap:26px;">
+    <div class="eq-box-full" style="font-size:36px;">
+      $$y = b\sqrt{1 - \frac{x^2}{a^2}}$$
+    </div>
+    <div class="eq-box-full" style="font-size:36px;">
+      $$\frac{dy}{dx} = \frac{-bx}{a^2\sqrt{1 - \frac{x^2}{a^2}}}$$
+    </div>
+    <div class="eq-hero" style="font-size:34px;padding:28px 34px;">
+      $$s = \int_{a}^{b} \sqrt{1 + \left(\frac{dy}{dx}\right)^2}\,dx = \int_{a}^{b} \sqrt{1 + \frac{b^2 x^2}{a^4\left(1 - \frac{x^2}{a^2}\right)}}\,dx$$
+    </div>
+  </div>
+</section><section class="slide" data-slide="10"><span class="s-num-corner">11 / 78</span>
+  <div class="glow-orb" style="width:460px;height:460px;bottom:-80px;right:-60px;background:#34d399;"></div>
+  <div class="slide-inner" style="justify-content:center;gap:34px;">
+    <div class="eq-box-full" style="font-size:33px;padding:34px;">
+      $$S = \int_{a}^{b} \sqrt{\frac{a^4 - a^2 x^2 + b^2 x^2}{a^4 - a^2 x^2}}\,dx = \int_{a}^{b} \sqrt{\frac{a^4 - x^2(a^2 - b^2)}{a^4\left(1 - \frac{x^2}{a^2}\right)}}\,dx$$
+    </div>
+    <div class="eq-hero" style="font-size:36px;padding:36px;">
+      $$= \int_{a}^{b} \frac{1}{a^2}\sqrt{\frac{a^4 - x^2(a^2 - b^2)}{1 - \frac{x^2}{a^2}}}\,dx$$
+    </div>
+  </div>
+</section><section class="slide" data-slide="11"><span class="s-num-corner">12 / 78</span>
+  <div class="glow-orb" style="width:460px;height:460px;top:-90px;right:-60px;background:#f59e0b;"></div>
+  <div class="slide-inner" style="justify-content:center;gap:18px;">
+    <div class="gold-card" style="padding:16px 28px;text-align:center;font-size:30px;">
+      $$x = a\sin(\theta) \;,\qquad dx = a\cos(\theta)\,d\theta$$
+    </div>
+    <div class="eq-box-full" style="font-size:26px;padding:22px 26px;">
+      $$s = \int_{a}^{b} \frac{1}{a^2}\sqrt{\frac{a^4 - x^2(a^2 - b^2)}{1 - \frac{x^2}{a^2}}}\,dx = \int_{\theta_1}^{\theta_2} \frac{1}{a}\sqrt{\frac{a^4 - a^4\sin^2\theta + a^2 b^2\sin^2\theta}{\cos^2\theta}}\,\cos\theta\,d\theta$$
+    </div>
+    <div class="eq-box-full" style="font-size:27px;padding:22px 26px;">
+      $$= \int_{\theta_1}^{\theta_2} \frac{1}{a}\sqrt{a^4\cos^2\theta + a^2 b^2\sin^2\theta}\,d\theta = \int_{\theta_1}^{\theta_2} a\sqrt{\cos^2\theta + \frac{b^2}{a^2}\sin^2\theta}\,d\theta$$
+    </div>
+    <div class="eq-hero" style="font-size:30px;padding:22px 26px;">
+      $$= \int_{\theta_1}^{\theta_2} a\sqrt{1 + \left(\frac{b^2}{a^2} - 1\right)\sin^2\theta}\,d\theta$$
+    </div>
+  </div>
+</section><section class="slide" data-slide="12"><span class="s-num-corner">13 / 78</span>
+  <div class="glow-orb" style="width:500px;height:500px;bottom:-90px;left:-60px;background:#38bdf8;"></div>
+  <div class="slide-inner" style="justify-content:center;gap:34px;">
+    <div class="eq-box-full" style="font-size:34px;padding:34px;">
+      $$= \int_{\theta_1}^{\theta_2} a\sqrt{1 - \left(1 - \frac{b^2}{a^2}\right)\sin^2\theta}\,d\theta \;,\qquad \text{take }\; k^2 = 1 - \frac{b^2}{a^2}$$
+    </div>
+    <div class="eq-hero" style="font-size:38px;padding:40px;color:var(--mint);">
+      $$s = \int_{\theta_1}^{\theta_2} a\sqrt{1 - k^2\sin^2\theta}\,d\theta \qquad \cdots\cdots\cdots\; \text{second kind}$$
+    </div>
+  </div>
+</section><section class="slide" data-slide="13"><span class="s-num-corner">14 / 78</span>
+  <div class="glow-orb" style="width:460px;height:460px;top:-80px;left:-60px;background:#c4b0ff;"></div>
+  <div class="slide-inner" style="justify-content:center;gap:14px;">
+    <div class="eq-box-full" style="font-size:25px;padding:14px 24px;">
+      $$ds = \sqrt{(\Delta x)^2 + (\Delta y)^2} \quad\text{or}\quad ds = \sqrt{(dx)^2 + (dy)^2}$$
+    </div>
+    <div class="glass-card" style="padding:14px 24px;display:flex;justify-content:space-around;flex-wrap:wrap;gap:16px;font-size:24px;">
+      <span>$x = x(\theta),\; y = y(\theta)$</span>
+      <span>$dx = x'(\theta)\,d\theta,\; dy = y'(\theta)\,d\theta$</span>
+      <span>$x = a\sin(\theta),\; y = b\cos(\theta)$</span>
+    </div>
+    <div class="eq-box-full" style="font-size:24px;padding:16px 24px;">
+      $$ds = \sqrt{(x'(\theta)\,d\theta)^2 + (y'(\theta)\,d\theta)^2} = \sqrt{(x'(\theta))^2 + (y'(\theta))^2}\,d\theta$$
+    </div>
+    <div class="eq-box-full" style="font-size:25px;padding:16px 24px;">
+      $$= \sqrt{(a\sin(\theta))^2 + (b\cos(\theta))^2} = a\sqrt{1 - k^2\sin^2\theta}\,d\theta$$
+    </div>
+    <div class="eq-box-full" style="font-size:26px;padding:14px 24px;">
+      $$\frac{d\theta}{ds} = \frac{1}{a\sqrt{1 - k^2\sin^2\theta}}$$
+    </div>
+    <div class="eq-hero" style="font-size:29px;padding:18px 28px;color:var(--sky);">
+      $$\theta(s) = \int_{0}^{s} \frac{1}{a\sqrt{1 - k^2\sin^2\theta}}\,d\theta \qquad \cdots\cdots\cdots\; \text{first kind}$$
+    </div>
+  </div>
+</section><section class="slide" data-slide="14"><span class="s-num-corner">15 / 78</span>
+  <div class="glow-orb" style="width:460px;height:460px;bottom:-90px;right:-60px;background:#fb7185;"></div>
+  <div class="slide-inner" style="justify-content:center;gap:16px;">
+    <div class="glass-card" style="padding:20px 28px;">
+      <p class="txt-sm">There are more complex problems, such as a particle constrained to angular motion with internal resistance, or electrical circuits with an additional coefficient, or radical solutions that require additional conditions.</p>
+    </div>
+    <div class="eq-box-full" style="font-size:27px;padding:14px 24px;">
+      $$\frac{ds}{d\theta} = a\sqrt{1 - k^2\sin^2\theta}\,(1 - n\sin(\theta))$$
+    </div>
+    <div class="eq-box-full" style="font-size:27px;padding:14px 24px;">
+      $$\frac{d\theta}{ds} = \frac{1}{a\sqrt{1 - k^2\sin^2\theta}\,(1 - n\sin^2(\theta))}$$
+    </div>
+    <div class="eq-hero" style="font-size:29px;padding:18px 28px;color:var(--lav);">
+      $$\theta(s) = \int_{0}^{s} \frac{1}{a\sqrt{1 - k^2\sin^2\theta}\,(1 - n\sin^2(\theta))}\,d\theta \qquad \cdots\cdots\cdots\; \text{the third kind}$$
+    </div>
+    <div class="gold-card" style="padding:18px 28px;">
+      <p class="txt-sm">Thus, the third kind is a modification of the first kind, multiplied by a correction factor under the square root, with the variable $(1 - n\sin(\theta))$ introduced due to a physical or geometric condition.</p>
+    </div>
+  </div>
+</section><section class="slide" data-slide="15"><span class="s-num-corner">16 / 78</span>
+  <div class="glow-orb" style="width:520px;height:520px;top:140px;left:450px;background:#6366f1;opacity:0.2;"></div>
+  <div class="slide-inner" style="justify-content:center;align-items:center;">
+    <div class="gold-card" style="padding:56px 68px;max-width:1180px;text-align:center;">
+      <p style="font-size:38px;font-weight:700;line-height:1.6;color:var(--cream);">
+        We now turn to studying the <span class="hl-gold">three types of elliptic integrals</span>, discussing how to handle each type, and whether they should be evaluated <span class="hl-sky">exactly</span> or <span class="hl-mint">approximated</span>.
+      </p>
+    </div>
+  </div>
+</section><section class="slide" data-slide="16"><span class="s-num-corner">17 / 78</span>
+  <div class="glow-orb" style="width:460px;height:460px;top:-80px;right:-60px;background:#38bdf8;"></div>
+  <div class="slide-inner" style="justify-content:center;gap:20px;">
+    <div class="s-heading" style="color:var(--sky);">1. Elliptic Integral of the First Kind.</div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:24px;">
+      <div class="glass-card" style="padding:24px 28px;text-align:center;">
+        <div class="card-lbl">Incomplete form:</div>
+        <div style="font-size:29px;margin-top:12px;">$$F(\phi, k) = \int_{0}^{\phi} \frac{d\theta}{\sqrt{1 - k^2\sin^2\theta}}$$</div>
+      </div>
+      <div class="gold-card" style="padding:24px 28px;text-align:center;">
+        <div class="card-lbl gold">Complete form:</div>
+        <div style="font-size:28px;margin-top:12px;">$$K(k) = F\!\left(\frac{\pi}{2}, k\right) = \int_{0}^{\frac{\pi}{2}} \frac{d\theta}{\sqrt{1 - k^2\sin^2\theta}}$$</div>
+      </div>
+    </div>
+    <div class="glass-card" style="padding:24px 34px;display:flex;flex-direction:column;gap:10px;">
+      <div class="card-lbl gold" style="margin-bottom:4px;">Variables:</div>
+      <p class="txt-sm">• $\phi$: amplitude (angle), domain: $0 \le \phi \le \frac{\pi}{2}$</p>
+      <p class="txt-sm">• $k$: modulus (parameter), domain: $0 \le k < 1$</p>
+      <p class="txt-sm">• $K(k)$: complete elliptic integral of the first kind</p>
+      <p class="txt-sm">• $F(\phi, k)$: incomplete elliptic integral of the first kind</p>
+    </div>
+  </div>
+</section><section class="slide" data-slide="17"><span class="s-num-corner">18 / 78</span>
+  <div class="glow-orb" style="width:460px;height:460px;top:-80px;left:-60px;background:#34d399;"></div>
+  <div class="slide-inner" style="justify-content:center;gap:20px;">
+    <div class="s-heading" style="color:var(--mint);">2. Elliptic Integral of the Second Kind.</div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:24px;">
+      <div class="glass-card" style="padding:24px 28px;text-align:center;">
+        <div class="card-lbl mint">Incomplete form:</div>
+        <div style="font-size:29px;margin-top:12px;">$$E(\phi, k) = \int_{0}^{\phi} \sqrt{1 - k^2\sin^2\theta}\,d\theta$$</div>
+      </div>
+      <div class="gold-card" style="padding:24px 28px;text-align:center;">
+        <div class="card-lbl gold">Complete form:</div>
+        <div style="font-size:28px;margin-top:12px;">$$E(k) = E\!\left(\frac{\pi}{2}, k\right) = \int_{0}^{\frac{\pi}{2}} \sqrt{1 - k^2\sin^2\theta}\,d\theta$$</div>
+      </div>
+    </div>
+    <div class="glass-card" style="padding:24px 34px;display:flex;flex-direction:column;gap:10px;">
+      <div class="card-lbl gold" style="margin-bottom:4px;">Variables same as in the first kind:</div>
+      <p class="txt-sm">• $\phi$: amplitude (angle), domain: $0 \le \phi \le \frac{\pi}{2}$</p>
+      <p class="txt-sm">• $k$: modulus (parameter), domain: $0 \le k < 1$</p>
+      <p class="txt-sm">• $E(k)$: complete elliptic integral of the second kind</p>
+      <p class="txt-sm">• $E(\phi, k)$: incomplete elliptic integral of the second kind</p>
+    </div>
+  </div>
+</section><section class="slide" data-slide="18"><span class="s-num-corner">19 / 78</span>
+  <div class="glow-orb" style="width:460px;height:460px;bottom:-80px;right:-60px;background:#c4b0ff;"></div>
+  <div class="slide-inner" style="justify-content:center;gap:18px;">
+    <div class="s-heading" style="color:var(--lav);">3. Elliptic Integral of the Third Kind</div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:22px;">
+      <div class="glass-card" style="padding:22px 24px;text-align:center;">
+        <div class="card-lbl lav">Incomplete form:</div>
+        <div style="font-size:25px;margin-top:10px;">$$\Pi(n; \phi, k) = \int_{0}^{\phi} \frac{d\theta}{(1 - n\sin^2\theta)\sqrt{1 - k^2\sin^2\theta}}$$</div>
+      </div>
+      <div class="gold-card" style="padding:22px 24px;text-align:center;">
+        <div class="card-lbl gold">Complete form:</div>
+        <div style="font-size:24px;margin-top:10px;">$$\Pi(n; k) = \Pi\!\left(n; \frac{\pi}{2}, k\right) = \int_{0}^{\frac{\pi}{2}} \frac{d\theta}{(1 - n\sin^2\theta)\sqrt{1 - k^2\sin^2\theta}}$$</div>
+      </div>
+    </div>
+    <div class="glass-card" style="padding:20px 34px;display:flex;flex-direction:column;gap:8px;">
+      <div class="card-lbl gold" style="margin-bottom:2px;">Variables:</div>
+      <p class="txt-sm">• $\phi$: amplitude (angle), domain: $0 \le \phi \le \frac{\pi}{2}$</p>
+      <p class="txt-sm">• $k$: modulus (parameter), domain: $0 \le k < 1$</p>
+      <p class="txt-sm">• $n \in \mathbb{R}$: characteristic (or parameter of the pole)</p>
+      <p class="txt-sm">• $\Pi(n; k)$: complete elliptic integral of the third kind</p>
+      <p class="txt-sm">• $\Pi(n; \phi, k)$: incomplete elliptic integral of the third kind</p>
+    </div>
+  </div>
+</section><section class="slide" data-slide="19"><span class="s-num-corner">20 / 78</span>
+  <div class="glow-orb" style="width:460px;height:460px;top:-80px;left:-60px;background:#f59e0b;"></div>
+  <div class="slide-inner" style="justify-content:center;gap:28px;">
+    <div class="s-heading">What is “Complete” versus “Incomplete”?</div>
+    <div class="glass-card" style="padding:36px 44px;display:flex;flex-direction:column;gap:24px;">
+      <p class="txt-lg">An elliptic integral is called <span class="hl-sky">incomplete</span> if the upper limit of integration is a variable angle $\phi$, with $\phi < \frac{\pi}{2}$.</p>
+      <p class="txt-lg">It is called <span class="hl-gold">complete</span> if the upper limit is $\phi = \frac{\pi}{2}$.</p>
+    </div>
+    <div class="gold-card" style="padding:26px 40px;">
+      <p class="txt-md" style="color:var(--gold);">This terminology comes from the geometry of ellipses and the complete quarter-arc.</p>
+    </div>
+  </div>
+</section><section class="slide" data-slide="20"><span class="s-num-corner">21 / 78</span>
+  <div class="glow-orb" style="width:480px;height:480px;bottom:-90px;left:-60px;background:#38bdf8;"></div>
+  <div class="slide-inner" style="justify-content:center;gap:28px;">
+    <div class="s-heading">Summary Table</div>
+    <table class="data-tbl">
+      <thead>
+        <tr>
+          <th>Kind</th>
+          <th>Integral Form</th>
+          <th>Complete When</th>
+          <th>Variables</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td style="color:var(--sky);font-weight:800;">1st</td>
+          <td>$F(\phi, k)$</td>
+          <td>$K(k) \to \phi = \dfrac{\pi}{2}$</td>
+          <td>$\phi, k$</td>
+        </tr>
+        <tr>
+          <td style="color:var(--mint);font-weight:800;">2nd</td>
+          <td>$E(\phi, k)$</td>
+          <td>$E(k) \to \phi = \dfrac{\pi}{2}$</td>
+          <td>$\phi, k$</td>
+        </tr>
+        <tr>
+          <td style="color:var(--lav);font-weight:800;">3rd</td>
+          <td>$\Pi(n; \phi, k)$</td>
+          <td>$\Pi(n; k) \to \phi = \dfrac{\pi}{2}$</td>
+          <td>$\phi, k, n$</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section><section class="slide" data-slide="21"><span class="s-num-corner">22 / 78</span>
+  <div class="glow-orb" style="width:460px;height:460px;top:-90px;right:-60px;background:#6366f1;"></div>
+  <div class="slide-inner" style="justify-content:center;gap:12px;">
+    <div class="s-heading" style="font-size:32px;">Formula we will need:</div>
+    <div class="glass-card" style="padding:22px 32px;display:flex;flex-direction:column;gap:10px;font-size:23px;">
+      <div>$I(n) = \int \sin^{2n}\theta\,d\theta$</div>
+      <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;">
+        <span>$I(n) = \int \sin^{2n-1}\theta\,\sin\theta\,d\theta \;,\quad \text{by parts}\dots$</span>
+        <span style="color:var(--sky);">$u = \sin^{2n-1}\theta\;,\quad dv = \sin\theta\,d\theta$</span>
+      </div>
+      <div style="text-align:right;color:var(--lav);">$du = (2n-1)\sin^{2n-2}\theta\cos\theta\,d\theta\;,\quad v = -\cos\theta$</div>
+      <div>$I(n) = -\cos\theta\sin^{2n-1}\theta + (2n-1)\int \sin^{2n-2}\theta\cos^2\theta\,d\theta$</div>
+      <div>$I(n) = -\cos\theta\sin^{2n-1}\theta + (2n-1)\int \sin^{2n-2}\theta(1 - \sin^2\theta)\,d\theta$</div>
+      <div>$I(n) = -\cos\theta\sin^{2n-1}\theta + (2n-1)\int \sin^{2n-2}\theta\,d\theta - (2n-1)\int \sin^{2n}\theta\,d\theta$</div>
+      <div>$I(n) = -\cos\theta\sin^{2n-1}\theta + (2n-1)\,I(n-1) - (2n-1)\,I(n)$</div>
+      <div>$2n\,I(n) = -\cos\theta\sin^{2n-1}\theta + (2n-1)\,I(n-1)$</div>
+    </div>
+    <div class="eq-hero" style="font-size:28px;padding:16px 28px;">
+      $$I(n) = -\frac{1}{2n}\cos\theta\sin^{2n-1}\theta + \frac{2n-1}{2n}\,I(n-1) \qquad \cdots\cdots\; (*)$$
+    </div>
+  </div>
+</section><section class="slide" data-slide="22"><span class="s-num-corner">23 / 78</span>
+  <div class="glow-orb" style="width:460px;height:460px;bottom:-90px;left:-60px;background:#34d399;"></div>
+  <div class="slide-inner" style="justify-content:center;gap:18px;">
+    <div class="s-heading">Application: &nbsp; $\displaystyle\int_{0}^{\frac{\pi}{2}} \sin^8\theta\,d\theta$</div>
+    <div class="glass-card" style="padding:28px 40px;display:flex;flex-direction:column;gap:18px;font-size:29px;">
+      <div>$I(0) = \displaystyle\int_{0}^{\frac{\pi}{2}} \sin^0\theta\,d\theta = \int_{0}^{\frac{\pi}{2}} 1\,d\theta = \frac{\pi}{2}$</div>
+      <div>$I(1) = \dfrac{1}{2}\,I(0) = \dfrac{1}{2}\cdot\dfrac{\pi}{2} = \dfrac{\pi}{4}$</div>
+      <div>$I(2) = \dfrac{3}{4}\,I(1) = \dfrac{3}{4}\cdot\dfrac{\pi}{4} = \dfrac{3\pi}{16}$</div>
+      <div>$I(3) = \dfrac{5}{6}\,I(2) = \dfrac{5}{6}\cdot\dfrac{3\pi}{16} = \dfrac{15\pi}{96} = \dfrac{5\pi}{32}$</div>
+      <div style="color:var(--mint);font-weight:700;">$I(4) = \dfrac{7}{8}\,I(3) = \dfrac{35\pi}{256}$</div>
+    </div>
+  </div>
+</section><section class="slide" data-slide="23"><span class="s-num-corner">24 / 78</span>
+  <div class="glow-orb" style="width:480px;height:480px;top:-90px;right:-60px;background:#f59e0b;"></div>
+  <div class="slide-inner" style="justify-content:center;gap:32px;">
+    <div class="s-heading">Binomial Theorem :</div>
+    <div class="eq-box-full" style="font-size:38px;padding:36px;">
+      $$(a + b)^n = \sum_{k=0}^{n} C(n, k)\,a^{n-k}\,b^k \;,\qquad n \text{ is integer}$$
+    </div>
+    <div class="eq-hero" style="font-size:38px;padding:36px;">
+      $$(a + b)^n = \sum_{k=0}^{\infty} C(n, k)\,a^{n-k}\,b^k \;,\qquad n \text{ is not integer}$$
+    </div>
+  </div>
+</section><section class="slide" data-slide="24"><span class="s-num-corner">25 / 78</span>
+  <div class="glow-orb" style="width:460px;height:460px;bottom:-90px;left:-60px;background:#38bdf8;"></div>
+  <div class="slide-inner" style="justify-content:center;gap:22px;">
+    <div class="s-heading">we will need :</div>
+    <div class="glass-card" style="padding:30px 42px;display:flex;flex-direction:column;gap:16px;font-size:29px;">
+      <div>$(2n)! = (2n)(2n-1)(2n-2)\cdots(3)(2)(1)$</div>
+      <div>$(2n)! = \big((1)(3)(5)\cdots(2n-1)\big)\big((2)(4)(6)\cdots(2n)\big)$</div>
+      <div>$(2n)! = \big((1)(3)(5)\cdots(2n-1)\big)\,2^n(1)(2)(3)\cdots(n)$</div>
+      <div>$(2n)! = \big((1)(3)(5)\cdots(2n-1)\big)\,2^n\,(n)!$</div>
+    </div>
+    <div class="eq-hero" style="font-size:34px;padding:24px 36px;">
+      $$(1)(3)(5)\cdots(2n-1) = \frac{(2n)!}{2^n\,(n)!} \qquad \text{(we will use it now)}$$
+    </div>
+  </div>
+</section><section class="slide" data-slide="25"><span class="s-num-corner">26 / 78</span>
+  <div class="glow-orb" style="width:460px;height:460px;top:-90px;left:-60px;background:#c4b0ff;"></div>
+  <div class="slide-inner" style="justify-content:center;">
+    <div class="glass-card" style="padding:24px 38px;display:flex;flex-direction:column;gap:15px;font-size:26px;">
+      <div>$C(r, n) = \dfrac{r!}{n!(r-n)!} = \dfrac{r(r-1)(r-2)\cdots(r-n+1)}{n!}$</div>
+      <div>$C\!\left(-\dfrac{1}{2}, n\right) = \dfrac{\left(-\frac{1}{2}\right)\left(-\frac{3}{2}\right)\left(-\frac{5}{2}\right)\cdots\left(-\frac{1}{2}-n+1\right)}{n!}$</div>
+      <div>$C\!\left(-\dfrac{1}{2}, n\right) = \dfrac{\left(\frac{1}{2}\right)\left(\frac{3}{2}\right)\left(\frac{5}{2}\right)\cdots\left(n-\frac{1}{2}\right)}{n!}(-1)^n$</div>
+      <div>$C\!\left(-\dfrac{1}{2}, n\right) = \dfrac{\left(\frac{1}{2}\right)\left(\frac{3}{2}\right)\left(\frac{5}{2}\right)\cdots\left(\frac{2n-1}{2}\right)}{n!}(-1)^n$</div>
+      <div>$C\!\left(-\dfrac{1}{2}, n\right) = \dfrac{(1)(3)(5)\cdots(2n-1)}{2^n\,n!}(-1)^n$</div>
+      <div style="color:var(--gold);">$C\!\left(-\dfrac{1}{2}, n\right) = \dfrac{\frac{(2n)!}{2^n\,n!}}{2^n\,n!}(-1)^n = \dfrac{(2n)!}{4^n\,(n!)^2}(-1)^n$</div>
+    </div>
+  </div>
+</section><section class="slide" data-slide="26"><span class="s-num-corner">27 / 78</span>
+  <div class="glow-orb" style="width:540px;height:540px;top:120px;left:450px;background:#f59e0b;opacity:0.2;"></div>
+  <div class="slide-inner" style="justify-content:center;align-items:center;">
+    <div class="eq-hero" style="font-size:56px;padding:56px 84px;">
+      $$C\!\left(-\frac{1}{2}, n\right) = \frac{(2n)!}{4^n\,(n!)^2}\,(-1)^n$$
+    </div>
+  </div>
+</section><section class="slide" data-slide="27"><span class="s-num-corner">28 / 78</span>
+  <div class="glow-orb" style="width:460px;height:460px;top:-80px;right:-60px;background:#38bdf8;"></div>
+  <div class="slide-inner" style="justify-content:center;gap:24px;">
+    <div class="s-heading" style="color:var(--sky);">Approximation of the 1st kind of elliptic integrals</div>
+    <div class="eq-box-full" style="font-size:28px;padding:24px;">
+      $$\frac{1}{\sqrt{1-x}} = (1-x)^{-\frac{1}{2}} = \sum_{n=0}^{\infty} C\!\left(-\frac{1}{2}, n\right)(-x)^n = \sum_{n=0}^{\infty} \frac{(2n)!}{(n!)^2\,4^n}\,x^n \;,\quad |x| < 1$$
+    </div>
+    <div class="eq-box-full" style="font-size:32px;padding:22px;">
+      $$\frac{1}{\sqrt{1-x}} = \sum_{n=0}^{\infty} C(2n, n)\,\frac{x^n}{4^n}$$
+    </div>
+    <div class="eq-hero" style="font-size:27px;padding:26px;">
+      $$x = k^2\sin^2\theta \;,\quad \frac{1}{\sqrt{1 - k^2\sin^2\theta}} = \sum_{n=0}^{\infty} C(2n, n)\,\frac{(k^2\sin^2\theta)^n}{4^n} = \sum_{n=0}^{\infty} C(2n, n)\,\frac{k^{2n}\sin^{2n}\theta}{4^n}$$
+    </div>
+  </div>
+</section><section class="slide" data-slide="28"><span class="s-num-corner">29 / 78</span>
+  <div class="glow-orb" style="width:460px;height:460px;bottom:-90px;left:-60px;background:#38bdf8;"></div>
+  <div class="slide-inner" style="justify-content:center;gap:18px;">
+    <div class="glass-card" style="padding:24px 32px;display:flex;flex-direction:column;gap:14px;font-size:24px;">
+      <div>$\displaystyle\int_{0}^{\phi} \frac{1}{\sqrt{1 - k^2\sin^2\theta}}\,d\theta = \int_{0}^{\phi} \sum_{n=0}^{\infty} C(2n, n)\,\frac{k^{2n}\sin^{2n}\theta}{4^n}\,d\theta$</div>
+      <div>$\displaystyle = \sum_{n=0}^{\infty} C(2n, n)\,\frac{k^{2n}\int_{0}^{\phi} \sin^{2n}\theta\,d\theta}{4^n} \;,\qquad I(n) = \int_{0}^{\phi} \sin^{2n}\theta\,d\theta$</div>
+      <div style="color:var(--gold);">$\displaystyle = I(0) + \frac{C(2,1)\cdot k^2 I(1)}{4} + \frac{C(4,2)\cdot k^4 I(2)}{4^2} + \frac{C(6,3)\cdot k^6 I(3)}{4^3} + \dots$</div>
+    </div>
+    <div class="gold-card" style="padding:22px 30px;display:flex;flex-direction:column;gap:10px;">
+      <p class="txt-sm"><strong class="hl-gold">Notes:</strong> It is not necessary to calculate the exact value, because we calculate an approximate value, so we calculate the first three or four terms, and the closer we want to get, the more terms we calculate. For example, if $k$ is close to $0$, we need a few terms (for example, two or three terms), and if it is close to $1$, we will need more terms.</p>
+      <p class="txt-sm">It also depends on the degree of accuracy required. If you want an approximation to three decimal places, 3 or 4 terms are usually sufficient if $k < 0.7$. For accuracy up to 5 or 6 decimal places, you need approximately 5 to 8 terms, depending on the value of $k$.</p>
+    </div>
+  </div>
+</section><section class="slide" data-slide="29"><span class="s-num-corner">30 / 78</span>
+  <div class="glow-orb" style="width:460px;height:460px;top:-80px;left:-60px;background:#34d399;"></div>
+  <div class="slide-inner" style="justify-content:center;gap:22px;">
+    <div class="s-heading" style="color:var(--mint);">Approximation of the 2nd kind of elliptic integrals</div>
+    <div class="eq-box-full" style="font-size:28px;padding:22px;">
+      $$\sqrt{1-x} = (1-x)^{\frac{1}{2}} = \sum_{n=0}^{\infty} C\!\left(\frac{1}{2}, n\right)(-x)^n = \sum_{n=0}^{\infty} C\!\left(\frac{1}{2}, n\right)(-1)^n x^n \;,\quad |x|<1$$
+    </div>
+    <div class="eq-box-full" style="font-size:30px;padding:20px;">
+      $$\sqrt{1-x} = \sum_{n=0}^{\infty} C\!\left(\frac{1}{2}, n\right)(-1)^n x^n$$
+    </div>
+    <div class="eq-hero" style="font-size:27px;padding:24px;">
+      $$x = k^2\sin^2\theta \;,\quad \sqrt{1 - k^2\sin^2\theta} = \sum_{n=0}^{\infty} C\!\left(\frac{1}{2}, n\right)(-1)^n (k^2\sin^2\theta)^n = \sum_{n=0}^{\infty} C\!\left(\frac{1}{2}, n\right)(-1)^n k^{2n}\sin^{2n}\theta$$
+    </div>
+  </div>
+</section><section class="slide" data-slide="30"><span class="s-num-corner">31 / 78</span>
+  <div class="glow-orb" style="width:460px;height:460px;bottom:-80px;right:-60px;background:#34d399;"></div>
+  <div class="slide-inner" style="justify-content:center;gap:22px;">
+    <div class="glass-card" style="padding:28px 34px;display:flex;flex-direction:column;gap:20px;font-size:25px;">
+      <div>$\displaystyle\int_{0}^{\phi} \sqrt{1 - k^2\sin^2\theta}\,d\theta = \int_{0}^{\phi} \sum_{n=0}^{\infty} C\!\left(\frac{1}{2}, n\right)(-1)^n k^{2n}\sin^{2n}\theta\,d\theta$</div>
+      <div>$\displaystyle = \sum_{n=0}^{\infty} C\!\left(\frac{1}{2}, n\right)(-1)^n k^{2n}\int_{0}^{\phi} \sin^{2n}\theta\,d\theta \;,\qquad I(n) = \int_{0}^{\phi} \sin^{2n}\theta\,d\theta$</div>
+      <div style="color:var(--mint);font-size:24px;">$= C\!\left(\frac{1}{2},0\right)I(0) - C\!\left(\frac{1}{2},1\right)k^2 I(1) + C\!\left(\frac{1}{2},2\right)k^4 I(2) - C\!\left(\frac{1}{2},3\right)k^6 I(3) + C\!\left(\frac{1}{2},4\right)k^8 I(4) - \dots$</div>
+    </div>
+    <div class="gold-card" style="padding:22px 32px;">
+      <p class="txt-md" style="color:var(--gold);">Also, for the accuracy of the approximation, we use the notes we used in the first type.</p>
+    </div>
+  </div>
+</section><section class="slide" data-slide="31"><span class="s-num-corner">32 / 78</span>
+  <div class="glow-orb" style="width:460px;height:460px;top:-80px;right:-60px;background:#c4b0ff;"></div>
+  <div class="slide-inner" style="justify-content:center;gap:16px;">
+    <div class="s-heading" style="color:var(--lav);">Approximation of the 3rd kind of elliptic integrals</div>
+    <div class="glass-card" style="padding:24px 34px;display:flex;flex-direction:column;gap:14px;font-size:26px;">
+      <div>$\dfrac{1}{1-x} = 1 + x + x^2 + x^3 + \dots$</div>
+      <div style="color:var(--sky);">$\dfrac{1}{1 - n\sin^2\theta} = 1 + n\sin^2\theta + n^2\sin^4\theta + \dots$</div>
+      <div style="color:var(--gold);">$\dfrac{1}{\sqrt{1 - k^2\sin^2\theta}} = 1 + \dfrac{1}{2}k^2\sin^2\theta + \dfrac{3}{8}k^4\sin^4\theta + \dots$</div>
+    </div>
+    <div class="eq-hero" style="font-size:25px;padding:22px 28px;flex-direction:column;gap:12px;">
+      <div>$\displaystyle \Pi(n; \phi, k) = \int_{0}^{\phi} \frac{d\theta}{(1 - n\sin^2\theta)\sqrt{1 - k^2\sin^2\theta}}$</div>
+      <div>$\displaystyle = \int_{0}^{\phi} \left(1 + n\sin^2\theta + n^2\sin^4\theta + \dots\right)\left(1 + \frac{1}{2}k^2\sin^2\theta + \frac{3}{8}k^4\sin^4\theta + \dots\right)d\theta$</div>
+    </div>
+  </div>
+</section><section class="slide" data-slide="32"><span class="s-num-corner">33 / 78</span>
+  <div class="glow-orb" style="width:460px;height:460px;bottom:-80px;left:-60px;background:#c4b0ff;"></div>
+  <div class="slide-inner" style="justify-content:center;gap:22px;">
+    <div class="eq-box-full" style="font-size:28px;padding:22px;">
+      $$= \int_{0}^{\phi} \left(\sum_{i=0}^{\infty} n^i\sin^{2i}\theta\right)\left(\sum_{j=0}^{\infty} C(2j, j)\,k^{2j}\,4^{-j}\,\sin^{2j}\theta\right) d\theta$$
+    </div>
+    <div class="eq-box-full" style="font-size:29px;padding:22px;">
+      $$= \int_{0}^{\phi} \sum_{i=0}^{\infty}\sum_{j=0}^{\infty} n^i\,k^{2j}\,4^{-j}\,C(2j, j)\,\sin^{2(i+j)}\theta\,d\theta$$
+    </div>
+    <div class="eq-box-full" style="font-size:29px;padding:22px;">
+      $$= \sum_{i=0}^{\infty}\sum_{j=0}^{\infty} n^i\,k^{2j}\,4^{-j}\,C(2j, j)\int_{0}^{\phi} \sin^{2(i+j)}\theta\,d\theta$$
+    </div>
+    <div class="eq-hero" style="font-size:34px;padding:24px;color:var(--lav);">
+      $$= \sum_{i=0}^{\infty}\sum_{j=0}^{\infty} n^i\,k^{2j}\,4^{-j}\,C(2j, j)\,I(i+j)$$
+    </div>
+  </div>
+</section><section class="slide" data-slide="33"><span class="s-num-corner">34 / 78</span>
+  <div class="glow-orb" style="width:460px;height:460px;top:-80px;right:-60px;background:#38bdf8;"></div>
+  <div class="slide-inner" style="justify-content:center;gap:20px;">
+    <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px;">
+      <div class="s-heading" style="color:var(--sky);">Example 1: &nbsp; $\displaystyle\int_{0}^{1} \frac{dx}{\sqrt{1 - \frac{5}{4}x^2 + \frac{1}{4}x^4}}$</div>
+      <div class="gold-card" style="padding:12px 24px;font-size:24px;">$x = \sin\theta \;,\quad dx = \cos\theta\,d\theta$</div>
+    </div>
+    <div class="glass-card" style="padding:26px 34px;display:flex;flex-direction:column;gap:20px;font-size:27px;">
+      <div>$\displaystyle = \int_{0}^{\frac{\pi}{2}} \frac{\cos\theta\,d\theta}{\sqrt{1 - \frac{5}{4}\sin^2\theta + \frac{1}{4}\sin^4\theta}} = \int_{0}^{\frac{\pi}{2}} \frac{\cos\theta\,d\theta}{\sqrt{1 - \sin^2\theta - \frac{1}{4}\sin^2\theta + \frac{1}{4}\sin^4\theta}}$</div>
+      <div>$\displaystyle = \int_{0}^{\frac{\pi}{2}} \frac{\cos\theta\,d\theta}{\sqrt{\left(1 - \frac{1}{4}\sin^2\theta\right)(1 - \sin^2\theta)}} = \int_{0}^{\frac{\pi}{2}} \frac{d\theta}{\sqrt{1 - \frac{1}{4}\sin^2\theta}}$</div>
+    </div>
+    <div class="eq-hero" style="font-size:30px;padding:24px;">
+      $$= \sum_{n=0}^{\infty} C(2n, n)\,\frac{\left(\frac{1}{2}\right)^{2n}\int_{0}^{\frac{\pi}{2}} \sin^{2n}\theta\,d\theta}{4^n} = \sum_{n=0}^{\infty} C(2n, n)\,\frac{\left(\frac{1}{2}\right)^{2n} I(n)}{4^n}$$
+    </div>
+  </div>
+</section><section class="slide" data-slide="34"><span class="s-num-corner">35 / 78</span>
+  <div class="glow-orb" style="width:460px;height:460px;bottom:-80px;left:-60px;background:#34d399;"></div>
+  <div class="slide-inner" style="justify-content:center;gap:20px;">
+    <div class="s-heading" style="color:var(--mint);">Example 2: &nbsp; $\displaystyle\int_{0}^{\frac{\pi}{2}} \sqrt{\frac{15}{16}\sec^2\theta + \frac{1}{16}}\,\cos\theta\,d\theta$</div>
+    <div class="glass-card" style="padding:26px 34px;display:flex;flex-direction:column;gap:20px;font-size:27px;">
+      <div>$\displaystyle = \int_{0}^{\frac{\pi}{2}} \sqrt{\frac{15}{16\cos^2\theta} + \frac{1}{16}}\,\cos\theta\,d\theta = \int_{0}^{\frac{\pi}{2}} \sqrt{\frac{(15)(16) + 16\cos^2\theta}{(16)(16)\cos^2\theta}}\,\cos\theta\,d\theta$</div>
+      <div>$\displaystyle = \int_{0}^{\frac{\pi}{2}} \sqrt{\frac{15}{16} + \frac{\cos^2\theta}{16}}\,d\theta = \int_{0}^{\frac{\pi}{2}} \sqrt{\frac{15}{16} + \frac{1}{16} - \frac{1}{16}\sin^2\theta}\,d\theta$</div>
+    </div>
+    <div class="eq-hero" style="font-size:32px;padding:24px;color:var(--mint);">
+      $$= \int_{0}^{\frac{\pi}{2}} \sqrt{1 - \frac{1}{16}\sin^2\theta}\,d\theta = \sum_{n=0}^{\infty} C\!\left(\frac{1}{2}, n\right)(-1)^n\left(\frac{1}{4}\right)^{2n} I(n)$$
+    </div>
+  </div>
+</section><section class="slide" data-slide="35"><span class="s-num-corner">36 / 78</span>
+  <div class="glow-orb" style="width:460px;height:460px;top:-80px;left:-60px;background:#c4b0ff;"></div>
+  <div class="slide-inner" style="justify-content:center;gap:24px;">
+    <div class="s-heading" style="color:var(--lav);">Example 3: &nbsp; $\displaystyle\int_{0}^{\frac{\pi}{2}} \frac{10\sec^2\theta}{\sqrt{99 + \cos^2\theta}}\,d\theta$</div>
+    <div class="glass-card" style="padding:30px 36px;display:flex;flex-direction:column;gap:24px;font-size:29px;">
+      <div>$\displaystyle = \int_{0}^{\frac{\pi}{2}} \frac{10}{\cos^2\theta\sqrt{99 + 1 - \sin^2\theta}}\,d\theta = \int_{0}^{\frac{\pi}{2}} \frac{10}{(1 - \sin^2\theta)\sqrt{100 - \sin^2\theta}}\,d\theta$</div>
+    </div>
+    <div class="eq-hero" style="font-size:32px;padding:28px;color:var(--lav);">
+      $$= \int_{0}^{\frac{\pi}{2}} \frac{1}{(1 - \sin^2\theta)\sqrt{1 - \frac{1}{100}\sin^2\theta}}\,d\theta = \Pi\!\left(1; \frac{\pi}{2}, \frac{1}{10}\right) = \Pi\!\left(1, \frac{1}{10}\right)$$
+    </div>
+  </div>
+</section><section class="slide" data-slide="36"><span class="s-num-corner">37 / 78</span>
+  <div class="glow-orb" style="width:460px;height:460px;bottom:-80px;right:-60px;background:#f59e0b;"></div>
+  <div class="slide-inner" style="justify-content:center;gap:34px;">
+    <div class="glass-card" style="padding:44px 52px;">
+      <p style="font-size:36px;font-weight:700;line-height:1.65;color:var(--cream);">
+        A roundabout is located on a street in a certain area. We aim to compute the length of the street segment, given that the shape of the street is described by the equation :
+      </p>
+    </div>
+    <div class="eq-hero" style="font-size:58px;padding:42px 72px;">
+      $$\frac{x^2}{16^2} + \frac{y^2}{4^2} = 1$$
+    </div>
+  </div>
+</section><section class="slide" data-slide="37"><span class="s-num-corner">38 / 78</span>
+  <div class="glow-orb" style="width:460px;height:460px;top:-80px;right:-60px;background:#38bdf8;"></div>
+  <div class="slide-inner" style="justify-content:center;">
+    <div style="display:grid;grid-template-columns:1.25fr 0.75fr;gap:36px;align-items:center;">
+      <div class="glass-card" style="padding:40px 44px;">
+        <p style="font-size:30px;font-weight:600;line-height:1.7;color:var(--cream);">
+          If <span class="hl-gold">Abdulrahman</span> is standing <span class="hl-sky">2 meters west of Ali</span>, and Ali is facing <span class="hl-mint">northeast</span>, and Abdulrahman throws a boomerang such that it first reaches a point <span class="hl-sky">4 meters south of Ali</span>, then continues to a point <span class="hl-sky">2 meters east of Ali</span>, then <span class="hl-sky">4 meters north of Ali</span>, and finally returns to Abdulrahman — knowing that the boomerang's path follows an <span class="hl-lav">elliptical trajectory</span> — find the total distance traveled by the boomerang until it reaches the point directly in front of Ali.
+        </p>
+      </div>
+      <div class="gold-card" style="padding:20px;display:flex;justify-content:center;align-items:center;">
+        <svg viewBox="0 0 420 420" width="370" height="370" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <radialGradient id="cpGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#38bdf8" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <circle cx="210" cy="210" r="158" fill="url(#cpGlow)" stroke="rgba(233,214,166,0.28)" stroke-width="1.5" stroke-dasharray="6 6"/>
+  <circle cx="210" cy="210" r="122" fill="none" stroke="rgba(165,192,255,0.2)" stroke-width="1.2"/>
+  <!-- 4-point star -->
+  <polygon points="210,56 238,182 356,210 238,238 210,364 182,238 64,210 182,182"
+           fill="rgba(20,25,50,0.9)" stroke="#e9d6a6" stroke-width="3.2" stroke-linejoin="round"/>
+  <!-- Subtle inner facets -->
+  <polygon points="210,56 210,210 182,182" fill="rgba(56,189,248,0.22)"/>
+  <polygon points="356,210 210,210 238,182" fill="rgba(233,214,166,0.18)"/>
+  <polygon points="210,364 210,210 238,238" fill="rgba(56,189,248,0.22)"/>
+  <polygon points="64,210 210,210 182,238" fill="rgba(233,214,166,0.18)"/>
+  <!-- Center pill -->
+  <rect x="136" y="191" width="148" height="38" rx="19" fill="#0b1024" stroke="#38bdf8" stroke-width="1.8"/>
+  <text x="210" y="217" fill="#38bdf8" font-size="22" font-style="italic" font-weight="700" text-anchor="middle" font-family="Playfair Display, serif">Directions</text>
+  <!-- Cardinal labels -->
+  <text x="210" y="38" fill="#e9d6a6" font-size="28" font-style="italic" font-weight="700" text-anchor="middle" font-family="Playfair Display, serif">North</text>
+  <text x="210" y="400" fill="#e9d6a6" font-size="28" font-style="italic" font-weight="700" text-anchor="middle" font-family="Playfair Display, serif">South</text>
+  <text x="388" y="218" fill="#c4b0ff" font-size="26" font-style="italic" font-weight="700" text-anchor="middle" font-family="Playfair Display, serif">East</text>
+  <text x="32" y="218" fill="#c4b0ff" font-size="26" font-style="italic" font-weight="700" text-anchor="middle" font-family="Playfair Display, serif">West</text>
+</svg>
+      </div>
+    </div>
+  </div>
+</section><section class="slide" data-slide="38"><span class="s-num-corner">39 / 78</span>
+  <div class="glow-orb" style="width:500px;height:500px;bottom:-80px;left:-60px;background:#c4b0ff;"></div>
+  <div class="slide-inner" style="justify-content:center;gap:34px;">
+    <div class="glass-card" style="padding:44px 52px;">
+      <p style="font-size:35px;font-weight:700;line-height:1.7;color:var(--cream);">
+        If the comet <span class="hl-sky">$m$</span> orbits the planet <span class="hl-gold">$h$</span> in a manner similar to the following equation
+      </p>
+      <div style="text-align:center;margin:26px 0;">
+        <span class="eq-hero" style="font-size:52px;padding:24px 60px;display:inline-flex;">$$\frac{x^2}{100^2} + \frac{y^2}{4^2} = 1$$</span>
+      </div>
+      <p style="font-size:35px;font-weight:700;line-height:1.7;color:var(--cream);">
+        then calculate the amount of angle that <span class="hl-lav">$p$</span> travels in kilometers, under the angular condition of <span class="hl-rose">$(1 - 0.2\sin\theta)$</span>.
+      </p>
+    </div>
+  </div>
+</section><section class="slide" data-slide="39"><span class="s-num-corner">40 / 78</span>
+  <div class="glow-orb" style="width:520px;height:520px;top:110px;left:430px;background:#f59e0b;opacity:0.18;"></div>
+  <div class="slide-inner" style="justify-content:center;gap:28px;">
+    <div class="s-heading" style="font-size:48px;color:var(--gold);">How many terms should I sum for each set?</div>
+    <div class="glass-card" style="padding:40px 48px;display:flex;flex-direction:column;gap:24px;">
+      <p class="txt-lg">Here, we must determine exactly how many terms to include in order to obtain an approximate value; the number of terms we choose will depend on the allowable margin of error.</p>
+      <p class="txt-lg" style="color:var(--sky);">Here, we will determine the number of terms, moving away from randomness.</p>
+    </div>
+  </div>
+</section><section class="slide" data-slide="40"><span class="s-num-corner">41 / 78</span>
+  <div class="glow-orb" style="width:480px;height:480px;top:120px;left:460px;background:#38bdf8;opacity:0.18;"></div>
+  <div class="slide-inner" style="justify-content:center;align-items:center;">
+    <div class="glass-card" style="padding:52px 68px;border-color:var(--border-gold);display:flex;flex-direction:column;gap:34px;text-align:center;">
+      <div style="font-size:42px;">$$F(\phi, k) = \int_{0}^{\phi} \frac{d\theta}{\sqrt{1 - k^2\sin^2\theta}}$$</div>
+      <div style="font-size:42px;color:var(--sky);">$$= \sum_{n=0}^{\infty} \binom{2n}{n}\frac{k^{2n}}{4^n}\int_{0}^{\phi} \sin^{2n}\theta\,d\theta$$</div>
+    </div>
+  </div>
+</section><section class="slide" data-slide="41"><span class="s-num-corner">42 / 78</span>
+  <div class="glow-orb" style="width:480px;height:480px;bottom:-80px;right:-60px;background:#c4b0ff;"></div>
+  <div class="slide-inner" style="justify-content:center;align-items:center;">
+    <div class="glass-card" style="padding:52px 76px;border-color:var(--border-gold);display:flex;flex-direction:column;gap:28px;min-width:780px;">
+      <div style="font-size:42px;">$$I_n(\phi) = \int_{0}^{\phi} \sin^{2n}\theta\,d\theta$$</div>
+      <div style="font-size:30px;font-weight:700;color:var(--muted);">Now take:</div>
+      <div style="font-size:44px;color:var(--gold);">$$C_n = \frac{\binom{2n}{n}}{4^n}$$</div>
+    </div>
+  </div>
+</section><section class="slide" data-slide="42"><span class="s-num-corner">43 / 78</span>
+  <div class="glow-orb" style="width:480px;height:480px;top:-80px;left:-60px;background:#38bdf8;"></div>
+  <div class="slide-inner" style="justify-content:center;align-items:center;">
+    <div class="gold-card" style="padding:56px 84px;display:flex;flex-direction:column;gap:34px;text-align:center;">
+      <div style="font-size:42px;">$$F(\phi, k) = \sum_{n=0}^{\infty} \binom{2n}{n}\frac{k^{2n}}{4^n} I_n(\phi)$$</div>
+      <div style="font-size:46px;color:var(--sky);">$$F(\phi, k) = \sum_{n=0}^{\infty} C_n k^{2n} I_n(\phi)$$</div>
+    </div>
+  </div>
+</section><section class="slide" data-slide="43"><span class="s-num-corner">44 / 78</span>
+  <div class="glow-orb" style="width:480px;height:480px;top:140px;left:460px;background:#38bdf8;opacity:0.16;"></div>
+  <div class="slide-inner" style="justify-content:center;align-items:center;">
+    <div class="glass-card" style="padding:58px 92px;border-color:var(--border-gold);text-align:center;display:flex;flex-direction:column;gap:28px;">
+      <div style="font-size:38px;font-weight:800;color:var(--cream);">If we take the first term:</div>
+      <div style="font-size:56px;color:var(--sky);">$$F_0 = I_0(\phi) = \phi$$</div>
+    </div>
+  </div>
+</section><section class="slide" data-slide="44"><span class="s-num-corner">45 / 78</span>
+  <div class="glow-orb" style="width:480px;height:480px;top:140px;left:460px;background:#38bdf8;opacity:0.16;"></div>
+  <div class="slide-inner" style="justify-content:center;align-items:center;">
+    <div class="glass-card" style="padding:58px 92px;border-color:var(--border-gold);text-align:center;display:flex;flex-direction:column;gap:28px;">
+      <div style="font-size:38px;font-weight:800;color:var(--cream);">If we take the first two terms:</div>
+      <div style="font-size:52px;color:var(--sky);">$$F_1 = I_0(\phi) + \frac{k^2}{2}I_1(\phi)$$</div>
+    </div>
+  </div>
+</section><section class="slide" data-slide="45"><span class="s-num-corner">46 / 78</span>
+  <div class="glow-orb" style="width:480px;height:480px;top:140px;left:460px;background:#38bdf8;opacity:0.16;"></div>
+  <div class="slide-inner" style="justify-content:center;align-items:center;">
+    <div class="glass-card" style="padding:58px 84px;border-color:var(--border-gold);text-align:center;display:flex;flex-direction:column;gap:28px;">
+      <div style="font-size:38px;font-weight:800;color:var(--cream);">If we take the first three terms:</div>
+      <div style="font-size:48px;color:var(--sky);">$$F_2 = I_0(\phi) + \frac{k^2}{2}I_1(\phi) + \frac{3k^4}{8}I_2(\phi)$$</div>
+    </div>
+  </div>
+</section><section class="slide" data-slide="46"><span class="s-num-corner">47 / 78</span>
+  <div class="glow-orb" style="width:480px;height:480px;bottom:-80px;right:-60px;background:#f59e0b;"></div>
+  <div class="slide-inner" style="justify-content:center;align-items:center;">
+    <div class="gold-card" style="padding:56px 68px;max-width:1120px;display:flex;flex-direction:column;gap:24px;">
+      <div style="font-size:42px;font-weight:800;color:var(--amber);">The question here is:</div>
+      <p style="font-size:34px;font-weight:600;color:var(--cream);">• How do we determine when to stop?</p>
+      <p style="font-size:34px;font-weight:600;color:var(--cream);">• And how can we ensure that the approximation is close to the true value?</p>
+    </div>
+  </div>
+</section><section class="slide" data-slide="47"><span class="s-num-corner">48 / 78</span>
+  <div class="glow-orb" style="width:480px;height:480px;top:120px;left:460px;background:#38bdf8;opacity:0.18;"></div>
+  <div class="slide-inner" style="justify-content:center;align-items:center;">
+    <div class="glass-card" style="padding:56px 76px;border-color:var(--border-gold);text-align:center;display:flex;flex-direction:column;gap:32px;">
+      <div style="font-size:36px;font-weight:600;color:var(--cream);">If we take the first $N + 1$ terms, then the approximation will be:</div>
+      <div style="font-size:50px;color:var(--sky);">$$F_N(\phi, k) = \sum_{n=0}^{N} C_n k^{2n} I_n(\phi)$$</div>
+    </div>
+  </div>
+</section><section class="slide" data-slide="48"><span class="s-num-corner">49 / 78</span>
+  <div class="glow-orb" style="width:480px;height:480px;bottom:-80px;left:-60px;background:#f59e0b;"></div>
+  <div class="slide-inner" style="justify-content:center;align-items:center;gap:30px;text-align:center;">
+    <p style="font-size:34px;font-weight:600;color:var(--cream);">An error is the difference between the true value and the approximation.</p>
+    <div class="glass-card" style="padding:40px 72px;border-color:var(--border-gold);display:flex;flex-direction:column;gap:24px;">
+      <div style="font-size:42px;">$$R_N = F(\phi, k) - F_N(\phi, k)$$</div>
+      <div style="font-size:44px;color:var(--sky);">$$= \sum_{n=N+1}^{\infty} C_n k^{2n} I_n(\phi)$$</div>
+    </div>
+    <p style="font-size:36px;font-weight:800;color:var(--amber);">Now we want to set an upper limit for the error</p>
+  </div>
+</section><section class="slide" data-slide="49"><span class="s-num-corner">50 / 78</span>
+  <div class="glow-orb" style="width:480px;height:480px;top:-80px;right:-60px;background:#6366f1;"></div>
+  <div class="slide-inner" style="justify-content:center;align-items:center;">
+    <div class="glass-card" style="padding:48px 72px;border-color:var(--border-gold);display:flex;flex-direction:column;gap:32px;">
+      <div style="font-size:40px;">$$4^n = 2^{2n} = (1 + 1)^{2n} = \sum_{j=0}^{2n} \binom{2n}{j}$$</div>
+      <div style="font-size:42px;color:var(--gold);">$$\Rightarrow\; 2^{2n} \ge \frac{(2n)!}{n!\,n!}$$</div>
+      <div style="font-size:42px;color:var(--sky);">$$\frac{1}{2^{2n}} \le \frac{(n!)^2}{(2n)!}$$</div>
+    </div>
+  </div>
+</section><section class="slide" data-slide="50"><span class="s-num-corner">51 / 78</span>
+  <div class="glow-orb" style="width:480px;height:480px;bottom:-80px;left:-60px;background:#34d399;"></div>
+  <div class="slide-inner" style="justify-content:center;align-items:center;">
+    <div class="gold-card" style="padding:52px 76px;display:flex;flex-direction:column;gap:36px;text-align:center;">
+      <div style="font-size:42px;">$$C_n = \frac{(2n)!}{(n!)^2}\cdot\frac{1}{4^n} \le \frac{(2n)!}{(n!)^2}\cdot\frac{(n!)^2}{(2n)!} = 1$$</div>
+      <div style="font-size:52px;color:var(--sky);">$$\Rightarrow\; 0 \le C_n \le 1$$</div>
+    </div>
+  </div>
+</section><section class="slide" data-slide="51"><span class="s-num-corner">52 / 78</span>
+  <div class="glow-orb" style="width:500px;height:500px;top:140px;left:460px;background:#38bdf8;opacity:0.18;"></div>
+  <div class="slide-inner" style="justify-content:center;align-items:center;">
+    <div class="eq-hero" style="font-size:66px;padding:58px 96px;">
+      $$0 \le \sin^{2n}\theta \le 1$$
+    </div>
+  </div>
+</section><section class="slide" data-slide="52"><span class="s-num-corner">53 / 78</span>
+  <div class="glow-orb" style="width:500px;height:500px;top:140px;left:460px;background:#c4b0ff;opacity:0.18;"></div>
+  <div class="slide-inner" style="justify-content:center;align-items:center;">
+    <div class="gold-card" style="padding:56px 96px;text-align:center;display:flex;flex-direction:column;gap:24px;">
+      <div style="font-size:40px;color:var(--muted);font-weight:700;">So,</div>
+      <div style="font-size:62px;color:var(--gold);">$$0 \le I_n(\phi) \le \phi$$</div>
+    </div>
+  </div>
+</section><section class="slide" data-slide="53"><span class="s-num-corner">54 / 78</span>
+  <div class="glow-orb" style="width:500px;height:500px;top:140px;left:460px;background:#38bdf8;opacity:0.18;"></div>
+  <div class="slide-inner" style="justify-content:center;align-items:center;">
+    <div class="eq-hero" style="font-size:44px;padding:56px 64px;color:var(--sky);">
+      $$0 \le \sum_{n=N+1}^{\infty} C_n k^{2n} I_n(\phi) \le \phi \sum_{n=N+1}^{\infty} k^{2n}$$
+    </div>
+  </div>
+</section><section class="slide" data-slide="54"><span class="s-num-corner">55 / 78</span>
+  <div class="glow-orb" style="width:480px;height:480px;bottom:-90px;right:-60px;background:#f59e0b;"></div>
+  <div class="slide-inner" style="justify-content:center;align-items:center;gap:28px;text-align:center;">
+    <div style="font-size:34px;font-weight:600;color:var(--cream);">We know that</div>
+    <div class="glass-card" style="padding:28px 56px;font-size:36px;">
+      $$\sum_{n=N+1}^{\infty} k^{2n} = \frac{k^{2(N+1)}}{1 - k^2} \qquad \text{by Geometric Series.}$$
+    </div>
+    <div style="font-size:34px;font-weight:800;color:var(--amber);">Thus, we arrive at the important result:</div>
+    <div class="eq-hero" style="font-size:48px;padding:30px 72px;color:var(--sky);">
+      $$R_N \le \phi\frac{k^{2(N+1)}}{1 - k^2}$$
+    </div>
+  </div>
+</section><section class="slide" data-slide="55"><span class="s-num-corner">56 / 78</span>
+  <div class="glow-orb" style="width:460px;height:460px;top:-80px;left:-60px;background:#38bdf8;"></div>
+  <div class="slide-inner" style="justify-content:center;gap:30px;">
+    <div class="glass-card" style="padding:38px 44px;display:flex;align-items:center;gap:26px;">
+      <div style="font-size:46px;">🧮</div>
+      <p style="font-size:32px;font-weight:600;color:var(--cream);line-height:1.5;">
+        It is this inequality that allows us to determine the number of terms required.
+      </p>
+    </div>
+    <div class="gold-card" style="padding:38px 44px;display:flex;align-items:center;gap:26px;">
+      <div style="font-size:46px;">🛡️</div>
+      <p style="font-size:32px;font-weight:600;color:var(--cream);line-height:1.5;">
+        Note that this inequality is conservative; that is, it provides a guarantee regarding the error, while the actual error may be smaller.
+      </p>
+    </div>
+  </div>
+</section><section class="slide" data-slide="56"><span class="s-num-corner">57 / 78</span>
+  <div class="glow-orb" style="width:480px;height:480px;bottom:-80px;right:-60px;background:#38bdf8;"></div>
+  <div class="slide-inner" style="justify-content:center;align-items:center;">
+    <div class="glass-card" style="padding:50px 72px;border-color:var(--border-gold);display:flex;flex-direction:column;gap:26px;min-width:860px;">
+      <p style="font-size:36px;font-weight:600;color:var(--cream);">Suppose you want the error to be less than a certain value $\epsilon$</p>
+      <p style="font-size:30px;color:var(--muted);font-weight:600;">So,</p>
+      <div style="font-size:44px;color:var(--gold);">$$R_N \le \epsilon$$</div>
+      <div style="font-size:46px;color:var(--sky);">$$R_N \le \phi\frac{k^{2(N+1)}}{1 - k^2} \le \epsilon$$</div>
+    </div>
+  </div>
+</section><section class="slide" data-slide="57"><span class="s-num-corner">58 / 78</span>
+  <div class="glow-orb" style="width:480px;height:480px;top:120px;left:460px;background:#c4b0ff;opacity:0.18;"></div>
+  <div class="slide-inner" style="justify-content:center;align-items:center;">
+    <div class="gold-card" style="padding:56px 86px;display:flex;flex-direction:column;gap:38px;text-align:center;">
+      <div style="font-size:46px;">$$\phi\frac{k^{2(N+1)}}{1 - k^2} \le \epsilon$$</div>
+      <div style="font-size:48px;color:var(--sky);">$$k^{2(N+1)} \le \frac{(1 - k^2)\epsilon}{\phi}$$</div>
+    </div>
+  </div>
+</section><section class="slide" data-slide="58"><span class="s-num-corner">59 / 78</span>
+  <div class="glow-orb" style="width:480px;height:480px;bottom:-80px;left:-60px;background:#38bdf8;"></div>
+  <div class="slide-inner" style="justify-content:center;align-items:center;gap:26px;">
+    <div class="eq-box-full" style="font-size:36px;padding:24px 56px;max-width:960px;">
+      $$2(N+1)\ln(k) \le \ln\!\left(\frac{(1 - k^2)\epsilon}{\phi}\right)$$
+    </div>
+    <div class="eq-box-full" style="font-size:36px;padding:24px 56px;max-width:960px;">
+      $$2(N+1) \ge \frac{\ln\!\left(\frac{(1 - k^2)\epsilon}{\phi}\right)}{\ln(k)}$$
+    </div>
+    <div class="eq-hero" style="font-size:40px;padding:28px 64px;max-width:960px;color:var(--sky);">
+      $$N + 1 \ge \frac{\ln\!\left(\frac{(1 - k^2)\epsilon}{\phi}\right)}{2\ln(k)}$$
+    </div>
+  </div>
+</section><section class="slide" data-slide="59"><span class="s-num-corner">60 / 78</span>
+  <div class="glow-orb" style="width:480px;height:480px;top:-80px;right:-60px;background:#f59e0b;"></div>
+  <div class="slide-inner" style="justify-content:center;align-items:center;">
+    <div class="glass-card" style="padding:52px 76px;border-color:var(--border-gold);display:flex;flex-direction:column;gap:32px;min-width:860px;text-align:center;">
+      <div style="font-size:46px;">$$K(k) = \int_{0}^{\pi/2} \frac{d\theta}{\sqrt{1 - k^2\sin^2\theta}}$$</div>
+      <div style="font-size:42px;color:var(--amber);">$$k = 0.5 \qquad\qquad \epsilon = 0.001$$</div>
+      <div style="font-size:34px;color:var(--muted);">Note: $\; K(k) \ge \pi / 2$</div>
+    </div>
+  </div>
+</section><section class="slide" data-slide="60"><span class="s-num-corner">61 / 78</span>
+  <div class="glow-orb" style="width:480px;height:480px;top:120px;left:460px;background:#38bdf8;opacity:0.18;"></div>
+  <div class="slide-inner" style="justify-content:center;align-items:center;">
+    <div class="gold-card" style="padding:58px 92px;text-align:center;display:flex;flex-direction:column;gap:34px;">
+      <div style="font-size:40px;font-weight:800;color:var(--cream);">Upper bound for the relative error:</div>
+      <div style="font-size:52px;color:var(--sky);">$$\frac{R_N}{K(k)} \le \frac{k^{2(N+1)}}{1 - k^2}$$</div>
+    </div>
+  </div>
+</section><section class="slide" data-slide="61"><span class="s-num-corner">62 / 78</span>
+  <div class="glow-orb" style="width:480px;height:480px;bottom:-80px;left:-60px;background:#34d399;"></div>
+  <div class="slide-inner" style="justify-content:center;gap:30px;">
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:24px;">
+      <div class="glass-card" style="padding:32px 20px;text-align:center;font-size:32px;">$$\frac{0.25^{N+1}}{0.75} \le 0.001$$</div>
+      <div class="glass-card" style="padding:32px 20px;text-align:center;font-size:32px;">$$0.25^{N+1} \le 0.00075$$</div>
+      <div class="glass-card" style="padding:32px 20px;text-align:center;font-size:30px;">$$N + 1 \ge \frac{\ln(0.00075)}{\ln(0.25)}$$</div>
+    </div>
+    <div class="gold-card" style="padding:32px 44px;display:flex;justify-content:center;gap:64px;font-size:42px;">
+      <span style="color:var(--sky);">$N + 1 \ge 5.19$</span>
+      <span style="color:var(--amber);">$N + 1 = 6$</span>
+    </div>
+    <div class="glass-card" style="padding:26px 36px;text-align:center;">
+      <p style="font-size:30px;font-weight:700;color:var(--mint);">So we need 6 terms to ensure that the relative error is less than $0.001$ (i.e., less than $0.1\%$).</p>
+    </div>
+  </div>
+</section><section class="slide" data-slide="62"><span class="s-num-corner">63 / 78</span>
+  <div class="glow-orb" style="width:460px;height:460px;top:-80px;right:-60px;background:#f59e0b;"></div>
+  <div class="slide-inner" style="justify-content:center;gap:28px;">
+    <div class="glass-card" style="padding:34px 42px;display:flex;flex-direction:column;gap:14px;">
+      <div style="font-size:36px;font-weight:800;color:var(--cream);">How do we obtain a result accurate to 3 decimal places?</div>
+      <p style="font-size:28px;color:var(--muted);">For example, the exact value <span style="color:var(--cream);">$1.685750$</span> rounds to <span style="color:var(--sky);font-weight:700;">$1.686$</span> (3 decimal places).</p>
+    </div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:28px;">
+      <div class="glass-card" style="padding:34px 36px;display:flex;flex-direction:column;gap:14px;">
+        <div style="font-size:28px;font-weight:800;color:var(--amber);">1. Locate 3rd Decimal Place</div>
+        <p style="font-size:27px;color:var(--cream);">In $1.68\underline{5}$, the 3rd decimal place value is $0.001$.</p>
+      </div>
+      <div class="gold-card" style="padding:34px 36px;display:flex;flex-direction:column;gap:14px;">
+        <div style="font-size:28px;font-weight:800;color:var(--sky);">2. Required Error Tolerance</div>
+        <p style="font-size:27px;color:var(--cream);">Half of the place value: <span style="color:var(--sky);">$\epsilon = \dfrac{0.001}{2} = 0.0005$</span></p>
+      </div>
+    </div>
+  </div>
+</section><section class="slide" data-slide="63"><span class="s-num-corner">64 / 78</span>
+  <div class="glow-orb" style="width:480px;height:480px;bottom:-80px;left:-60px;background:#f59e0b;"></div>
+  <div class="slide-inner" style="justify-content:center;align-items:center;">
+    <div class="glass-card" style="padding:52px 62px;border-color:var(--border-gold);max-width:1120px;display:flex;flex-direction:column;gap:26px;">
+      <div style="font-size:40px;font-weight:800;color:var(--amber);">Why half the value instead of the full value?</div>
+      <p class="txt-lg">When rounding to the nearest 3rd decimal place, the distance between two consecutive values (e.g., $1.685$ and $1.686$) is $0.001$.</p>
+      <p class="txt-lg">The midpoint boundary is half that distance (<span class="hl-sky">$0.0005$</span>), guaranteeing the rounded digit will not shift.</p>
+    </div>
+  </div>
+</section><section class="slide" data-slide="64"><span class="s-num-corner">65 / 78</span>
+  <div class="glow-orb" style="width:500px;height:500px;top:120px;left:460px;background:#38bdf8;opacity:0.18;"></div>
+  <div class="slide-inner" style="justify-content:center;align-items:center;">
+    <div class="gold-card" style="padding:56px 88px;text-align:center;display:flex;flex-direction:column;gap:30px;">
+      <div style="font-size:40px;font-weight:800;color:var(--cream);">General Error Tolerance Formula</div>
+      <div class="eq-hero" style="font-size:56px;padding:30px 72px;color:var(--sky);">
+        $$\epsilon = \frac{1}{2} \times 10^{-p}$$
+      </div>
+      <p style="font-size:28px;color:var(--muted);">Where $p$ is the required number of decimal places (for $p = 3,\; \epsilon = 0.0005$).</p>
+    </div>
+  </div>
+</section><section class="slide" data-slide="65"><span class="s-num-corner">66 / 78</span>
+  <div class="glow-orb" style="width:460px;height:460px;top:-80px;right:-60px;background:#c4b0ff;"></div>
+  <div class="slide-inner" style="justify-content:center;gap:28px;">
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:28px;">
+      <div class="glass-card" style="padding:32px 36px;display:flex;flex-direction:column;gap:14px;">
+        <div style="font-size:28px;font-weight:800;color:var(--amber);">1. Set Error Tolerance</div>
+        <div style="font-size:24px;color:var(--muted);">For accuracy up to $p$ decimal places:</div>
+        <div style="font-size:36px;color:var(--cream);margin-top:8px;">$$R_N \le \frac{1}{2}10^{-p}$$</div>
+      </div>
+      <div class="glass-card" style="padding:32px 36px;display:flex;flex-direction:column;gap:14px;">
+        <div style="font-size:28px;font-weight:800;color:var(--amber);">2. Apply Remainder Bound</div>
+        <div style="font-size:24px;color:var(--muted);">Substitute the upper error bound:</div>
+        <div style="font-size:36px;color:var(--cream);margin-top:8px;">$$\phi\frac{k^{2(N+1)}}{1 - k^2} \le \frac{1}{2}10^{-p}$$</div>
+      </div>
+    </div>
+    <div class="gold-card" style="padding:34px 44px;text-align:center;display:flex;flex-direction:column;gap:18px;">
+      <div style="font-size:30px;font-weight:800;color:var(--cream);">3. Solve for Required Number of Terms ($N + 1$)</div>
+      <div style="font-size:44px;color:var(--sky);">$$N + 1 \ge \frac{\ln\!\left(\frac{10^{-p}(1 - k^2)}{2\phi}\right)}{2\ln(k)}$$</div>
+    </div>
+  </div>
+</section><section class="slide" data-slide="66"><span class="s-num-corner">67 / 78</span>
+  <div class="glow-orb" style="width:460px;height:460px;bottom:-80px;left:-60px;background:#38bdf8;"></div>
+  <div class="slide-inner" style="justify-content:center;">
+    <div style="display:grid;grid-template-columns:1.05fr 0.95fr;gap:32px;align-items:stretch;">
+      <div class="glass-card" style="padding:36px 38px;display:flex;flex-direction:column;justify-content:center;gap:18px;">
+        <div style="font-size:32px;font-weight:800;color:var(--amber);">Problem Parameters</div>
+        <div style="font-size:32px;margin:8px 0;">$$K(0.5) = \int_{0}^{\pi/2} \frac{d\theta}{\sqrt{1 - 0.25\sin^2\theta}}$$</div>
+        <p class="txt-sm">• <strong>Modulus:</strong> $k = 0.5\; (k^2 = 0.25)$</p>
+        <p class="txt-sm">• <strong>Amplitude:</strong> $\phi = \frac{\pi}{2}$</p>
+        <p class="txt-sm">• <strong>Precision:</strong> $p = 5$ decimal places ($\epsilon = 0.000005$)</p>
+      </div>
+      <div class="gold-card" style="padding:36px 38px;display:flex;flex-direction:column;justify-content:center;gap:22px;">
+        <div style="font-size:32px;font-weight:800;color:var(--sky);">Step-by-Step Substitution</div>
+        <div style="font-size:31px;">$$|R_N| \le \phi\frac{k^{2(N+1)}}{1 - k^2}$$</div>
+        <div style="font-size:31px;">$$\frac{\pi}{2}\cdot\frac{(0.5)^{2(N+1)}}{1 - (0.5)^2} \le 0.000005$$</div>
+        <div style="font-size:31px;color:var(--sky);">$$(0.5)^{2(N+1)} \le 0.000005 \times \frac{2}{\pi} \times 0.75$$</div>
+      </div>
+    </div>
+  </div>
+</section><section class="slide" data-slide="67"><span class="s-num-corner">68 / 78</span>
+  <div class="glow-orb" style="width:460px;height:460px;top:-80px;right:-60px;background:#34d399;"></div>
+  <div class="slide-inner" style="justify-content:center;gap:30px;">
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:28px;">
+      <div class="glass-card" style="padding:34px 38px;display:flex;flex-direction:column;gap:16px;">
+        <div style="font-size:27px;font-weight:800;color:var(--cream);">1. Take Natural Logarithm ($\ln$)</div>
+        <div style="font-size:32px;color:var(--gold);margin-top:8px;">$$\ln\!\left((0.5)^{2(N+1)}\right) \le -12.94533742$$</div>
+      </div>
+      <div class="glass-card" style="padding:34px 38px;display:flex;flex-direction:column;gap:14px;">
+        <div style="font-size:27px;font-weight:800;color:var(--cream);">2. Divide by $\ln(0.5) \approx -0.69315$</div>
+        <div style="font-size:32px;color:var(--sky);">$$2(N + 1) \ge 18.6761741$$</div>
+        <div style="font-size:20px;color:var(--muted);">(Inequality sign flips because $\ln(0.5) < 0$)</div>
+      </div>
+    </div>
+    <div class="gold-card" style="padding:34px 44px;display:grid;grid-template-columns:repeat(3,1fr);gap:24px;text-align:center;">
+      <div>
+        <div style="font-size:21px;color:var(--muted);margin-bottom:8px;">Lower Bound</div>
+        <div style="font-size:32px;font-weight:700;color:var(--cream);">$N + 1 \ge 9.338087052$</div>
+      </div>
+      <div>
+        <div style="font-size:21px;color:var(--muted);margin-bottom:8px;">Required Terms</div>
+        <div style="font-size:38px;font-weight:800;color:var(--sky);">$N + 1 = 10$</div>
+      </div>
+      <div>
+        <div style="font-size:21px;color:var(--muted);margin-bottom:8px;">Series Index</div>
+        <div style="font-size:38px;font-weight:800;color:var(--amber);">$N = 9$</div>
+      </div>
+    </div>
+  </div>
+</section><section class="slide" data-slide="68"><span class="s-num-corner">69 / 78</span>
+  <div class="glow-orb" style="width:500px;height:500px;top:-90px;left:-60px;background:#34d399;"></div>
+  <div class="slide-inner" style="justify-content:center;gap:22px;">
+    <div style="text-align:center;">
+      <h2 class="s-title" style="font-size:44px;color:var(--gold);">Error Bound for the Second Kind $E(\phi, k)$</h2>
+      <p style="font-size:23px;color:var(--muted);margin-top:8px;">Sign Analysis, Asymptotic Coefficient Bounding, Induction Proof &amp; Remainder Inequality</p>
+    </div>
+    <div class="glass-card" style="padding:34px 42px;display:flex;flex-direction:column;gap:16px;">
+      <div style="font-size:30px;font-weight:800;color:var(--sky);">1. Second Kind Series &amp; Sign Analysis ($n \ge 1$)</div>
+      <div style="font-size:24px;font-weight:700;color:var(--cream);">Binomial Series Expansion</div>
+      <p class="txt-sm">The incomplete elliptic integral of the second kind is defined as:</p>
+      <div class="eq-hero" style="font-size:32px;padding:24px;">
+        $$E(\phi, k) = \int_{0}^{\phi} \sqrt{1 - k^2\sin^2\theta}\,d\theta = \sum_{n=0}^{\infty} \binom{\frac{1}{2}}{n}(-1)^n k^{2n} I_n(\phi)$$
+      </div>
+      <p class="txt-sm">where $I_n(\phi) = \int_{0}^{\phi} \sin^{2n}\theta\,d\theta$.</p>
+    </div>
+  </div>
+</section><section class="slide" data-slide="69"><span class="s-num-corner">70 / 78</span>
+  <div class="glow-orb" style="width:460px;height:460px;bottom:-80px;right:-60px;background:#fb7185;"></div>
+  <div class="slide-inner" style="justify-content:center;gap:24px;">
+    <div class="glass-card" style="padding:28px 38px;display:flex;flex-direction:column;gap:14px;">
+      <div style="font-size:28px;font-weight:800;color:var(--gold);">Expanding $\binom{1/2}{n}$</div>
+      <p class="txt-sm">The generalized binomial coefficient for $n \ge 1$ is:</p>
+      <div style="font-size:30px;text-align:center;margin:6px 0;">
+        $$\binom{\frac{1}{2}}{n} = \frac{\frac{1}{2}\left(\frac{1}{2} - 1\right)\left(\frac{1}{2} - 2\right)\cdots\left(\frac{1}{2} - n + 1\right)}{n!}$$
+      </div>
+    </div>
+    <div class="gold-card" style="padding:28px 38px;display:flex;flex-direction:column;gap:14px;">
+      <div style="font-size:28px;font-weight:800;color:var(--rose);">Why Every Term for $n \ge 1$ is Negative</div>
+      <p class="txt-sm">In the numerator, the first factor $\frac{1}{2}$ is positive while the remaining $n - 1$ factors are all negative, giving $\binom{\frac{1}{2}}{n}$ the sign $(-1)^{n-1}$. Therefore:</p>
+      <div style="font-size:29px;text-align:center;color:var(--sky);margin-top:6px;">
+        $$(-1)^n\binom{\frac{1}{2}}{n} = (-1)^n(-1)^{n-1}\left|\binom{\frac{1}{2}}{n}\right| = (-1)^{2n-1}\left|\binom{\frac{1}{2}}{n}\right| = -\left|\binom{\frac{1}{2}}{n}\right| < 0\;,\quad \forall n \ge 1$$
+      </div>
+    </div>
+  </div>
+</section><section class="slide" data-slide="70"><span class="s-num-corner">71 / 78</span>
+  <div class="glow-orb" style="width:460px;height:460px;top:-80px;right:-60px;background:#38bdf8;"></div>
+  <div class="slide-inner" style="justify-content:center;gap:20px;">
+    <div class="s-heading" style="color:var(--sky);font-size:34px;">2. Coefficient Magnitude $a_n$ &amp; Ratio Behavior</div>
+    <div class="glass-card" style="padding:24px 36px;display:flex;flex-direction:column;gap:12px;">
+      <div style="font-size:25px;font-weight:800;color:var(--gold);">Simplifying $a_n = \left|\binom{1/2}{n}\right|$</div>
+      <p class="txt-sm">For $n \ge 1$, the magnitude of the binomial coefficient is:</p>
+      <div style="font-size:28px;text-align:center;">
+        $$a_n = \left|\binom{\frac{1}{2}}{n}\right| = \frac{\frac{1}{2}\cdot\frac{1}{2}\cdot\frac{3}{2}\cdots\frac{2n-3}{2}}{n!} = \frac{1\cdot 3\cdot 5\cdots(2n-3)}{2^n n!}$$
+      </div>
+      <p class="txt-sm">For $n = 1$, this gives $a_1 = \frac{1}{2}$.</p>
+    </div>
+    <div class="gold-card" style="padding:24px 36px;display:flex;flex-direction:column;gap:12px;">
+      <div style="font-size:25px;font-weight:800;color:var(--mint);">Ratio of Consecutive Coefficients</div>
+      <div style="font-size:28px;text-align:center;color:var(--cream);">
+        $$\frac{a_{n+1}}{a_n} = \frac{1\cdot 3\cdots(2n-1)}{2^{n+1}(n+1)!}\cdot\frac{2^n n!}{1\cdot 3\cdots(2n-3)} = \frac{2n-1}{2n+2} = 1 - \frac{3}{2n+2} < 1$$
+      </div>
+      <p class="txt-sm">As $n$ grows large, the ratio approaches $1$ from below, so $a_n$ is strictly decreasing.</p>
+    </div>
+  </div>
+</section><section class="slide" data-slide="71"><span class="s-num-corner">72 / 78</span>
+  <div class="glow-orb" style="width:460px;height:460px;bottom:-80px;left:-60px;background:#c4b0ff;"></div>
+  <div class="slide-inner" style="justify-content:center;gap:16px;">
+    <div class="s-heading" style="color:var(--sky);font-size:33px;">3. Finding Comparison Bound $b_n = \frac{C}{n^p}$</div>
+    <div class="glass-card" style="padding:22px 34px;display:flex;flex-direction:column;gap:10px;">
+      <div style="font-size:23px;font-weight:800;color:var(--gold);">Asymptotic Ratio Matching (Large $n$)</div>
+      <p class="txt-xs">Consider a comparison sequence of the form $b_n = \frac{C}{n^p}$. Its ratio is:</p>
+      <div style="font-size:26px;text-align:center;">
+        $$\frac{b_{n+1}}{b_n} = \left(\frac{n}{n+1}\right)^p = \left(1 - \frac{1}{n+1}\right)^p \approx 1 - \frac{p}{n+1}$$
+      </div>
+      <p class="txt-xs" style="color:var(--muted);font-style:italic;">(Using linear approximation $(1-x)^p \approx 1 - px$ near $x = 0$.)</p>
+      <p class="txt-xs">Matching this with the asymptotic behavior of $\dfrac{a_{n+1}}{a_n} = 1 - \dfrac{3/2}{n+1}$ yields: &nbsp; <strong style="color:var(--sky);font-size:26px;">$p = \dfrac{3}{2}$</strong></p>
+    </div>
+    <div class="gold-card" style="padding:20px 34px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:18px;">
+      <div style="display:flex;flex-direction:column;gap:8px;">
+        <div style="font-size:23px;font-weight:800;color:var(--mint);">Solving for Constant $C$</div>
+        <div class="txt-xs">Set $a_1 = b_1$ at $n = 1$: &nbsp; $a_1 = \dfrac{1}{2},\quad b_1 = \dfrac{C}{1^{3/2}} = C \implies C = \dfrac{1}{2}$</div>
+      </div>
+      <div class="eq-hero" style="font-size:28px;padding:14px 30px;">
+        $$b_n = \frac{1}{2n^{3/2}}$$
+      </div>
+    </div>
+  </div>
+</section><section class="slide" data-slide="72"><span class="s-num-corner">73 / 78</span>
+  <div class="glow-orb" style="width:460px;height:460px;top:-80px;left:-60px;background:#38bdf8;"></div>
+  <div class="slide-inner" style="justify-content:center;gap:18px;">
+    <div class="s-heading" style="color:var(--sky);font-size:34px;">4. Proof by Induction: $a_n \le \frac{1}{2n^{3/2}}$ for all $n \ge 1$</div>
+    <div class="glass-card" style="padding:26px 38px;display:flex;flex-direction:column;gap:18px;">
+      <div class="txt-sm"><strong>1. Base Case ($n = 1$):</strong> &nbsp; $a_1 = \dfrac{1}{2} \le \dfrac{1}{2(1)^{3/2}} = \dfrac{1}{2}$ &nbsp; <span class="hl-mint">(True)</span></div>
+      <div class="txt-sm"><strong>2. Inductive Hypothesis:</strong> Assume $a_m \le \dfrac{1}{2m^{3/2}}$ holds for some integer $m \ge 1$.</div>
+      <div class="txt-sm"><strong>3. Inductive Step ($m + 1$):</strong> We want to prove $a_{m+1} \le \dfrac{1}{2(m+1)^{3/2}}$:</div>
+      <div style="font-size:28px;text-align:center;color:var(--gold);">
+        $$a_{m+1} = a_m \cdot \frac{2m-1}{2m+2} \le \frac{1}{2m^{3/2}}\cdot\frac{2m-1}{2(m+1)}$$
+      </div>
+      <div class="txt-sm">This is $\le \dfrac{1}{2(m+1)^{3/2}}$ if and only if:</div>
+      <div class="eq-hero" style="font-size:28px;padding:16px 32px;color:var(--sky);">
+        $$\frac{2m-1}{2(m+1)m^{3/2}} \le \frac{1}{(m+1)^{3/2}}$$
+      </div>
+    </div>
+  </div>
+</section><section class="slide" data-slide="73"><span class="s-num-corner">74 / 78</span>
+  <div class="glow-orb" style="width:460px;height:460px;bottom:-80px;right:-60px;background:#34d399;"></div>
+  <div class="slide-inner" style="justify-content:center;gap:18px;">
+    <div class="glass-card" style="padding:30px 42px;display:flex;flex-direction:column;gap:14px;">
+      <div class="txt-sm"><strong class="hl-gold">4. Algebraic Verification of Step:</strong> Cross-multiplying (all terms positive for $m \ge 1$):</div>
+      <div style="font-size:30px;text-align:center;color:var(--sky);">$$(2m-1)\sqrt{m+1} \le 2m^{3/2}$$</div>
+      <div class="txt-sm">Squaring both sides:</div>
+      <div style="display:flex;flex-direction:column;gap:10px;text-align:center;font-size:28px;">
+        <div>$(2m-1)^2(m+1) \le 4m^3$</div>
+        <div>$(4m^2 - 4m + 1)(m+1) \le 4m^3$</div>
+        <div>$4m^3 - 3m + 1 \le 4m^3$</div>
+        <div style="color:var(--mint);font-weight:700;">$-3m + 1 \le 0 \iff 3m - 1 \ge 0$</div>
+      </div>
+      <p class="txt-sm" style="margin-top:6px;">Since $m \ge 1$, $3m - 1 \ge 2 > 0$, which is <strong class="hl-mint">True for all $m \ge 1$</strong>.</p>
+    </div>
+    <div class="gold-card" style="padding:20px 36px;text-align:center;">
+      <p style="font-size:28px;font-weight:700;color:var(--gold);">By mathematical induction, $a_n \le \dfrac{1}{2n^{3/2}}$ for all $n \ge 1$. &nbsp; $\blacksquare$</p>
+    </div>
+  </div>
+</section><section class="slide" data-slide="74"><span class="s-num-corner">75 / 78</span>
+  <div class="glow-orb" style="width:460px;height:460px;top:-80px;right:-60px;background:#38bdf8;"></div>
+  <div class="slide-inner" style="justify-content:center;gap:22px;">
+    <div class="s-heading" style="color:var(--sky);font-size:34px;">5. Final Error Bound for the Second Kind $R_N$</div>
+    <div class="glass-card" style="padding:26px 36px;display:flex;flex-direction:column;gap:14px;">
+      <p class="txt-sm">Since $0 \le I_n(\phi) \le \phi$ and $0 < a_n \le \frac{1}{2n^{3/2}}$, the magnitude of each remainder term satisfies:</p>
+      <div style="font-size:30px;text-align:center;color:var(--gold);">
+        $$\left|(-1)^n\binom{\frac{1}{2}}{n} k^{2n} I_n(\phi)\right| = a_n k^{2n} I_n(\phi) \le \frac{\phi k^{2n}}{2n^{3/2}}$$
+      </div>
+    </div>
+    <div class="gold-card" style="padding:28px 36px;display:flex;flex-direction:column;gap:16px;">
+      <p class="txt-sm">Since $n \ge N + 1 \implies \frac{1}{n^{3/2}} \le \frac{1}{(N+1)^{3/2}}$, summing the geometric series yields the remainder bound:</p>
+      <div style="font-size:29px;text-align:center;color:var(--mint);">
+        $$|R_N| \le \sum_{n=N+1}^{\infty} \frac{\phi k^{2n}}{2n^{3/2}} \le \frac{\phi}{2(N+1)^{3/2}} \sum_{n=N+1}^{\infty} k^{2n} = \frac{\phi}{2(N+1)^{3/2}}\cdot\frac{k^{2(N+1)}}{1 - k^2}$$
+      </div>
+    </div>
+  </div>
+</section><section class="slide" data-slide="75"><span class="s-num-corner">76 / 78</span>
+  <div class="glow-orb" style="width:460px;height:460px;bottom:-80px;left:-60px;background:#34d399;"></div>
+  <div class="slide-inner" style="justify-content:center;gap:16px;">
+    <div class="s-heading" style="color:var(--sky);font-size:34px;">6. Example (2nd Kind): $E(0.5)$ to 5 Decimal Places</div>
+    <div style="display:grid;grid-template-columns:0.92fr 1.08fr;gap:26px;align-items:stretch;">
+      <div class="glass-card" style="padding:26px 30px;display:flex;flex-direction:column;justify-content:center;gap:14px;">
+        <div style="font-size:24px;font-weight:800;color:var(--gold);">Problem Parameters</div>
+        <div style="font-size:26px;margin:6px 0;">$$E(0.5) = \int_{0}^{\pi/2} \sqrt{1 - 0.25\sin^2\theta}\,d\theta$$</div>
+        <p class="txt-xs">• <strong>Modulus:</strong> $k = 0.5\; (k^2 = 0.25)$</p>
+        <p class="txt-xs">• <strong>Amplitude:</strong> $\phi = \frac{\pi}{2}$</p>
+        <p class="txt-xs">• <strong>Precision ($p = 5$):</strong> $\epsilon = \frac{1}{2}\times 10^{-5} = 0.000005$</p>
+      </div>
+      <div class="gold-card" style="padding:24px 30px;display:flex;flex-direction:column;justify-content:center;gap:14px;">
+        <div style="font-size:24px;font-weight:800;color:var(--mint);">Step-by-Step Inequality Substitution</div>
+        <div style="font-size:24px;text-align:center;">$$|R_N| \le \frac{\pi/2}{2(N+1)^{3/2}}\cdot\frac{0.25^{N+1}}{1 - 0.25} \le 0.000005$$</div>
+        <div style="font-size:24px;text-align:center;">$$\frac{\pi}{4(0.75)}\cdot\frac{0.25^{N+1}}{(N+1)^{3/2}} \le 0.000005$$</div>
+        <div style="font-size:24px;text-align:center;">$$\frac{\pi}{3}\cdot\frac{0.25^{N+1}}{(N+1)^{3/2}} \le 0.000005$$</div>
+        <div style="font-size:24px;text-align:center;color:var(--sky);">$$\frac{0.25^{N+1}}{(N+1)^{3/2}} \le \frac{0.000005 \times 3}{\pi} \approx 4.77465 \times 10^{-6}$$</div>
+      </div>
+    </div>
+  </div>
+</section><section class="slide" data-slide="76"><span class="s-num-corner">77 / 78</span>
+  <div class="glow-orb" style="width:460px;height:460px;top:-80px;right:-60px;background:#34d399;"></div>
+  <div class="slide-inner" style="justify-content:center;gap:22px;">
+    <div class="s-heading" style="color:var(--sky);font-size:34px;">7. Required Terms &amp; Series Approximation of $E(0.5)$</div>
+    <div class="glass-card" style="padding:28px 38px;display:flex;flex-direction:column;gap:18px;">
+      <div style="font-size:26px;font-weight:800;color:var(--gold);">1. Testing Integer Values for $N + 1$</div>
+      <div class="txt-md">• <strong>At $N + 1 = 6$:</strong> &nbsp; $\dfrac{0.25^6}{6^{3/2}} \approx 1.66 \times 10^{-5} > 4.77465 \times 10^{-6}$ &nbsp; <span class="hl-rose">(Too large)</span></div>
+      <div class="txt-md">• <strong>At $N + 1 = 7$:</strong> &nbsp; $\dfrac{0.25^7}{7^{3/2}} \approx 3.30 \times 10^{-6} \le 4.77465 \times 10^{-6}$ &nbsp; <span class="hl-mint">(Satisfied!)</span></div>
+    </div>
+    <div class="gold-card" style="padding:28px 38px;display:flex;flex-direction:column;gap:14px;text-align:center;">
+      <div style="font-size:26px;font-weight:800;color:var(--cream);">2. Stopping Criterion Result</div>
+      <div style="font-size:40px;color:var(--mint);">$$N + 1 = 7\text{ terms} \implies N = 6$$</div>
+      <div style="font-size:24px;color:var(--muted);font-style:italic;">(3 fewer terms than $K(0.5)$ due to the $\frac{1}{2n^{3/2}}$ decay factor.)</div>
+    </div>
+  </div>
+</section><section class="slide" data-slide="77"><span class="s-num-corner">78 / 78</span>
+  <div class="glow-orb" style="width:540px;height:540px;bottom:-100px;left:440px;background:#f59e0b;opacity:0.2;"></div>
+  <div class="slide-inner" style="justify-content:center;gap:30px;">
+    <div class="s-heading" style="color:var(--gold);font-size:36px;">3. Partial Sum Approximation ($E_6(0.5),\; n = 0 \dots 6$)</div>
+    <div class="glass-card" style="padding:40px 36px;text-align:center;font-size:28px;">
+      $$E(k) \approx \frac{\pi}{2}\left(1 - \frac{1}{4}k^2 - \frac{3}{64}k^4 - \frac{5}{256}k^6 - \frac{175}{16384}k^8 - \frac{441}{65536}k^{10} - \frac{4851}{1048576}k^{12}\right)$$
+    </div>
+    <div class="gold-card" style="padding:36px 48px;text-align:center;display:flex;flex-direction:column;gap:16px;">
+      <div style="font-size:28px;color:var(--muted);">Substituting $k^2 = 0.25$:</div>
+      <div style="font-size:56px;font-weight:800;color:var(--mint);">$$E(0.5) \approx 1.46746$$</div>
+    </div>
+  </div>
+</section>
+      </div>
+    </main>
+
+    <!-- ================= BOTTOM NAVIGATION BAR ================= -->
+    <footer class="bottombar">
+      <button class="nav-btn" id="btnPrev" onclick="Deck.prev()">→ السابق</button>
+
+      <div class="scrubber-wrap">
+        <input type="range" class="slide-range" id="slideRange" min="1" max="78" value="1" oninput="Deck.go(this.value - 1)" aria-label="التنقل بين الشرائح" />
+        <div class="jump-box" title="اكتب رقم الشريحة واضغط Enter">
+          <input type="number" id="jumpInput" min="1" max="78" value="1" onchange="Deck.go((+this.value || 1) - 1)" />
+          <span>/ 78</span>
+        </div>
+      </div>
+
+      <button class="nav-btn" id="btnNext" onclick="Deck.next()">التالي ←</button>
+    </footer>
+  </div>
+
+  <!-- Minimal floating HUD when in Pure Presentation Mode -->
+  <div class="float-hud" id="floatHud">
+    <span id="hudSlide">1/78</span>
+    <span>•</span>
+    <span id="hudTimer">35:00</span>
+    <button onclick="Deck.togglePure()" title="إظهار الأشرطة (H)">إظهار</button>
+  </div>
+
+  <!-- Quick 78-Slide Index Modal -->
+  <div class="drawer-ov" id="drawerOv" onclick="if(event.target===this)Deck.toggleDrawer(false)">
+    <div class="drawer-box">
+      <div class="drawer-head">
+        <strong style="font-size:1.1rem;color:var(--gold);">☰ فهرس شرائح البحث (78 شريحة)</strong>
+        <button class="tool-btn" onclick="Deck.toggleDrawer(false)">✕ إغلاق</button>
+      </div>
+      <div class="drawer-grid" id="drawerGrid"></div>
+    </div>
+  </div>
+
+  <script>
+    const SLIDE_LABELS = ["Cover: Elliptic Integrals", "Types, Variables & Definitions", "Equation of an Ellipse", "Ellipse Diagram", "Riemann Sums", "Arc Element ds", "Sum of Segments s = s1 + s2", "And so on...", "Arc Length Integral", "Ellipse Derivative dy/dx", "Simplifying Arc Length", "Trigonometric Substitution", "Deriving the Second Kind", "Deriving the First Kind", "Deriving the Third Kind", "Transition to Studying Types", "1. Elliptic Integral of the First Kind", "2. Elliptic Integral of the Second Kind", "3. Elliptic Integral of the Third Kind", "Complete vs Incomplete", "Summary Table", "Reduction Formula I(n)", "Application: Integral of sin⁸θ", "Binomial Theorem", "Factorial Identity (2n)!", "Deriving C(-1/2, n)", "Result: C(-1/2, n)", "Approximation of 1st Kind", "1st Kind Series & Notes", "Approximation of 2nd Kind", "2nd Kind Series Expansion", "Approximation of 3rd Kind", "3rd Kind Double Series", "Example 1", "Example 2", "Example 3", "Application: Roundabout Street", "Application: Boomerang Trajectory", "Application: Comet Orbit", "How many terms should I sum?", "1st Kind Series Recall", "Defining In(φ) and Cn", "Compact Series F(φ,k)", "First Term F0", "First Two Terms F1", "First Three Terms F2", "The Question Here Is", "Partial Sum FN(φ,k)", "Remainder Error RN", "Bounding 4^n via Binomial", "Bound 0 ≤ Cn ≤ 1", "Bound 0 ≤ sin^(2n)θ ≤ 1", "Bound 0 ≤ In(φ) ≤ φ", "Remainder Tail Bound", "Geometric Series Result RN", "Conservative Inequality Notes", "Error Tolerance ε", "Isolating k^(2(N+1))", "Solving for N+1 via ln", "Example: K(k) with k=0.5", "Relative Error Upper Bound", "Solving for Relative Error Terms", "Accuracy to 3 Decimal Places", "Why Half the Value?", "General Error Tolerance Formula", "General Formula for N+1 Terms", "Example: K(0.5) to 5 Decimal Places", "K(0.5) Final Result: 10 Terms", "Error Bound for 2nd Kind E(φ,k)", "Sign Analysis for n ≥ 1", "Coefficient Magnitude an & Ratio", "Comparison Bound bn = C / n^p", "Proof by Induction (Part 1)", "Proof by Induction (Part 2)", "Final Error Bound for 2nd Kind", "Example: E(0.5) to 5 Decimal Places", "Required Terms for E(0.5)", "Final Approximation E(0.5) ≈ 1.46746"];
+
+    function fitStage() {
+      const wrap = document.getElementById('stageWrap');
+      const scaler = document.getElementById('slideScaler');
+      if (!wrap || !scaler) return;
+      const scale = Math.min(wrap.clientWidth / 1440, wrap.clientHeight / 810);
+      scaler.style.transform = `scale(${scale})`;
+    }
+    window.addEventListener('resize', fitStage);
+    document.addEventListener('fullscreenchange', () => setTimeout(fitStage, 80));
+
+    const SessionTimer = {
+      TOTAL: 2100, // 35 minutes (11:50 - 12:25)
+      rem: 2100,
+      id: null,
+      render() {
+        const m = Math.floor(this.rem / 60);
+        const s = this.rem % 60;
+        const txt = `${m}:${s < 10 ? '0' : ''}${s}`;
+        const el = document.getElementById('timerDisplay');
+        el.textContent = txt;
+        document.getElementById('hudTimer').textContent = txt;
+        el.classList.remove('warn', 'danger');
+        if (this.rem <= 120) el.classList.add('danger');
+        else if (this.rem <= 300) el.classList.add('warn');
+      },
+      start() {
+        if (this.id) return;
+        if (this.rem <= 0) this.rem = this.TOTAL;
+        this.id = setInterval(() => {
+          if (this.rem > 0) {
+            this.rem--;
+            this.render();
+            if (this.rem === 0) this.pause();
+          }
+        }, 1000);
+      },
+      pause() { clearInterval(this.id); this.id = null; },
+      toggle() { this.id ? this.pause() : this.start(); },
+      reset() { this.pause(); this.rem = this.TOTAL; this.render(); }
+    };
+
+    const Deck = {
+      current: 0,
+      slides: [],
+      init() {
+        this.slides = Array.from(document.querySelectorAll('.slide'));
+        const grid = document.getElementById('drawerGrid');
+        grid.innerHTML = SLIDE_LABELS.map((lbl, i) =>
+          `<button class="d-item" data-didx="${i}" onclick="Deck.go(${i});Deck.toggleDrawer(false)"><span class="d-num">${i + 1}</span><span>${lbl}</span></button>`
+        ).join('');
+        this.go(0);
+        fitStage();
+      },
+      go(idx) {
+        idx = Math.max(0, Math.min(this.slides.length - 1, idx));
+        this.current = idx;
+        this.slides.forEach((s, i) => s.classList.toggle('active', i === idx));
+        document.getElementById('slideRange').value = idx + 1;
+        document.getElementById('jumpInput').value = idx + 1;
+        document.getElementById('hudSlide').textContent = `${idx + 1}/${this.slides.length}`;
+        document.getElementById('btnPrev').disabled = (idx === 0);
+        document.getElementById('btnNext').disabled = (idx === this.slides.length - 1);
+        document.querySelectorAll('.d-item').forEach((d, i) => d.classList.toggle('active', i === idx));
+      },
+      next() { this.go(this.current + 1); },
+      prev() { this.go(this.current - 1); },
+      toggleDrawer(force) {
+        const ov = document.getElementById('drawerOv');
+        const show = typeof force === 'boolean' ? force : !ov.classList.contains('open');
+        ov.classList.toggle('open', show);
+      },
+      togglePure() {
+        document.body.classList.toggle('pure-mode');
+        setTimeout(fitStage, 40);
+      },
+      toggleFS() {
+        if (document.fullscreenElement) document.exitFullscreen();
+        else if (document.documentElement.requestFullscreen) document.documentElement.requestFullscreen();
+      }
+    };
+
+    document.addEventListener('keydown', (e) => {
+      if (e.target && e.target.tagName === 'INPUT') {
+        if (e.key === 'Enter') e.target.blur();
+        return;
+      }
+      const ovOpen = document.getElementById('drawerOv').classList.contains('open');
+      if (e.key === 'Escape') {
+        if (ovOpen) { Deck.toggleDrawer(false); return; }
+        if (document.body.classList.contains('pure-mode')) { Deck.togglePure(); return; }
+      }
+      if (ovOpen) return;
+      if (e.key === 'ArrowRight' || e.key === 'PageDown' || e.code === 'Space' || e.key === 'Enter') {
+        e.preventDefault();
+        Deck.next();
+      } else if (e.key === 'ArrowLeft' || e.key === 'PageUp' || e.key === 'Backspace') {
+        e.preventDefault();
+        Deck.prev();
+      } else if (e.key === 'Home') {
+        Deck.go(0);
+      } else if (e.key === 'End') {
+        Deck.go(Deck.slides.length - 1);
+      } else if (e.key.toLowerCase() === 'g') {
+        Deck.toggleDrawer();
+      } else if (e.key.toLowerCase() === 't') {
+        SessionTimer.toggle();
+      } else if (e.key.toLowerCase() === 'f') {
+        Deck.toggleFS();
+      } else if (e.key.toLowerCase() === 'h') {
+        Deck.togglePure();
+      }
+    });
+
+    let touchStartX = null;
+    document.getElementById('stageWrap').addEventListener('touchstart', (e) => {
+      touchStartX = e.changedTouches[0].clientX;
+    }, { passive: true });
+    document.getElementById('stageWrap').addEventListener('touchend', (e) => {
+      if (touchStartX === null) return;
+      const dx = e.changedTouches[0].clientX - touchStartX;
+      touchStartX = null;
+      if (Math.abs(dx) > 45) {
+        if (dx < 0) Deck.next();
+        else Deck.prev();
+      }
+    }, { passive: true });
+
+    function runMathRender() {
+      if (typeof renderMathInElement === 'function') {
+        renderMathInElement(document.getElementById('slideScaler'), {
+          delimiters: [
+            { left: '$$', right: '$$', display: true },
+            { left: '$', right: '$', display: false }
+          ],
+          throwOnError: false
+        });
+      } else {
+        setTimeout(runMathRender, 80);
+      }
+    }
+
+    SessionTimer.render();
+    Deck.init();
+    window.addEventListener('DOMContentLoaded', runMathRender);
+    if (document.readyState !== 'loading') runMathRender();
+  </script>
+</body>
+</html>
